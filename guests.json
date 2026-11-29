@@ -1,5 +1,35 @@
 [
   {
+    "name": "Carl Pei",
+    "episode": {
+      "title": "Taking On Apple & Building a Cult Following | Carl Pei, Nothing (2026-11-29)",
+      "url": "https://podcasts.apple.com/us/podcast/id1836497887?i=1000804650228"
+    },
+    "companies": [
+      {
+        "name": "Nothing",
+        "careers": "https://join.nothing.tech/careers/"
+      },
+      {
+        "name": "OnePlus (co-founder, left in 2020)",
+        "note": "acquired or closed"
+      }
+    ]
+  },
+  {
+    "name": "Jacob Hirshman",
+    "episode": {
+      "title": "Reinventing American Banking with Palmer Luckey | Jacob Hirshman, Erebor (2026-11-25)",
+      "url": "https://podcasts.apple.com/us/podcast/id1836497887?i=1000803945653"
+    },
+    "companies": [
+      {
+        "name": "Erebor",
+        "note": "no public careers page yet"
+      }
+    ]
+  },
+  {
     "name": "Michael Rubin",
     "episode": {
       "title": "What It Means to Be a \"Real\" Entrepreneur | Michael Rubin, Fanatics (2026-11-15)",

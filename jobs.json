@@ -1097169,5 +1097169,29 @@
   },
   "careersUrl": "https://job-boards.greenhouse.io/spacexglobal",
   "boardName": "SpaceX_Global"
+ },
+ "Nothing": {
+  "source": "research",
+  "sourceUrl": null,
+  "fetched": null,
+  "roles": [],
+  "coverage": {
+   "status": "link-only",
+   "listingStatus": "link-only",
+   "reason": "No verified careers URL or official domain in research",
+   "lastAttempt": "2026-11-29T17:33:37.033Z"
+  }
+ },
+ "Erebor": {
+  "source": "research",
+  "sourceUrl": null,
+  "fetched": null,
+  "roles": [],
+  "coverage": {
+   "status": "link-only",
+   "listingStatus": "link-only",
+   "reason": "No verified careers URL or official domain in research",
+   "lastAttempt": "2026-11-29T17:33:38.275Z"
+  }
  }
 }
