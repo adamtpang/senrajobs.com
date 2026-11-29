@@ -1,5 +1,16 @@
 Sources: Apple Podcasts (iTunes lookup API for show id1836497887, feed feeds.megaphone.fm/david-senra), davidsenra.com/podcast, official company sites. Guest census reconciled 2026-10-28: 50 interviews, 49 distinct guests and one trailer; Michael Ovitz appears twice. Kenn Ricci is the latest published interview (2026-10-28). This verifies guest coverage, not exhaustive employer associations or job collection. Links marked (unverified) returned 403/404/406/429/timeout to an automated fetch (often bot protection, not necessarily a dead page).
 
+## Carl Pei (episode: Taking On Apple & Building a Cult Following | Carl Pei, Nothing, 2026-11-29, https://podcasts.apple.com/us/podcast/id1836497887?i=1000804650228)
+- Nothing: https://join.nothing.tech/careers/ (co-founder and CEO; verified 2026-11-29, Nothing's own careers site lists 18 open roles on its own pages, not on a public job board this site can read, so it is link-only. The older careers.nothing.tech page embeds a Greenhouse board that no longer exists.)
+- OnePlus (co-founder, left in 2020): no careers page; the official site is support-only after its July 16, 2026 announcement (checked 2026-11-29 at https://www.oneplus.com/us/careers), skipped
+
+Identity, episode date and title verified in the official feed (track 1000804650228) and https://www.davidsenra.com/episode/carl-pei. The feed describes him as co-founder and CEO of Nothing and co-founder of OnePlus.
+
+## Jacob Hirshman (episode: Reinventing American Banking with Palmer Luckey | Jacob Hirshman, Erebor, 2026-11-25, https://podcasts.apple.com/us/podcast/id1836497887?i=1000803945653)
+- Erebor: no public careers page found (checked 2026-11-29; https://erebor.bank/careers returns "Not found" and the official homepage links only contact, sign in and legal pages. An Ashby board named "erebor" exists but lists no roles and nothing on erebor.bank links to it, so it is not used.)
+
+Identity, episode date and title verified in the official feed (track 1000803945653) and https://www.davidsenra.com/episode/jacob-hirshman. The feed describes him as co-founder of Erebor, the national bank he started with Palmer Luckey in May 2025.
+
 ## Michael Rubin (episode: What It Means to Be a "Real" Entrepreneur | Michael Rubin, Fanatics, 2026-11-15, https://podcasts.apple.com/us/podcast/id1836497887?i=1000802049206)
 - Fanatics: https://job-boards.greenhouse.io/fanaticsinc (founder and CEO; verified 2026-11-15, the official https://www.fanaticsinc.com/join-our-team page links this Fanatics Inc. corporate board)
 - Fanatics Commerce: https://job-boards.greenhouse.io/fanaticscommerce (Fanatics division; verified 2026-11-15, linked from the same official page)
