@@ -27,9 +27,9 @@ Rules:
 - No accent color. Company logos are the only color on the page.
 - Photos and role icons are grayscale.
 - One thin top bar (decided 2026-11-29 by Adam, replacing the old "no navigation bar" rule): the
-  small site name, the independence notice in grey, links to Guests, Companies, Newest roles and
-  About, and a black Search button that opens the search dialog (role, location, sector, published
-  pay). On phones the bar shows only the name, the notice and Search. No footer: Privacy and the
+  small site name, links to Guests, Companies, Newest roles and About, and a black Search button
+  that opens the search dialog (role, location, sector, published pay). On phones the bar shows
+  only the name, Find my role and Search. No footer: Privacy and the
   "last updated" time live in the search dialog, About is in the bar.
 
 ## Type scale
@@ -59,8 +59,9 @@ Weights: 400 for text, 500 for titles and names, 600 for emphasis inside a line.
 - Each guest tile shows the open-role count across that guest's current companies, computed at
   build time, and a logo for every current company.
 - Inner pages (company list, role list) hide the large site name; the bar carries it.
-- The independence notice ("Fan project. Not affiliated with David Senra or Founders.") stays in
-  the top bar on every page. Adam chose the bar over removing it, 2026-11-29.
+- The independence notice ("Fan project. Not affiliated with David Senra or Founders.") sits at
+  the top of /about as plain text (Adam, 2026-11-29: "put the not affiliated line on the about
+  page"), not on the home page. Sector pages still carry their own one-line notice.
 - Lists are single rows separated by a `--line` hairline, never cards with shadows.
 - No horizontal scroll at 320px. Long names wrap (`overflow-wrap:anywhere`).
 

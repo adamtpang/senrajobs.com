@@ -35,7 +35,6 @@
   main { max-width:1440px; margin:auto; padding:0 40px 120px; }
   .bar { position:sticky; top:0; z-index:15; display:flex; align-items:center; gap:24px; min-height:64px; margin:0 -40px; padding:8px 40px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); }
   .bar-name { font:400 24px/1 "Schmalfette Grotesk",Impact,sans-serif; color:#000; text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
-  .bar-fan { color:var(--muted); font-size:var(--text-1); }
   .bar-links { display:flex; gap:0 20px; margin-left:auto; font-size:var(--text-2); }
   .bar-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--muted); text-decoration:none; }
   .bar-links a:hover { color:#000; }
@@ -219,7 +218,7 @@
   @media(max-width:950px) { main { padding:0 24px 112px; } .bar { margin:0 -24px; padding:8px 24px; } .bar-links a[href="/about.html"] { display:none; } #list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media(max-width:650px) {
     main { padding:0 16px 112px; } h1 { font-size:clamp(64px,22vw,104px); } .masthead { margin:24px 0 24px; }
-    .bar { margin:0 -16px; padding:8px 16px; flex-wrap:wrap; gap:0 12px; } .bar-links { display:none; } .bar-search { margin-left:auto; } .bar-fan { order:3; flex-basis:100%; padding-bottom:4px; }
+    .bar { margin:0 -16px; padding:8px 16px; flex-wrap:wrap; gap:0 12px; } .bar-links { display:none; } .bar-search { margin-left:auto; }
     #chat-toggle { position:static; order:2; margin-left:auto; min-height:44px; padding:0 14px; border-radius:0; box-shadow:none; background:#fff; color:#000; border:1px solid #000; font-size:var(--text-2); }
     #chat-toggle svg { display:none; } #chat-toggle + .bar-search { margin-left:0; order:2; } .intro { font-size:var(--text-3); margin-top:16px; }
     .search-control { max-width:none; }
@@ -235,7 +234,6 @@
 <main>
   <header class="bar">
     <a class="bar-name" href="/">senrajobs.com</a>
-    <span class="bar-fan">Fan project. Not affiliated with David Senra or Founders.</span>
     <nav class="bar-links" aria-label="Site"><a href="/">Guests</a><a href="/companies/most-roles">Companies</a><a href="/new">Newest roles</a><a href="/about.html">About</a></nav>
     <button id="chat-toggle" type="button" aria-expanded="false" aria-controls="assistant"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3V11.5a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8Z"/></svg>Find my role</button>
     <button id="search-open" class="bar-search" type="button" aria-haspopup="dialog" aria-controls="find">Search</button>

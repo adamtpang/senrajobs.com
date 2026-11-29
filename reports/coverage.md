@@ -1,6 +1,6 @@
 # Public location coverage
 
-Observed 2026-11-29T19:37:29.229Z.
+Observed 2026-11-29T19:39:17.845Z.
 
 117 employers; 49 complete, 18 partial, 18 failed, 32 link-only. 32120 unique role URLs; 4102 Texas-location roles, 426 US-remote possibilities (Texas eligibility unconfirmed), 1257 unknown locations, 12368 stale/retained roles.
 
