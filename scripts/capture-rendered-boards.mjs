@@ -27,15 +27,26 @@ function loadPlaywright() {
   }
   throw Error(`playwright-core not found. Run: npm install --prefix "${path.join(local, 'senrajobs-capture')}" playwright-core`);
 }
-function findChrome() {
-  if (process.env.SENRA_CHROME) return process.env.SENRA_CHROME;
+// Newest first. A build can exist on disk and still be blocked from running (chromium-1248 on this
+// PC, Nov 2026), so the launch tries each in turn instead of trusting the newest.
+function chromeCandidates() {
+  if (process.env.SENRA_CHROME) return [process.env.SENRA_CHROME];
   const root = path.join(local, 'ms-playwright');
   const builds = fs.existsSync(root) ? fs.readdirSync(root).filter((name) => /^chromium-\d+$/.test(name)).sort((a, b) => Number(b.slice(9)) - Number(a.slice(9))) : [];
+  const found = [];
   for (const build of builds) for (const sub of ['chrome-win64', 'chrome-win']) {
     const exe = path.join(root, build, sub, 'chrome.exe');
-    if (fs.existsSync(exe)) return exe;
+    if (fs.existsSync(exe)) found.push(exe);
   }
-  return undefined; // let Playwright use its own default
+  return found.length ? found : [undefined]; // undefined lets Playwright use its own default
+}
+async function launchBrowser(chromium, options) {
+  let lastError;
+  for (const executablePath of chromeCandidates()) {
+    try { return await chromium.launch({ ...options, executablePath }); }
+    catch (error) { lastError = error; console.error(`Chromium at ${executablePath || 'default'} did not start (${error.message.split('\n')[0]}), trying the next build`); }
+  }
+  throw lastError;
 }
 
 const shownLinks = (page, part) => page.evaluate((part) => [...new Set([...document.querySelectorAll(`a[href*="${part}"]`)].map((a) => a.href))], part);
@@ -91,7 +102,7 @@ const stamp = new Date().toISOString();
 const rawDir = path.join('.cache', 'rendered-capture', stamp.replace(/[:.]/g, '-'));
 fs.mkdirSync(rawDir, { recursive: true });
 const { chromium } = loadPlaywright();
-const browser = await chromium.launch({ executablePath: findChrome(), headless, args: ['--disable-blink-features=AutomationControlled'] });
+const browser = await launchBrowser(chromium, { headless });
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US' });
 const report = [];
 for (const [key, board] of Object.entries(BOARDS)) {
