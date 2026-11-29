@@ -92,7 +92,7 @@ for (const row of companyRows) for (const guest of row.guests) {
   if (!guestRoleUrls.has(guest)) guestRoleUrls.set(guest, new Set());
   for (const role of row.roles) guestRoleUrls.get(guest).add(role.url);
 }
-const roleCountLabel = (n, g) => n ? `${n.toLocaleString('en-US')} open role${n === 1 ? '' : 's'}` : g.companies.some(c => c.careers && c.note !== 'acquired or closed') ? 'Careers page link' : 'No careers page yet';
+const roleCountLabel = (n, g) => n ? `${n.toLocaleString('en-US')} open role${n === 1 ? '' : 's'}` : g.companies.some(c => c.careers && c.note !== 'acquired or closed') ? 'Roles on their careers page' : 'No careers page yet';
 const list = out.map((g) => {
   const portrait = portraitSources(photos[g.name]);
   const photo = portrait.src
