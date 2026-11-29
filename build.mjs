@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { compileRoles, compileCompanies } from './board-data.mjs';
-import { buildSectorPages } from './sector-pages.mjs';
+import { buildSectorPages, SECTORS } from './sector-pages.mjs';
 import { discoveryReports } from './discovery-reports.mjs';
 import { clientRole } from './client-data.mjs';
 import { careerResearch } from './career-research.mjs';
@@ -85,6 +85,14 @@ function portraitSources(url) {
   return { src: portraitAt(url, 400), srcset: PORTRAIT_WIDTHS.map((w) => `${portraitAt(url, w)} ${w}w`).join(", ") };
 }
 const initials = (n) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
+// Open roles per guest: unique role URLs across that guest's current companies, the same set the
+// guest's company page shows.
+const guestRoleUrls = new Map();
+for (const row of companyRows) for (const guest of row.guests) {
+  if (!guestRoleUrls.has(guest)) guestRoleUrls.set(guest, new Set());
+  for (const role of row.roles) guestRoleUrls.get(guest).add(role.url);
+}
+const roleCountLabel = (n, g) => n ? `${n.toLocaleString('en-US')} open role${n === 1 ? '' : 's'}` : g.companies.some(c => c.careers && c.note !== 'acquired or closed') ? 'Careers page link' : 'No careers page yet';
 const list = out.map((g) => {
   const portrait = portraitSources(photos[g.name]);
   const photo = portrait.src
@@ -99,7 +107,7 @@ const list = out.map((g) => {
     return src ? `<img src="${esc(src)}" alt="${esc(name)}" title="${esc(name)}" width="32" height="32" loading="lazy" decoding="async">` : `<span class="guest-company-initials" role="img" aria-label="${esc(name)}" title="${esc(name)}">${esc(initials(name))}</span>`;
   }).join('');
   const href = `?view=companies&guest=${encodeURIComponent(g.name)}`;
-  return `<a class="founder" data-guest="${esc(g.name)}" href="${esc(href)}" aria-label="Explore companies connected to ${esc(g.name)}"><span class="guest-photo">${photo}</span><span class="who"><b>${esc(g.name)}<span class="guest-arrow" aria-hidden="true">→</span></b><span class="guest-companies">${marks}</span></span></a>`;
+  return `<a class="founder" data-guest="${esc(g.name)}" href="${esc(href)}" aria-label="Explore companies connected to ${esc(g.name)}"><span class="guest-photo">${photo}</span><span class="who"><b>${esc(g.name)}<span class="guest-arrow" aria-hidden="true">→</span></b><span class="guest-count">${roleCountLabel(guestRoleUrls.get(g.name)?.size || 0, g)}</span><span class="guest-companies">${marks}</span></span></a>`;
 }).join("");
 const companies = new Set(out.flatMap((x) => x.companies.filter((c) => c.careers).map((c) => c.name.split(" (")[0]))).size;
 const fetchedDates = Object.values(jobs).filter(Boolean).map(j => Date.parse(j.fetched)).filter(Number.isFinite);
@@ -131,6 +139,7 @@ const jsonld = {
 const html = fs.readFileSync("template.html", "utf8")
   .replaceAll('__CAREER_CONFIRMED__', career.confirmed).replaceAll('__CAREER_COHORT__', career.cohort).replaceAll('__CAREER_PERCENT__', career.percent)
   .replace('__SECTOR_LINKS__', () => sectorPages.homeLinks)
+  .replace('__SECTOR_OPTIONS__', () => SECTORS.map(([slug, label]) => `<option value="${esc(slug)}">${esc(label)}</option>`).join(''))
   .replaceAll("__GUESTS__", out.length).replaceAll("__COMPANIES__", companies).replaceAll("__UPDATED_ISO__", updatedIso).replaceAll("__UPDATED__", updated).replaceAll("__ROLES__", boardRoles.length.toLocaleString("en-US"))
   .replace("__JSONLD__", JSON.stringify(jsonld).replace(/</g, "\u003c"))
   .replace('__NO_SCRIPT__', companyRows.filter(c => c.careers).map(c => `<li><a href="${esc(c.careers)}" ${ext}>${esc(c.name)} careers ↗</a>${c.connections.map(connection=>` · <a href="${esc(connection.source)}" ${ext}>${esc(connection.label)}</a>`).join('')}</li>`).join(''))
@@ -141,7 +150,7 @@ const stripModule = file => fs.readFileSync(file,'utf8').replace(/^\uFEFF/, '').
 const clientScript = ['job-utils.mjs','role-emoji.mjs','location-utils.mjs','board.js'].map(stripModule).join('\n');
 const boardData = {
   'role-data': boardRoles.map(clientRole),
-  'company-data': companyRows.map(({ roles, ...company }) => ({ ...company, roleUrls:roles.map(role => role.url) })),
+  'company-data': companyRows.map(({ roles, ...company }) => ({ ...company, sector:(s => s === 'unknown' ? 'other' : s)(sectorLabels?.[company.name]?.sector || 'other'), roleUrls:roles.map(role => role.url) })),
   'coverage-data': discovery.coverage
 };
 const assistantScript = ['assistant/profile.mjs','assistant/interview-guide.mjs','assistant-ui.js'].map(stripModule).join('\n');
