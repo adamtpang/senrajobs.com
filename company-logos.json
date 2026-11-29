@@ -1,7 +1,15 @@
 {
+ "20th Century Studios": {
+  "src": "/logos/20thcenturystudios.com.png",
+  "domain": "20thcenturystudios.com"
+ },
  "37signals": {
   "src": "/logos/37signals.com.png",
   "domain": "37signals.com"
+ },
+ "American Recordings": {
+  "src": "/logos/americanrecordings.png",
+  "domain": "wikipedia"
  },
  "Andreessen Horowitz": {
   "src": "/logos/a16z.com.png",
@@ -27,6 +35,14 @@
   "src": "/logos/bendingspoons.com.png",
   "domain": "bendingspoons.com"
  },
+ "BMG Entertainment": {
+  "src": "/logos/bmg.com.png",
+  "domain": "bmg.com"
+ },
+ "CI Financial": {
+  "src": "/logos/cifinancial.com.png",
+  "domain": "cifinancial.com"
+ },
  "CloudKitchens": {
   "src": "/logos/cloudkitchens.com.png",
   "domain": "cloudkitchens.com"
@@ -43,9 +59,21 @@
   "src": "/logos/colossus.com.png",
   "domain": "colossus.com"
  },
+ "Corient": {
+  "src": "/logos/corient.com.png",
+  "domain": "corient.com"
+ },
+ "Corporate Wings": {
+  "src": "/logos/corporatewings.com.png",
+  "domain": "corporatewings.com"
+ },
  "Creative Artists Agency": {
   "src": "/logos/caa.com.png",
   "domain": "caa.com"
+ },
+ "Crystal Dynamics": {
+  "src": "/logos/crystaldynamics.com.png",
+  "domain": "crystaldynamics.com"
  },
  "David Protein": {
   "src": "/logos/davidprotein.com.png",
@@ -59,6 +87,10 @@
   "src": "/logos/dell.com.png",
   "domain": "dell.com"
  },
+ "DFO Management": {
+  "src": "/logos/dellfamilyoffice.com.png",
+  "domain": "dellfamilyoffice.com"
+ },
  "DoorDash": {
   "src": "/logos/doordash.com.png",
   "domain": "doordash.com"
@@ -71,6 +103,42 @@
   "src": "/logos/elevenlabs.io.png",
   "domain": "elevenlabs.io"
  },
+ "Endeavor": {
+  "src": "/logos/endeavorco.com.jpg",
+  "domain": "endeavorco.com"
+ },
+ "Epogee": {
+  "src": "/logos/epogee.com.png",
+  "domain": "epogee.com"
+ },
+ "Erebor": {
+  "src": "/logos/erebor.bank.png",
+  "domain": "erebor.bank"
+ },
+ "Fanatics": {
+  "src": "/logos/fanaticsinc.com.png",
+  "domain": "fanaticsinc.com"
+ },
+ "Fanatics Betting & Gaming": {
+  "src": "/logos/fanaticsinc.com.png",
+  "domain": "fanaticsinc.com"
+ },
+ "Fanatics Collectibles": {
+  "src": "/logos/fanaticsinc.com.png",
+  "domain": "fanaticsinc.com"
+ },
+ "Fanatics Commerce": {
+  "src": "/logos/fanaticsinc.com.png",
+  "domain": "fanaticsinc.com"
+ },
+ "Flexjet": {
+  "src": "/logos/flexjet.com.png",
+  "domain": "flexjet.com"
+ },
+ "Flexjet Technical Services": {
+  "src": "/logos/flexjet.com.png",
+  "domain": "flexjet.com"
+ },
  "Groq": {
   "src": "/logos/groq.com.png",
   "domain": "groq.com"
@@ -79,9 +147,18 @@
   "src": "/logos/gxo.com.png",
   "domain": "gxo.com"
  },
+ "Harmonic": {
+  "src": "/logos/harmonic.fun.png",
+  "domain": "harmonic.fun"
+ },
  "Helsing": {
   "src": "/logos/helsing.ai.png",
   "domain": "helsing.ai"
+ },
+ "How to Take Over the World": {
+  "src": "/logos/takeoverpod.com.png",
+  "domain": "www.takeoverpod.com",
+  "source": "https://www.takeoverpod.com/about"
  },
  "Interscope Records": {
   "src": "/logos/interscope.com.png",
@@ -91,9 +168,43 @@
   "src": "/logos/kith.com.png",
   "domain": "kith.com"
  },
+ "Lab37": {
+  "src": "/logos/lab37.us.png",
+  "domain": "lab37.us"
+ },
+ "Long Lake": {
+  "source": "https://app.ashbyhq.com/api/images/org-theme-logo/9fa63ad0-97b1-405f-9776-fea65686e26d/7036ee0e-55cc-41e4-b742-5f96b6250b96/54bc0f20-cf9f-4af0-b727-cad97c756dbe.png",
+  "src": "/logos/long-lake.png"
+ },
  "Love.Life": {
   "src": "/logos/love.life.png",
   "domain": "love.life"
+ },
+ "Lunchclub": {
+  "src": "/logos/lunchclub.com.png",
+  "domain": "lunchclub.com"
+ },
+ "Major Food Group": {
+  "domain": "majorfood.com",
+  "src": "/logos/majorfood.com.png"
+ },
+ "MARI": {
+  "src": "/logos/marigrp.com.svg",
+  "domain": "marigrp.com",
+  "source": "https://marigrp.com/"
+ },
+ "Medici Brands": {
+  "src": "/logos/davidprotein.com.png",
+  "domain": "davidprotein.com"
+ },
+ "Meta": {
+  "src": "/logos/meta.com.webp",
+  "domain": "www.metacareers.com",
+  "source": "https://www.metacareers.com/"
+ },
+ "Michael & Susan Dell Foundation": {
+  "src": "/logos/dell.org.png",
+  "domain": "dell.org"
  },
  "MSD Capital": {
   "src": "/logos/msdpartners.com.png",
@@ -107,17 +218,49 @@
   "src": "/logos/nekohealth.com.png",
   "domain": "nekohealth.com"
  },
+ "Neuralink": {
+  "src": "/logos/neuralink.com.png",
+  "domain": "neuralink.com"
+ },
  "NewLimit": {
   "src": "/logos/newlimit.com.png",
   "domain": "newlimit.com"
+ },
+ "NODE Foundation": {
+  "src": "/logos/nodefoundation.com.png",
+  "domain": "nodefoundation.com"
+ },
+ "Nothing": {
+  "src": "/logos/nothing.tech.png",
+  "domain": "nothing.tech"
  },
  "Nvidia": {
   "src": "/logos/nvidia.com.png",
   "domain": "nvidia.com"
  },
+ "OnePay": {
+  "src": "/logos/onepay.com.png",
+  "domain": "onepay.com"
+ },
  "OpenAI": {
   "src": "/logos/openai.com.png",
   "domain": "openai.com"
+ },
+ "Otter": {
+  "src": "/logos/tryotter.com.png",
+  "domain": "tryotter.com"
+ },
+ "Palo Alto Networks": {
+  "src": "/logos/paloaltonetworks.com.png",
+  "domain": "paloaltonetworks.com"
+ },
+ "PayPal": {
+  "src": "/logos/paypal.com.png",
+  "domain": "paypal.com"
+ },
+ "Picnic": {
+  "src": "/logos/trypicnic.com.png",
+  "domain": "trypicnic.com"
  },
  "Pixar": {
   "src": "/logos/pixar.com.png",
@@ -131,6 +274,22 @@
   "src": "/logos/primamateria.com.png",
   "domain": "primamateria.com"
  },
+ "ProFood Properties": {
+  "src": "/logos/profoodproperties.com.png",
+  "domain": "profoodproperties.com"
+ },
+ "Pronto AI": {
+  "src": "/logos/pronto.ai.png",
+  "domain": "pronto.ai"
+ },
+ "QuantumLight": {
+  "src": "/logos/quantumlightcapital.com.png",
+  "domain": "quantumlightcapital.com"
+ },
+ "QXO": {
+  "domain": "qxo.com",
+  "src": "/logos/qxo.com.ico"
+ },
  "Raising Cane's": {
   "src": "/logos/raisingcanes.com.png",
   "domain": "raisingcanes.com"
@@ -139,9 +298,21 @@
   "src": "/logos/ramp.com.png",
   "domain": "ramp.com"
  },
+ "ResearchHub": {
+  "src": "/logos/researchhub.com.png",
+  "domain": "researchhub.com"
+ },
+ "Revolut": {
+  "src": "/logos/revolut.com.png",
+  "domain": "revolut.com"
+ },
  "Ribbit Capital": {
   "src": "/logos/ribbitcap.com.png",
   "domain": "ribbitcap.com"
+ },
+ "Robinhood": {
+  "src": "/logos/robinhood.com.png",
+  "domain": "robinhood.com"
  },
  "Roblox": {
   "src": "/logos/roblox.com.png",
@@ -159,6 +330,19 @@
   "src": "/logos/rxo.com.png",
   "domain": "rxo.com"
  },
+ "Scale AI": {
+  "src": "/logos/scale.com.png",
+  "domain": "scale.com",
+  "source": "https://scale.com/careers"
+ },
+ "Scribe Media": {
+  "src": "/logos/scribemedia.com.png",
+  "domain": "scribemedia.com"
+ },
+ "Sentient Jet": {
+  "src": "/logos/sentient.com.png",
+  "domain": "sentient.com"
+ },
  "Sequoia Capital": {
   "src": "/logos/sequoiacap.com.png",
   "domain": "sequoiacap.com"
@@ -171,6 +355,10 @@
   "src": "/logos/snap.com.png",
   "domain": "snap.com"
  },
+ "SpaceX / Starlink": {
+  "src": "/logos/spacex.com.png",
+  "domain": "spacex.com"
+ },
  "Spotify": {
   "src": "/logos/spotify.com.png",
   "domain": "spotify.com"
@@ -179,6 +367,14 @@
   "src": "/logos/take2games.com.png",
   "domain": "take2games.com"
  },
+ "Tesla": {
+  "src": "/logos/tesla.com.png",
+  "domain": "tesla.com"
+ },
+ "The Boring Company": {
+  "src": "/logos/boringcompany.com.png",
+  "domain": "boringcompany.com"
+ },
  "TKO Group Holdings": {
   "src": "/logos/tkogrp.com.png",
   "domain": "tkogrp.com"
@@ -186,6 +382,10 @@
  "Tools for Humanity": {
   "src": "/logos/toolsforhumanity.com.png",
   "domain": "toolsforhumanity.com"
+ },
+ "TrailRunner International": {
+  "src": "/logos/trailrunnerint.com.svg",
+  "domain": "trailrunnerint.com"
  },
  "Translation": {
   "src": "/logos/translationllc.com.png",
@@ -207,201 +407,37 @@
   "src": "/logos/unitedmasters.com.png",
   "domain": "unitedmasters.com"
  },
+ "UnitedMasters / Translation": {
+  "src": "/logos/unitedmasters.com.png",
+  "domain": "unitedmasters.com"
+ },
+ "USC Iovine and Young Academy": {
+  "src": "/logos/iovine-young.usc.edu.png",
+  "domain": "iovine-young.usc.edu"
+ },
+ "Vestron Inc.": {
+  "src": "/logos/vestron.png",
+  "domain": "wikipedia"
+ },
  "Whole Foods Market": {
   "src": "/logos/wholefoodsmarket.com.png",
   "domain": "wholefoodsmarket.com"
- },
- "XPO": {
-  "src": "/logos/xpo.com.png",
-  "domain": "xpo.com"
- },
- "Major Food Group": {
-  "domain": "majorfood.com",
-  "src": "/logos/majorfood.com.png"
- },
- "QXO": {
-  "domain": "qxo.com",
-  "src": "/logos/qxo.com.ico"
- },
- "Long Lake": {
-  "source": "https://app.ashbyhq.com/api/images/org-theme-logo/9fa63ad0-97b1-405f-9776-fea65686e26d/7036ee0e-55cc-41e4-b742-5f96b6250b96/54bc0f20-cf9f-4af0-b727-cad97c756dbe.png",
-  "src": "/logos/long-lake.png"
  },
  "WME Group": {
   "src": "/logos/wmegrp.com.jpg",
   "domain": "wmegrp.com",
   "source": "https://wmegrp.com/"
  },
- "MARI": {
-  "src": "/logos/marigrp.com.svg",
-  "domain": "marigrp.com",
-  "source": "https://marigrp.com/"
- },
- "How to Take Over the World": {
-  "src": "/logos/takeoverpod.com.png",
-  "domain": "www.takeoverpod.com",
-  "source": "https://www.takeoverpod.com/about"
- },
- "Scale AI": {
-  "src": "/logos/scale.com.png",
-  "domain": "scale.com",
-  "source": "https://scale.com/careers"
- },
- "Meta": {
-  "src": "/logos/meta.com.webp",
-  "domain": "www.metacareers.com",
-  "source": "https://www.metacareers.com/"
- },
- "Revolut": {
-  "src": "/logos/revolut.com.png",
-  "domain": "revolut.com"
- },
- "QuantumLight": {
-  "src": "/logos/quantumlightcapital.com.png",
-  "domain": "quantumlightcapital.com"
- },
- "Robinhood": {
-  "src": "/logos/robinhood.com.png",
-  "domain": "robinhood.com"
- },
- "Harmonic": {
-  "src": "/logos/harmonic.fun.png",
-  "domain": "harmonic.fun"
- },
- "Flexjet": {
-  "src": "/logos/flexjet.com.png",
-  "domain": "flexjet.com"
- },
- "Sentient Jet": {
-  "src": "/logos/sentient.com.png",
-  "domain": "sentient.com"
- },
- "Corporate Wings": {
-  "src": "/logos/corporatewings.com.png",
-  "domain": "corporatewings.com"
- },
- "Flexjet Technical Services": {
-  "src": "/logos/flexjet.com.png",
-  "domain": "flexjet.com"
- },
- "Corient": {
-  "src": "/logos/corient.com.png",
-  "domain": "corient.com"
- },
- "CI Financial": {
-  "src": "/logos/cifinancial.com.png",
-  "domain": "cifinancial.com"
- },
- "Medici Brands": {
-  "src": "/logos/davidprotein.com.png",
-  "domain": "davidprotein.com"
- },
- "Epogee": {
-  "src": "/logos/epogee.com.png",
-  "domain": "epogee.com"
- },
- "Pronto AI": {
-  "src": "/logos/pronto.ai.png",
-  "domain": "pronto.ai"
- },
- "Otter": {
-  "src": "/logos/tryotter.com.png",
-  "domain": "tryotter.com"
- },
- "Picnic": {
-  "src": "/logos/trypicnic.com.png",
-  "domain": "trypicnic.com"
- },
- "OnePay": {
-  "src": "/logos/onepay.com.png",
-  "domain": "onepay.com"
- },
- "NODE Foundation": {
-  "src": "/logos/nodefoundation.com.png",
-  "domain": "nodefoundation.com"
- },
- "UnitedMasters / Translation": {
-  "src": "/logos/unitedmasters.com.png",
-  "domain": "unitedmasters.com"
- },
- "Crystal Dynamics": {
-  "src": "/logos/crystaldynamics.com.png",
-  "domain": "crystaldynamics.com"
- },
- "Scribe Media": {
-  "src": "/logos/scribemedia.com.png",
-  "domain": "scribemedia.com"
- },
- "Tesla": {
-  "src": "/logos/tesla.com.png",
-  "domain": "tesla.com"
- },
- "SpaceX / Starlink": {
-  "src": "/logos/spacex.com.png",
-  "domain": "spacex.com"
- },
- "Neuralink": {
-  "src": "/logos/neuralink.com.png",
-  "domain": "neuralink.com"
- },
  "xAI / X": {
   "src": "/logos/x.ai.png",
   "domain": "x.ai"
  },
- "The Boring Company": {
-  "src": "/logos/boringcompany.com.png",
-  "domain": "boringcompany.com"
- },
- "PayPal": {
-  "src": "/logos/paypal.com.png",
-  "domain": "paypal.com"
- },
- "ResearchHub": {
-  "src": "/logos/researchhub.com.png",
-  "domain": "researchhub.com"
- },
- "USC Iovine and Young Academy": {
-  "src": "/logos/iovine-young.usc.edu.png",
-  "domain": "iovine-young.usc.edu"
- },
- "Michael & Susan Dell Foundation": {
-  "src": "/logos/dell.org.png",
-  "domain": "dell.org"
+ "XPO": {
+  "src": "/logos/xpo.com.png",
+  "domain": "xpo.com"
  },
  "ZMC": {
   "src": "/logos/zmclp.com.png",
   "domain": "zmclp.com"
- },
- "Palo Alto Networks": {
-  "src": "/logos/paloaltonetworks.com.png",
-  "domain": "paloaltonetworks.com"
- },
- "20th Century Studios": {
-  "src": "/logos/20thcenturystudios.com.png",
-  "domain": "20thcenturystudios.com"
- },
- "Lab37": {
-  "src": "/logos/lab37.us.png",
-  "domain": "lab37.us"
- },
- "DFO Management": {
-  "src": "/logos/dellfamilyoffice.com.png",
-  "domain": "dellfamilyoffice.com"
- },
- "Fanatics": {
-  "src": "/logos/fanaticsinc.com.png",
-  "domain": "fanaticsinc.com"
- },
- "Fanatics Commerce": {
-  "src": "/logos/fanaticsinc.com.png",
-  "domain": "fanaticsinc.com"
- },
- "Fanatics Collectibles": {
-  "src": "/logos/fanaticsinc.com.png",
-  "domain": "fanaticsinc.com"
- },
- "Fanatics Betting & Gaming": {
-  "src": "/logos/fanaticsinc.com.png",
-  "domain": "fanaticsinc.com"
  }
 }

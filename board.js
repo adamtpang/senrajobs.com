@@ -10,6 +10,9 @@ const roles = embedded('role-data');
 const coverage = embedded('coverage-data');
 const byUrl = new Map(roles.map(role => [role.url,role]));
 const companies = embedded('company-data').map(company => ({...company,roles:company.roleUrls.map(url => byUrl.get(url)).filter(Boolean)}));
+const companySector = new Map(companies.map(company => [company.name, company.sector]));
+const sectorSlugs = new Set(companies.map(company => company.sector));
+const sectorNames = {'ai-software':'AI and software','consumer':'Consumer and health','finance':'Finance and investing','hardware-energy-space':'Hardware, energy and space','logistics-industrial':'Logistics and industrial','food-retail':'Food and retail','media-sports-entertainment':'Sports, media and entertainment','other':'Other'};
 const cards = [...document.querySelectorAll('[data-guest]')];
 const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const escape = value => String(value || '').replace(/[&<>"']/g,ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -23,14 +26,14 @@ const sorts = {
   roles:[['role','Role A to Z'],['location','Location A to Z'],['department','Department A to Z'],['company','Company A to Z'],...payBuckets.map(bucket => ['pay|' + bucket,`Pay ${bucket.replace('|','/')}, high to low`])]
 };
 const payLine=role=>{const full=formatPublishedPay(role),short=full.replace(' · period unspecified','');return `<p class="pay"${short===full?'':' title="The posting does not state a pay period"'}>${escape(short)}</p>`;};
-function defaults(view='guests') { return {view,guest:'',company:'',q:'',sort:sorts[view][0][0],location:'',role:'',pay:''}; }
+function defaults(view='guests') { return {view,guest:'',company:'',q:'',sort:sorts[view][0][0],location:'',role:'',pay:'',sector:''}; }
 function readState() {
   const params = new URLSearchParams(location.search);
   const guest = guests.find(guest => guest.name === params.get('guest'));
   const company = companies.find(company => company.name === params.get('company') && (!guest || company.guests.includes(guest.name)));
   const requested = params.get('view');
   const view = ['guests','companies','roles'].includes(requested) ? requested : company ? 'roles' : guest ? 'companies' : sorts.roles.some(([key])=>key===params.get('sort')) ? 'roles' : 'guests';
-  const result = {...defaults(view),guest:view==='guests' ? '' : guest?.name || '',company:view==='roles' ? company?.name || '' : '',q:view==='roles' ? params.get('q') || '' : '',location:params.get('location') || '',role:params.get('role') || '',pay:params.get('pay') || ''};
+  const result = {...defaults(view),guest:view==='guests' ? '' : guest?.name || '',company:view==='roles' ? company?.name || '' : '',q:view==='roles' ? params.get('q') || '' : '',location:params.get('location') || '',sector:sectorSlugs.has(params.get('sector')) ? params.get('sector') : '',role:params.get('role') || '',pay:params.get('pay') || ''};
   if (sorts[view].some(([key])=>key===params.get('sort'))) result.sort=params.get('sort');
   if (params.get('filter') === 'remote') result.location='remote';
   if (params.get('filter') === 'pay') result.pay='listed';
@@ -44,7 +47,7 @@ function searchFields(role) {if(!searchCache.has(role.url))searchCache.set(role.
 function locationFlags(role) {if(!locationCache.has(role.url))locationCache.set(role.url,{unknown:isLocationUnknown(role),remote:isUSRemotePossibility(role)});return locationCache.get(role.url);}
 function urlFor(next) {
   const url = new URL(location.href);
-  for (const key of ['view','guest','company','q','sort','location','role','pay','filter','preview']) url.searchParams.delete(key);
+  for (const key of ['view','guest','company','q','sort','location','sector','role','pay','filter','preview']) url.searchParams.delete(key);
   for (const [key,value] of Object.entries(next)) {
     if (!value || (key==='view' && value==='guests') || (key==='sort' && value===sorts[next.view][0][0])) continue;
     url.searchParams.set(key,value);
@@ -59,7 +62,7 @@ function configureControls() {
 }
 function roleText(role) { return `${role.title} ${role.company} ${role.employerBrand || ''} ${displayLocation(role)} ${role.department || ''} ${role.employmentType || ''} ${role.workplace || ''} ${role.founders.map(guest=>`${guest.name} ${guest.connection?.subject||''}`).join(' ')}`; }
 function scopedCompanies() { return companies.filter(company=>!state.guest || company.guests.includes(state.guest)); }
-function scopedRoles() { return roles.filter(role=>(!state.company || (role.companyAssociations||[role.company]).some(name=>name.split(' (')[0]===state.company)) && (!state.guest || role.founders.some(guest=>guest.name===state.guest))); }
+function scopedRoles() { return roles.filter(role=>(!state.company || (role.companyAssociations||[role.company]).some(name=>name.split(' (')[0]===state.company)) && (!state.guest || role.founders.some(guest=>guest.name===state.guest)) && (!state.sector || (role.companyAssociations||[role.company]).some(name=>companySector.get(name.split(' (')[0])===state.sector))); }
 function parentState() { return state.view==='roles' ? {...defaults('companies'),guest:state.guest} : defaults(); }
 function renderContext() {
   document.body.classList.toggle('browsing',state.view!=='guests');
@@ -110,7 +113,7 @@ function render() {
   $('location-note').hidden=state.view!=='roles';
   $('coverage-note').hidden=state.view!=='roles';
   $('source-details').hidden=state.view!=='roles';
-  const filters=[state.q,...(state.view==='roles' ? [state.location,state.role,state.pay] : [])].filter(value=>value.trim());
+  const filters=[state.q,...(state.view==='roles' ? [state.location,state.sector,state.role,state.pay] : [])].filter(value=>value.trim());
   let count=0;
   if (state.view==='guests') {
     const order=[...cards];
@@ -145,7 +148,7 @@ function render() {
     }
   }
   const noun=state.view==='guests' ? 'guest' : state.view==='companies' ? 'company' : 'role';
-  $('results').textContent=`${count.toLocaleString()} ${count===1 ? noun : noun==='company' ? 'companies' : noun+'s'}${state.view==='roles' && count>limit ? ` · showing ${limit}` : ''}${state.view==='roles'&&state.company&&checkedLabel(companies.find(c=>c.name===state.company)) ? ` · ${checkedLabel(companies.find(c=>c.name===state.company)).replace(/^[A-Z]/,m=>m.toLowerCase())}` : ''}`;
+  $('results').textContent=`${count.toLocaleString()} ${count===1 ? noun : noun==='company' ? 'companies' : noun+'s'}${state.view==='roles'&&state.sector ? ` · ${sectorNames[state.sector]||state.sector}` : ''}${state.view==='roles'&&state.pay==='listed' ? ' · with published pay' : ''}${state.view==='roles' && count>limit ? ` · showing ${limit}` : ''}${state.view==='roles'&&state.company&&checkedLabel(companies.find(c=>c.name===state.company)) ? ` · ${checkedLabel(companies.find(c=>c.name===state.company)).replace(/^[A-Z]/,m=>m.toLowerCase())}` : ''}`;
   $('results').hidden=state.view==='companies'&&!!state.guest;
   $('empty').hidden=count>0;
   if (state.view==='companies' && !count && state.guest && !state.q.trim()) $('empty-message').textContent='No current companies listed.';
@@ -204,3 +207,22 @@ document.querySelector('main').addEventListener('click',event=>{
   if(locationLink && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)){event.preventDefault();state.location=locationLink.dataset.location;limit=40;render();save();track('jobs_filtered',{view:state.view,filter:'location'});}
   if (apply) track('job_apply_clicked',{company:apply.dataset.company,title:apply.querySelector('.role-title').textContent});
 });
+
+// Search dialog in the top bar. The form itself is a plain GET to /?view=roles, so it also works
+// without JavaScript; this only opens and closes it and fills it from the current filters.
+(() => {
+  const dialog=$('find'),open=$('search-open');
+  if(!dialog||!open||typeof dialog.showModal!=='function')return;
+  const form=$('find-form');
+  open.addEventListener('click',()=>{
+    form.elements.q.value=state.view==='roles'?state.q:'';
+    form.elements.location.value=state.view==='roles'?state.location:'';
+    form.elements.sector.value=state.view==='roles'?state.sector:'';
+    form.elements.pay.checked=state.view==='roles'&&state.pay==='listed';
+    dialog.showModal();form.elements.q.focus();track('search_opened',{view:state.view});
+  });
+  $('search-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  form.addEventListener('submit',()=>{for(const name of ['q','location','sector'])if(!form.elements[name].value.trim())form.elements[name].disabled=true;});
+  dialog.addEventListener('close',()=>{for(const name of ['q','location','sector'])form.elements[name].disabled=false;open.focus();});
+})();

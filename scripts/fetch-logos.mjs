@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 
 const DOMAINS = {
+  'Nothing': 'nothing.tech', 'Erebor': 'erebor.bank',
   'Robinhood': 'robinhood.com', 'Harmonic': 'harmonic.fun', 'Palo Alto Networks': 'paloaltonetworks.com',
   'U.S. Office of Personnel Management': 'opm.gov', 'Flexjet': 'flexjet.com', 'Sentient Jet': 'sentient.com',
   'Corporate Wings': 'corporatewings.com', 'Flexjet Technical Services': 'flexjet.com',

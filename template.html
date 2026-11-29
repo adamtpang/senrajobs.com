@@ -32,11 +32,37 @@
   :root { --muted:#666; --line:#e3e3e3; --text-1:13px; --text-2:15px; --text-3:18px; --text-4:20px; --text-5:24px; }
   * { box-sizing:border-box; }
   body { margin:0; color:#000; background:#fff; font:var(--text-3)/1.4 "tt-commons-pro",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-  main { max-width:1440px; margin:auto; padding:48px 40px 120px; }
+  main { max-width:1440px; margin:auto; padding:0 40px 120px; }
+  .bar { position:sticky; top:0; z-index:15; display:flex; align-items:center; gap:24px; min-height:64px; margin:0 -40px; padding:8px 40px; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); }
+  .bar-name { font:400 24px/1 "Schmalfette Grotesk",Impact,sans-serif; color:#000; text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
+  .bar-links { display:flex; gap:0 20px; margin-left:auto; font-size:var(--text-2); }
+  .bar-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--muted); text-decoration:none; }
+  .bar-links a:hover { color:#000; }
+  .bar-search { font:500 var(--text-2) "tt-commons-pro",Arial,sans-serif; min-height:44px; padding:0 20px; border:1px solid #000; background:#000; color:#fff; cursor:pointer; }
+  .bar-search:hover { background:#333; } .bar-search:active { transform:scale(.97); }
+  #find { border:1px solid #000; padding:0; width:min(640px,calc(100vw - 32px)); color:#000; }
+  #find::backdrop { background:rgba(0,0,0,.35); }
+  .search-box label:not(.chip) { display:flex; flex-direction:column; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .search-box label:not(.chip) > span { font-size:var(--text-1); color:var(--muted); }
+  .search-box input[type=search],.search-box input[type=text],.search-box select { border:0; font:var(--text-3) "tt-commons-pro",Arial,sans-serif; padding:4px 0 0; outline:none; background:transparent; color:#000; min-height:32px; }
+  .search-box label:not(.chip):focus-within { background:#f3f3f3; }
+  .find-chips { display:flex; flex-wrap:wrap; gap:8px; padding:12px 16px 0; }
+  .chip { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid var(--line); font-size:var(--text-2); color:#000; text-decoration:none; cursor:pointer; }
+  .chip:has(input:checked) { border-color:#000; }
+  .chip input { width:16px; height:16px; min-height:0; margin:0; padding:0; flex:none; accent-color:#000; }
+  .chip { white-space:nowrap; }
+  .find-meta { margin:0; padding:12px 16px; color:var(--muted); font-size:var(--text-1); }
+  .find-meta time { color:inherit; }
+  .search-actions { display:flex; justify-content:flex-end; gap:8px; padding:12px 16px; border-top:1px solid var(--line); }
+  .search-actions button { font:500 var(--text-2) "tt-commons-pro",Arial,sans-serif; min-height:44px; padding:0 18px; cursor:pointer; border:1px solid #000; }
+  .search-actions .ghost { background:#fff; color:#000; } .search-actions .go { background:#000; color:#fff; }
+  ::selection { background:#000; color:#fff; }
+  h2,h3 { text-wrap:balance; }
+  .guest-count { display:block; margin-top:4px; color:var(--muted); font-size:var(--text-2); }
   a { color:inherit; text-underline-offset:4px; }
   :focus-visible { outline:2px solid #000; outline-offset:4px; }
   [hidden] { display:none !important; }
-  .masthead { margin-bottom:32px; }
+  .masthead { margin:40px 0 36px; }
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   .role-finder { position:fixed; z-index:20; right:24px; bottom:calc(24px + env(safe-area-inset-bottom) + var(--chat-offset,0px)); width:min(440px,calc(100vw - 32px)); max-height:calc(var(--chat-viewport,100dvh) - 48px); display:flex; flex-direction:column; margin:0; border:1px solid #d6d6d6; border-radius:24px; background:rgba(255,255,255,.96); backdrop-filter:blur(24px); box-shadow:0 16px 60px #0002,0 2px 8px #0001; overflow:hidden; font-family:system-ui,sans-serif; font-size:var(--text-3); }
   .chat-heading { display:flex; align-items:center; justify-content:space-between; padding:12px 16px 8px 20px; flex-shrink:0; }
@@ -98,7 +124,9 @@
   .ranked-role summary,.ranking-method summary { cursor:pointer; padding:10px 0; min-height:40px; }
   .ranking-method { font-size:var(--text-1); color:var(--muted); }
   @media(max-width:650px) { .role-finder { right:12px; width:calc(100vw - 24px); bottom:calc(16px + env(safe-area-inset-bottom) + var(--chat-offset,0px)); max-height:calc(var(--chat-viewport,100dvh) - 32px); } #chat-toggle { right:16px; bottom:calc(16px + env(safe-area-inset-bottom) + var(--chat-offset,0px)); } .ranked-role h3 { font-size:var(--text-4); } .fit-reason,.ranked-role details { margin-left:0; } }
-  h1 { font:400 clamp(64px,11vw,158px)/.9 "Schmalfette Grotesk",Impact,sans-serif; margin:0; letter-spacing:-.01em; }
+  h1 { font:400 clamp(64px,13vw,168px)/.82 "Schmalfette Grotesk",Impact,sans-serif; margin:0; letter-spacing:-.01em; }
+  .browsing .masthead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); margin:0; }
+  .browsing #context { margin-top:28px; }
   .intro { margin:20px 0 0; font-size:var(--text-4); }
   .updated { margin:8px 0 0; color:var(--muted); font-size:var(--text-2); }
   .updated time { color:inherit; font-weight:600; }
@@ -138,7 +166,7 @@
   .who b { display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-weight:500; font-size:var(--text-4); overflow-wrap:anywhere; }
   .guest-arrow { color:#666; font-size:var(--text-3); flex-shrink:0; }
   .guest-companies { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:10px; min-height:32px; }
-  .guest-companies img,.guest-company-initials { display:inline-block; width:32px; height:32px; object-fit:contain; }
+  .guest-companies img,.guest-company-initials { display:inline-block; width:32px; height:32px; object-fit:contain; box-sizing:border-box; padding:3px; border:1px solid #e4e4e4; border-radius:4px; background:#fff; }
   .guest-company-initials { display:grid; place-items:center; border-radius:4px; background:#eee; font:600 var(--text-1)/1 "tt-commons-pro",Arial,sans-serif; letter-spacing:-.02em; }
   .founder:focus-visible { background:#f3f3f3; }
   @media(hover:hover) { .founder:hover { background:#f3f3f3; } .founder:hover .guest-photo > img { transform:scale(1.035); } .founder:hover .guest-arrow { color:#000; } }
@@ -187,9 +215,12 @@
   .about-copy h2 { font-size:var(--text-5); font-weight:500; line-height:1.2; margin:0 0 16px; }
   .about-copy p + p { margin-top:16px; }
   .about-copy .research-note { color:var(--muted); font-size:var(--text-1); }
-  @media(max-width:950px) { main { padding:32px 24px 112px; } #list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media(max-width:950px) { main { padding:0 24px 112px; } .bar { margin:0 -24px; padding:8px 24px; } .bar-links a[href="/about.html"] { display:none; } #list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media(max-width:650px) {
-    main { padding:28px 16px 112px; } h1 { font-size:clamp(48px,11vw,72px); } .intro { font-size:var(--text-3); margin-top:16px; }
+    main { padding:0 16px 112px; } h1 { font-size:clamp(64px,22vw,104px); } .masthead { margin:24px 0 24px; }
+    .bar { margin:0 -16px; padding:8px 16px; flex-wrap:wrap; gap:0 12px; } .bar-links { display:none; } .bar-search { margin-left:auto; }
+    #chat-toggle { position:static; order:2; margin-left:auto; min-height:44px; padding:0 14px; border-radius:0; box-shadow:none; background:#fff; color:#000; border:1px solid #000; font-size:var(--text-2); }
+    #chat-toggle svg { display:none; } #chat-toggle + .bar-search { margin-left:0; order:2; } .intro { font-size:var(--text-3); margin-top:16px; }
     .search-control { max-width:none; }
     #list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 16px; } .who b { font-size:var(--text-4); }
     .company-name { font-size:var(--text-4); } .company-count { font-size:var(--text-1); max-width:130px; }
@@ -201,9 +232,25 @@
 </head>
 <body>
 <main>
-  <header class="masthead">
-    <div><h1 tabindex="-1">senrajobs.com</h1><p class="intro">Open roles at companies that guests of the David Senra podcast founded, lead or helped build.</p><p class="updated">Last updated <time datetime="__UPDATED_ISO__">__UPDATED__</time>. <a href="/new">Browse roles new in the last 48 hours</a>.</p><p class="independence">Independent fan project. Not affiliated with David Senra or Founders.</p></div>
+  <header class="bar">
+    <a class="bar-name" href="/">senrajobs.com</a>
+    <nav class="bar-links" aria-label="Site"><a href="/">Guests</a><a href="/companies/most-roles">Companies</a><a href="/new">Newest roles</a><a href="/about.html">About</a></nav>
+    <button id="chat-toggle" type="button" aria-expanded="false" aria-controls="assistant"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3V11.5a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8Z"/></svg>Find my role</button>
+    <button id="search-open" class="bar-search" type="button" aria-haspopup="dialog" aria-controls="find">Search</button>
   </header>
+  <dialog id="find" aria-labelledby="find-title">
+    <form id="find-form" class="search-box" action="/" method="get">
+      <h2 id="find-title" class="sr-only">Search roles</h2>
+      <input type="hidden" name="view" value="roles">
+      <label><span>Role</span><input name="q" type="search" placeholder="Engineer, designer, operations" autocomplete="off"></label>
+      <label><span>Location</span><input name="location" type="text" placeholder="City, state or remote" autocomplete="off"></label>
+      <label><span>Sector</span><select name="sector"><option value="">Any sector</option>__SECTOR_OPTIONS__</select></label>
+      <div class="find-chips"><label class="chip"><input type="checkbox" name="pay" value="listed"> Has published pay</label><a class="chip" href="/new">New in the last 48 hours →</a></div>
+      <p class="find-meta">__ROLES__ roles at __COMPANIES__ companies. Last updated <time datetime="__UPDATED_ISO__">__UPDATED__</time>. <a href="/privacy.html">Privacy</a></p>
+      <div class="search-actions"><button type="button" class="ghost" id="search-close">Close</button><button type="submit" class="go">Search roles</button></div>
+    </form>
+  </dialog>
+  <div class="masthead"><h1 tabindex="-1">senrajobs.com</h1></div>
   <section id="assistant" class="role-finder" role="dialog" aria-modal="false" aria-labelledby="assistant-title" hidden>
     <div class="chat-heading"><h2 id="assistant-title">Find my role</h2><button id="chat-close" type="button" aria-label="Close chat">×</button></div>
     <div class="chat-body">
@@ -217,10 +264,8 @@
     <p id="assistant-reply" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
   </section>
-  <button id="chat-toggle" type="button" aria-expanded="false" aria-controls="assistant"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3V11.5a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8Z"/></svg>Find my role</button>
   <section id="context" hidden aria-label="Current selection"><a id="back" href="?">← Guests</a><div class="context-heading"><img id="context-image" alt="" width="56" height="56" hidden><h2 id="context-title" tabindex="-1"></h2></div><p id="context-connection" hidden></p></section>
   <label id="directory-search" class="search-control" hidden><input id="q" type="search" aria-label="Search roles" placeholder="Search roles"></label>
-  <nav class="sectors" aria-label="Browse by sector">__SECTOR_LINKS__</nav>
   <p id="results" role="status" aria-live="polite">__GUESTS__ guests</p>
   <p id="sort-note" hidden></p>
   <div id="list">__LIST__</div>
@@ -230,19 +275,6 @@
   <div id="empty" hidden><p id="empty-message">No matches. Try another search.</p><a id="empty-careers" hidden target="_blank" rel="noopener">Careers ↗</a></div>
   <details id="source-details" hidden><summary>About these roles</summary><p id="location-note" hidden></p><p id="coverage-note" hidden></p></details>
   <noscript><ul>__NO_SCRIPT__</ul></noscript>
-  <footer>
-    <details id="about" class="about"><summary>About</summary><div class="about-copy">
-      <h2>Learn from the inside. Then build your own.</h2>
-      <p>Senra Jobs is a free, independent directory of the __GUESTS__ guests interviewed on the David Senra podcast, the companies they founded, lead or are connected to, and the open roles those companies publish. It currently links __ROLES__ indexed roles and __COMPANIES__ companies with careers pages, and every application happens on the employer's own site.</p>
-      <p>David Senra studies founders, and about two-thirds of the founder guests researched for Senra Jobs were employees before they started their first documented business. Working for a great founder can be an apprenticeship: learn how a company is built from the inside, then go build your own.</p>
-      <p>Senra Jobs has no paid plans and no price for job seekers or employers. Browsing guests, companies and roles is free, and the site does not sell listings, placements or candidate data. The Find my role interview uses free daily credits only to limit abuse.</p>
-      <p>Role data on Senra Jobs comes from public employer job boards such as Greenhouse, Ashby, Lever and Workday, and the page shows when the boards were last fetched. The index is not a complete hiring inventory: some postings may have closed since the last fetch, and some employers have no supported public board.</p>
-      <p class="research-note">In the Senra Jobs research, __CAREER_CONFIRMED__ of __CAREER_COHORT__ founder guests (__CAREER_PERCENT__%) worked for someone else before their earliest documented business, counting jobs, internships and apprenticeships. <a href="/research.html">Research &amp; sources ↗</a></p>
-      <p class="research-note">Free fan project. Not affiliated with <a href="https://www.davidsenra.com/">David Senra</a>. Last updated <time datetime="__UPDATED_ISO__">__UPDATED__</time>.</p>
-    </div></details>
-    <p class="footer-links"><a href="/about.html">About Senra Jobs</a><a href="/privacy.html">Privacy</a><a id="feedback-link" href="https://wa.me/60197981734" target="_blank" rel="noopener">Contact or give feedback on WhatsApp ↗</a></p>
-    <p class="site-credit"><a href="https://adampang.com/" target="_blank" rel="noopener" aria-label="Made by Adam Pang">adampang.com</a></p>
-  </footer>
 </main>
 
 <script id="guest-data" type="application/json">__GUEST_DATA__</script>
