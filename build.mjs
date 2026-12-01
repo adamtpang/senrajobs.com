@@ -140,6 +140,7 @@ if (fs.existsSync('assets/paperback/issues.json')) {
       .replaceAll('__DESCRIPTION__', esc(`The guests of David Senra's podcast from ${issue.span}${issue.inProgress ? ' so far' : ''}, as a book you can open, read and download. A fan edition, not affiliated with David Senra or Founders.`))
       .replaceAll('__PATH__', path)
       .replaceAll('__COVER__', `${issue.dir}/pages/page-01.jpg`)
+      .replaceAll('__CARD__', `${issue.dir}/card.jpg`)
       .replaceAll('__CAROUSEL__', carousel)
       .replaceAll('__PREV__', issue.number > 1 ? `<a class="step prev" href="/paperback/${issue.number - 1}" aria-label="Previous issue" rel="prev">&larr;</a>` : '<span class="step prev" aria-hidden="true">&larr;</span>')
       .replaceAll('__NEXT__', issue.number < issues.length ? `<a class="step next" href="/paperback/${issue.number + 1}" aria-label="Next issue" rel="next">&rarr;</a>` : '<span class="step next" aria-hidden="true">&rarr;</span>')

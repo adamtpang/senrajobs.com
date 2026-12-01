@@ -52,7 +52,7 @@ function turn(direction) {
   if (single.matches) {
     const target = page + direction;
     if (target < 1 || target > PAGES) return;
-    page = target; render(); return;
+    page = target; render(); if (reader.classList.contains('zoomed')) { stageEl.scrollTop = 0; } return;
   }
   const target = spread + direction;
   if (target < 0 || target >= SPREADS.length) return;
@@ -86,7 +86,7 @@ function open() {
 document.addEventListener('open-reader', open);
 document.querySelectorAll('[data-open-reader]').forEach((el) => el.addEventListener('click', open));
 reader.querySelector('[data-close]').addEventListener('click', () => reader.close());
-reader.addEventListener('close', cancelTurn);
+reader.addEventListener('close', () => { cancelTurn(); reader.classList.remove('zoomed'); });
 prevButton.addEventListener('click', () => turn(-1));
 nextButton.addEventListener('click', () => turn(1));
 reader.addEventListener('keydown', (e) => {
@@ -96,14 +96,27 @@ reader.addEventListener('keydown', (e) => {
   if (e.key === 'End') { cancelTurn(); spread = SPREADS.length - 1; page = PAGES; render(); }
 });
 // Tap the right half to go on, the left half to go back; swipe on touch screens.
-book.addEventListener('click', (e) => { const box = book.getBoundingClientRect(); turn(e.clientX > box.left + box.width / 2 ? 1 : -1); });
+const stageEl = reader.querySelector('.reader-stage');
+function setZoom(on, e) {
+  // Where the tap landed on the page, so the same spot stays under the finger after zooming.
+  const box = book.getBoundingClientRect(), fx = e ? (e.clientX - box.left) / box.width : 0.5, fy = e ? (e.clientY - box.top) / box.height : 0;
+  reader.classList.toggle('zoomed', on);
+  if (on) { const z = book.getBoundingClientRect(); stageEl.scrollLeft = z.width * 0.124; stageEl.scrollTop = fy * z.height - innerHeight / 3; }
+  else { stageEl.scrollLeft = 0; stageEl.scrollTop = 0; }
+}
+// Wide screens: click the right half to go on, the left half to go back. Phones: tap to zoom in and out.
+book.addEventListener('click', (e) => {
+  if (single.matches) { setZoom(!reader.classList.contains('zoomed'), e); return; }
+  const box = book.getBoundingClientRect(); turn(e.clientX > box.left + box.width / 2 ? 1 : -1);
+});
 let touchX = null;
 book.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-book.addEventListener('touchend', (e) => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(dx) > 40) { e.preventDefault(); turn(dx < 0 ? 1 : -1); } });
+book.addEventListener('touchend', (e) => { if (touchX === null || reader.classList.contains('zoomed')) { touchX = null; return; } const dx = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(dx) > 40) { e.preventDefault(); turn(dx < 0 ? 1 : -1); } });
 // Keep the same place when the layout switches between spreads and single pages.
 single.addEventListener('change', () => {
   if (single.matches) { const [l, r] = SPREADS[spread]; page = r || l; }
   else { spread = Math.max(0, SPREADS.findIndex(([l, r]) => l === page || r === page)); }
+  reader.classList.remove('zoomed');
   if (reader.open) render();
 });
 

@@ -1,0 +1,26 @@
+{
+ "guest": "Tobi Lutke",
+ "date": "2026-11-22",
+ "title": "Jensen Huang, AI & Why Founders Are Irreplaceable",
+ "displayName": "Tobi Lütke",
+ "transcript": "tobi-lutke-2",
+ "headline": "Blood for a graphics card",
+ "dek": "Tobi Lütke, founder and CEO of Shopify, on why founders like Jensen Huang are irreplaceable, giving blood for a graphics card and building with AI agents",
+ "exchanges": [
+  {
+   "q": "Your thoughts on why founders like Jensen, and I would say most founders, are irreplaceable?",
+   "a": "Yeah, and especially Jensen, because he’s one of one.… When I was a teenager… I went to donate blood because the hospitals were paying you in Germany for this and they were not integrated, so you could make rounds. I remember donating blood in three different hospitals in a row to make enough money to buy the most magical device, what’s called a Riva TNT, one of Jensen’s products, a 3D accelerator."
+  },
+  {
+   "context": "On building software with AI agents",
+   "q": "Can you say more about the gap between the productivity of the people that do understand what you’re saying and the people that do not?",
+   "a": "I think it’s the biggest gap of productivity that’s ever existed in any industry… It’s a modern factory versus a medieval blacksmith kind of territory. There’s so many zeros in terms of difference. Time has almost stopped being a concern. The variable is just how much are you willing to invest in terms of cost."
+  }
+ ],
+ "pull": "Markets are the original form of superintelligence.",
+ "books": [
+  "The Managerial Revolution",
+  "The Little Kingdom",
+  "Return to the Little Kingdom"
+ ]
+}

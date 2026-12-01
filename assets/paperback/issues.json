@@ -13,7 +13,7 @@
   ],
   "pages": 14,
   "pdf": "/assets/paperback/issues/1/david-senra-guests-no1-2025-q3.pdf",
-  "pdfBytes": 650246,
+  "pdfBytes": 596646,
   "dir": "/assets/paperback/issues/1"
  },
  {
@@ -36,6 +36,10 @@
     "date": "2025-11-09"
    },
    {
+    "name": "Michael Ovitz",
+    "date": "2025-11-23"
+   },
+   {
     "name": "James Dyson",
     "date": "2025-12-07"
    },
@@ -44,9 +48,9 @@
     "date": "2025-12-21"
    }
   ],
-  "pages": 16,
+  "pages": 18,
   "pdf": "/assets/paperback/issues/2/david-senra-guests-no2-2025-q4.pdf",
-  "pdfBytes": 1644635,
+  "pdfBytes": 1846424,
   "dir": "/assets/paperback/issues/2"
  },
  {
@@ -91,7 +95,7 @@
   ],
   "pages": 24,
   "pdf": "/assets/paperback/issues/3/david-senra-guests-no3-2026-q1.pdf",
-  "pdfBytes": 2612354,
+  "pdfBytes": 2522913,
   "dir": "/assets/paperback/issues/3"
  },
  {
@@ -148,7 +152,7 @@
   ],
   "pages": 30,
   "pdf": "/assets/paperback/issues/4/david-senra-guests-no4-2026-q2.pdf",
-  "pdfBytes": 3540654,
+  "pdfBytes": 3460619,
   "dir": "/assets/paperback/issues/4"
  },
  {
@@ -229,7 +233,7 @@
   ],
   "pages": 42,
   "pdf": "/assets/paperback/issues/5/david-senra-guests-no5-2026-q3.pdf",
-  "pdfBytes": 5311204,
+  "pdfBytes": 5196910,
   "dir": "/assets/paperback/issues/5"
  },
  {
@@ -288,6 +292,14 @@
     "date": "2026-11-15"
    },
    {
+    "name": "Brian Armstrong",
+    "date": "2026-11-18"
+   },
+   {
+    "name": "Tobi Lutke",
+    "date": "2026-11-22"
+   },
+   {
     "name": "Jacob Hirshman",
     "date": "2026-11-25"
    },
@@ -296,9 +308,9 @@
     "date": "2026-11-29"
    }
   ],
-  "pages": 36,
+  "pages": 40,
   "pdf": "/assets/paperback/issues/6/david-senra-guests-no6-2026-q4.pdf",
-  "pdfBytes": 4284676,
+  "pdfBytes": 4741295,
   "dir": "/assets/paperback/issues/6"
  }
 ]

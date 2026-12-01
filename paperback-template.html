@@ -9,7 +9,14 @@
 <link rel="canonical" href="https://senrajobs.com__PATH__">
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__DESCRIPTION__">
-<meta property="og:image" content="https://senrajobs.com__COVER__">
+<meta property="og:image" content="https://senrajobs.com__CARD__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__TITLE__">
+<meta name="twitter:description" content="__DESCRIPTION__">
+<meta name="twitter:image" content="https://senrajobs.com__CARD__">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
@@ -49,7 +56,7 @@
   .fallback-open { border:0; padding:0; background:none; cursor:pointer; height:82%; display:flex; }
   .fallback-open img { height:100%; width:auto; }
   .bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:6px 28px 14px; border-top:1px solid var(--line); }
-  .bottom .left { color:var(--muted); }
+  .bottom .left { color:var(--muted); } .bottom .fan { color:var(--ink); }
   
   @media(max-width:760px) {
     .top { padding:8px 16px; } .step { width:44px; } .step.prev { padding-left:14px; } .step.next { padding-right:14px; }
@@ -85,6 +92,7 @@
   .reader-leaf > div { position:absolute; inset:0; backface-visibility:hidden; background:#fff; box-shadow:0 6px 24px rgba(0,0,0,.18); overflow:hidden; }
   .reader-leaf .leaf-back { transform:rotateY(180deg); }
   .reader-leaf img { display:block; width:100%; height:100%; object-fit:cover; }
+  .reader-hint .narrow { display:none; }
   .reader-hint { margin:0 0 14px; text-align:center; font-size:13px; color:var(--muted); padding:0 16px; }
   @media(max-width:760px) {
     .reader-top { gap:10px; padding:8px 12px; flex-wrap:wrap; }
@@ -95,6 +103,13 @@
     .reader-turn { position:absolute; bottom:10px; width:44px; height:44px; }
     .reader-turn[data-turn="prev"] { left:calc(50% - 56px); }
     .reader-turn[data-turn="next"] { left:calc(50% + 12px); }
+    .reader-hint .wide { display:none; } .reader-hint .narrow { display:inline; }
+    /* Zoomed: the page enlarged so its text column fills the screen width; scroll down to read. */
+    #reader.zoomed .reader-stage { display:block; overflow:auto; padding:0 0 72px; -webkit-overflow-scrolling:touch; }
+    #reader.zoomed .reader-book.single { --h:calc(127vw * 1.5); cursor:zoom-out; }
+    #reader.zoomed .reader-turn { position:fixed; bottom:16px; z-index:3; }
+    #reader.zoomed .reader-hint { display:none; }
+    .reader-book.single { cursor:zoom-in; }
   }
   @media(prefers-reduced-motion:reduce) { .reader-leaf { transition:none; } }
 
@@ -119,7 +134,7 @@ __ANALYTICS__
 </main>
 <footer class="bottom">
   <span class="ui left">No. __N__ &middot; __STATUS__</span>
-  <span class="ui left">Fan edition. Not affiliated with David Senra.</span>
+  <span class="ui fan">A fan edition. Not affiliated with David Senra.</span>
 </footer>
 <dialog id="reader" aria-label="David Senra, Guests, __QUARTER__" data-dir="__DIR__" data-pages="__PAGES__">
   <div class="reader-top">
@@ -136,7 +151,7 @@ __ANALYTICS__
     </div>
     <button type="button" class="reader-turn" data-turn="next" aria-label="Next page">&rarr;</button>
   </div>
-  <p class="reader-hint">Arrow keys or tap the page to turn.</p>
+  <p class="reader-hint"><span class="wide">Arrow keys or click the page to turn.</span><span class="narrow">Tap the page to zoom. Swipe or use the arrows to turn.</span></p>
 </dialog>
 <script type="module" src="/assets/paperback/reader.js"></script>
 <script type="module" src="/assets/paperback/paperback.js"></script>

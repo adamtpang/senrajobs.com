@@ -1,0 +1,20 @@
+{
+ "guest": "Brian Armstrong",
+ "date": "2026-11-18",
+ "title": "Why the Game of Life Should Be Difficult",
+ "transcript": "brian-armstrong",
+ "headline": "A new leaf on the tech tree",
+ "dek": "Brian Armstrong, co-founder and CEO of Coinbase, on what Civilization taught a founder, fulfillment over happiness and the work AI cannot do yet",
+ "exchanges": [
+  {
+   "q": "What did you learn from these video games that you applied to building Coinbase?",
+   "a": "“Civilization” is a very interesting game.… There’s a tech tree, right? And I actually have a printout of the “Civilization” tech tree in my office at home, because I think it’s such a fascinating concept. Civilization started with agriculture and writing and pottery, and at the end state, you’re doing AI and biotech and financial markets and nanoscale manufacturing, or even going out into future tech that hasn’t been invented yet. And so, in some ways, playing that game growing up, I was like, “I want to add a leaf to the tech tree and expand it a little bit.”"
+  },
+  {
+   "q": "To zoom out, what is the thing that you want AI to do for you that it’s not yet able to do for you?",
+   "a": "I think we need humanoid robots, right? Because it can’t move things in the physical world yet, and it can’t get on a plane and go represent me in some other country. It’s still purely software. I think AI and robots, that’s how we get a truly massive labor force."
+  }
+ ],
+ "pull": "The point of the game of life is not happiness, and it’s not comfort or anything like that.",
+ "books": []
+}
