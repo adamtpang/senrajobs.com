@@ -19,7 +19,8 @@
  "stories": [
   {
    "title": "Why the bank said yes",
-   "text": "The Lloyds Bank ran a system instead of going to a man sitting in a branch of the bank and borrowing from them. They had a sort of flying doctor who went around businesses. So he was a real business expert.… And when we were making a profit and everything was okay, I said to him, why did you lend it to us? Why did you get go through the hoops to lend me that money, which was so sort of risky thing to do at a time of deep recession when they repossess, had to repossess so many houses? He said, oh well, I went home to my mother, my wife, and said, what do you think of a vacuum cleaner without a bag? And she said, brilliant, exactly what I want. And he said, I also saw that you had fought a five-year lawsuit in America, and I saw that you had determination. So, I was very lucky. It’s a real piece of luck."
+   "text": "The Lloyds Bank ran a system instead of going to a man sitting in a branch of the bank and borrowing from them. They had a sort of flying doctor who went around businesses. So he was a real business expert.… And when we were making a profit and everything was okay, I said to him, why did you lend it to us? Why did you go through the hoops to lend me that money, which was sort of a risky thing to do at a time of deep recession when they had to repossess so many houses? He said, oh well, I went home to my mother, my wife, and said, what do you think of a vacuum cleaner without a bag? And she said, brilliant, exactly what I want. And he said, I also saw that you had fought a five-year lawsuit in America, and I saw that you had determination. So, I was very lucky. It’s a real piece of luck."
   }
- ]
+ ],
+ "heard": {"Why did you go through the hoops to lend me that money, which was sort of a risky thing to do at a time of deep recession when they had to repossess": "Why did you get go through the hoops to lend me that money, which was so sort of risky thing to do at a time of deep recession when they repossess, had to repossess"}
 }
