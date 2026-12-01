@@ -4,7 +4,7 @@
 // Every quoted line must be the speaker's own words: the quoted text, read as words, has to appear in the
 // episode transcript in order, with only filler words (um, uh, mhm...) and stutter repeats left out. A cut is
 // marked with an ellipsis (...) and may skip at most MAX_CUT words. Each question must come just before its
-// answer. Book titles must be said in the episode. Headlines and summary lines are ours: no quote marks, no em
+// answer. A transcript misspelling of a spoken word can be mapped with "heard". Book titles must be said in the episode. Headlines and summary lines are ours: no quote marks, no em
 // dashes, and short. The transcripts live in sage-corpus/ (gitignored); pass --corpus=<dir> to point elsewhere.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -80,6 +80,9 @@ for (const f of files) {
   // Speaker labels ([David Senra]), timestamps ([1:04]) and >> turn markers are not spoken words.
   const raw = fs.readFileSync(file, 'utf8').replace(/^---[\s\S]*?\n---\n/, '').replace(/\[[^\]\n]{1,40}\]/g, ' ').replace(/>>/g, ' ');
   const T = words(raw);
+  // heard: { printed: transcript } for a word the machine transcript spells wrongly (a homophone such as red / read).
+  // The print carries the right word; the check reads it the way the transcript has it.
+  const loc = (text) => locate(T, Object.entries(e.heard || {}).reduce((t, [p, h]) => t.split(p).join(h), String(text)));
   for (const k of ['headline', 'dek']) {
     if (!e[k]) problems.push(`missing ${k}`);
     else {
@@ -100,7 +103,7 @@ for (const f of files) {
         const before = t.slice(0, m.index), after = t.slice(m.index + m[0].length);
         if (!before || !after) { skip++; continue; }
         const joined = before + (/[.?!,;:]$/.test(before) ? ' ' : /^[A-Z]/.test(after) ? '. ' : ' ') + after;
-        if (locate(T, joined).length) { t = joined; changed++; } else skip++; // a real cut stays
+        if (loc(joined).length) { t = joined; changed++; } else skip++; // a real cut stays
       }
       return t;
     };
@@ -116,7 +119,7 @@ for (const f of files) {
     for (const k of ['q', 'a']) if (count(x[k]) > LIMITS[k]) problems.push(`exchange ${i + 1} ${k} is ${count(x[k])} words (max ${LIMITS[k]})`);
     // An optional lead-in in our own words, for a question that needs context: short, no quote marks.
     if (x.context && (count(x.context) > 12 || /["“”]/.test(x.context))) problems.push(`exchange ${i + 1} context must be our own words, max 12, no quote marks`);
-    const qs = locate(T, x.q), as = locate(T, x.a);
+    const qs = loc(x.q), as = loc(x.a);
     if (!qs.length) problems.push(`exchange ${i + 1} question not found verbatim: "${String(x.q).slice(0, 70)}"`);
     if (!as.length) problems.push(`exchange ${i + 1} answer not found verbatim: "${String(x.a).slice(0, 70)}"`);
     if (qs.length && as.length && !qs.some(([, qe]) => as.some(([as0]) => as0 >= qe && as0 - qe <= MAX_QA_GAP)))
@@ -128,13 +131,13 @@ for (const f of files) {
     const n = count(st.text);
     if (n < LIMITS.storyMin || n > LIMITS.storyMax) problems.push(`story ${i + 1} is ${n} words (${LIMITS.storyMin} to ${LIMITS.storyMax})`);
     if ((String(st.text).match(/…/g) || []).length > 3) problems.push(`story ${i + 1} has more than 3 cuts`);
-    if (!locate(T, st.text).length) problems.push(`story ${i + 1} not found verbatim: "${String(st.text).slice(0, 70)}"`);
+    if (!loc(st.text).length) problems.push(`story ${i + 1} not found verbatim: "${String(st.text).slice(0, 70)}"`);
     if (!st.title || count(st.title) > LIMITS.storyTitle || /["“”]/.test(st.title)) problems.push(`story ${i + 1} title must be our own words, max ${LIMITS.storyTitle}, no quote marks`);
   });
   if (!e.pull) problems.push('missing pull');
   else {
     if (count(e.pull) > LIMITS.pull) problems.push(`pull is ${count(e.pull)} words (max ${LIMITS.pull})`);
-    if (!locate(T, e.pull).length) problems.push(`pull not found verbatim: "${e.pull}"`);
+    if (!loc(e.pull).length) problems.push(`pull not found verbatim: "${e.pull}"`);
   }
   for (const b of e.books || []) {
     // A book is a title, or { title, said } when it is spoken differently from how it is printed.
