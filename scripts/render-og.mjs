@@ -46,19 +46,16 @@ const rows = COMPANIES.map((name) => {
 }).join('');
 
 const template = fs.readFileSync('template.html', 'utf8');
-const typekit = template.match(/<link rel="stylesheet" href="(https:\/\/use\.typekit\.net\/[^"]+\.css)">/)?.[1];
-const display = template.match(/@font-face \{ font-family:"Schmalfette Grotesk";[^}]+\}/)?.[0];
-if (!typekit || !display) throw Error('Could not read the font links from template.html');
+// Fonts are self-hosted (assets/fonts, SIL OFL); the card page requests them and a route serves the local files.
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<link rel="stylesheet" href="${typekit}">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-  ${display}
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:1200px; height:630px; background:#fff; color:#000; overflow:hidden; }
-  body { font-family:"tt-commons-pro",Arial,sans-serif; padding:64px; display:grid; grid-template-rows:1fr auto; }
+  body { font-family:"Hanken Grotesk",Arial,sans-serif; padding:64px; display:grid; grid-template-rows:1fr auto; }
   .main { display:grid; grid-template-columns:45fr 55fr; gap:56px; align-items:center; }
-  h1 { font:400 120px/.88 "Schmalfette Grotesk",Impact,sans-serif; letter-spacing:-.01em; }
+  h1 { font:400 120px/.88 Anton,Impact,sans-serif; letter-spacing:-.01em; }
   .lede { font-size:32px; line-height:1.2; margin-top:24px; max-width:440px; }
   ul { list-style:none; border-top:1px solid #e3e3e3; }
   li { display:flex; align-items:center; gap:20px; height:80px; border-bottom:1px solid #e3e3e3; }
@@ -81,14 +78,15 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   const cardUrl = 'https://senrajobs.com/__og-card';
   await page.route(cardUrl, (route) => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }));
+  await page.route('https://senrajobs.com/assets/fonts/**', (route) => { const file = path.join('assets/fonts', path.basename(new URL(route.request().url()).pathname)); route.fulfill({ status: 200, contentType: file.endsWith('.css') ? 'text/css' : 'font/woff2', body: fs.readFileSync(file) }); });
   await page.goto(cardUrl, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   const fonts = await page.evaluate(() => ({
-    display: document.fonts.check('120px "Schmalfette Grotesk"'),
-    text: document.fonts.check('28px "tt-commons-pro"'),
+    display: document.fonts.check('120px Anton'),
+    text: document.fonts.check('28px "Hanken Grotesk"'),
     loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family),
   }));
-  if (!fonts.loaded.some((f) => /Schmalfette/.test(f)) || !fonts.loaded.some((f) => /tt-commons-pro/.test(f))) {
+  if (!fonts.loaded.some((f) => /Anton/.test(f)) || !fonts.loaded.some((f) => /Hanken Grotesk/.test(f))) {
     throw Error(`Site fonts did not load (loaded: ${fonts.loaded.join(', ') || 'none'}); refusing to write a card with fallback fonts`);
   }
   // html and body are pinned to 1200x630 with overflow hidden, so the root never grows. Measure every
