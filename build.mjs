@@ -120,8 +120,53 @@ const updated = fetchedAt
 // from the home template so it matches the Content-Security-Policy hash.
 const sectorLabels = fs.existsSync('company-sectors.json') ? JSON.parse(fs.readFileSync('company-sectors.json', 'utf8')) : null;
 const analyticsSnippet = fs.readFileSync('template.html', 'utf8').split('\r').join('').match(/<script data-posthog-fleet>.*?<\/script>/s)?.[0] || '';
-// The paperback concept page (/paperback): a static three.js page that shares the home page's analytics snippet.
-if (fs.existsSync('paperback-template.html')) fs.writeFileSync('paperback.html', fs.readFileSync('paperback-template.html', 'utf8').replace('__ANALYTICS__', () => analyticsSnippet));
+// The Underlined paperback: a shelf at /paperback and one three.js page per issue at /paperback/<n>, from the
+// manifest that scripts/paperback/make-issues.mjs writes. Both share the home page's analytics snippet.
+if (fs.existsSync('assets/paperback/issues.json')) {
+  const issues = JSON.parse(fs.readFileSync('assets/paperback/issues.json', 'utf8'));
+  const names = (list) => list.length <= 2 ? list.join(' and ') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
+  const ordinal = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  const issueTemplate = fs.readFileSync('paperback-template.html', 'utf8');
+  fs.rmSync('paperback', { recursive: true, force: true });
+  fs.mkdirSync('paperback');
+  for (const issue of issues) {
+    const guestNames = issue.guests.map((g) => g.name);
+    const count = guestNames.length === 1 ? 'the one guest' : `the ${guestNames.length} guests`;
+    const lede = `The guests of David Senra&rsquo;s podcast, one quarter at a time, as a paperback. Number ${ordinal[issue.number] || issue.number} holds ${count} from ${esc(issue.span)}${issue.inProgress ? ' so far' : ''}: their faces, their episodes, the companies they built, and where those companies are hiring.`;
+    const contents = [
+      [guestNames.length === 1 ? 'A page for the guest' : 'A page for every guest', 'Portrait, episode, companies and open roles, with ruled lines for your notes'],
+      [guestNames.length === 1 ? guestNames[0] : `From ${guestNames[0]} to ${guestNames.at(-1)}`, guestNames.length > 2 ? `${names(guestNames.slice(1, 6))}${guestNames.length > 7 ? ' and more' : ''}` : 'One conversation, on paper'],
+      ['The quarter in numbers', `${issue.guests.length} ${issue.guests.length === 1 ? 'guest' : 'guests'}, ${issue.companies} ${issue.companies === 1 ? 'company' : 'companies'}, ${issue.roles.toLocaleString('en-US')} open roles as of ${esc(issue.asOf)}`],
+    ].map(([a, b]) => `<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
+    const nav = issues.map((other) => `<li><a href="/paperback/${other.number}"${other.number === issue.number ? ' aria-current="page"' : ''}>No. ${other.number} &middot; ${esc(other.quarter)}</a></li>`).join('');
+    const title = `Underlined, No. ${issue.number}, ${issue.quarter}`;
+    const page = issueTemplate
+      .replace('__ANALYTICS__', () => analyticsSnippet)
+      .replaceAll('__TITLE__', esc(title))
+      .replaceAll('__DESCRIPTION__', esc(`The guests of David Senra's podcast from ${issue.span}${issue.inProgress ? ' so far' : ''}, as a paperback you can open, read and download. A fan concept, not affiliated with David Senra or Founders.`))
+      .replaceAll('__PATH__', `/paperback/${issue.number}`)
+      .replaceAll('__COVER__', `${issue.dir}/pages/page-01.jpg`)
+      .replaceAll('__LEDE__', lede)
+      .replaceAll('__ISSUE_LINE__', `No. ${issue.number} &middot; ${esc(issue.quarter)}${issue.inProgress ? ' &middot; in progress' : ''} &middot; ${issue.pages} pages, 6 &times; 9 in`)
+      .replaceAll('__CONTENTS__', contents)
+      .replaceAll('__ISSUE_NAV__', nav)
+      .replaceAll('__PDF__', issue.pdf)
+      .replaceAll('__DIR__', issue.dir)
+      .replaceAll('__PAGES__', String(issue.pages))
+      .replaceAll('__THICKNESS__', (0.18 + issue.pages * 0.014).toFixed(3))
+      .replaceAll('__QUARTER__', esc(issue.quarter))
+      .replaceAll('__N__', String(issue.number));
+    fs.writeFileSync(`paperback/${issue.number}.html`, page);
+  }
+  const shelf = [...issues].reverse().map((issue) => `<li><a href="/paperback/${issue.number}"><img src="${issue.dir}/pages/page-01.jpg" alt="Cover of Underlined, No. ${issue.number}, ${esc(issue.quarter)}" width="900" height="1350" loading="lazy" decoding="async"><b>No. ${issue.number} &middot; ${esc(issue.quarter)}</b><span>${issue.guests.length} ${issue.guests.length === 1 ? 'guest' : 'guests'}${issue.inProgress ? ', in progress' : ''}</span></a></li>`).join('');
+  fs.writeFileSync('paperback.html', fs.readFileSync('paperback-shelf-template.html', 'utf8')
+    .replace('__ANALYTICS__', () => analyticsSnippet)
+    .replaceAll('__TITLE__', 'Underlined, a paperback of David Senra&rsquo;s guests')
+    .replaceAll('__DESCRIPTION__', esc("The guests of David Senra's podcast, one quarter at a time, as paperbacks you can open, read and download. A fan concept, not affiliated with David Senra or Founders."))
+    .replaceAll('__COVER__', `${issues.at(-1).dir}/pages/page-01.jpg`)
+    .replaceAll('__SHELF__', shelf)
+    .replaceAll('__AS_OF__', esc(issues.at(-1).asOf)));
+}
 const sectorPages = buildSectorPages({ companyRows, labels: sectorLabels, generated: updated, analytics: analyticsSnippet });
 if (sectorPages.missing.length) throw new Error(`company-sectors.json has no sector for: ${sectorPages.missing.join(', ')}`);
 const career = careerResearch(JSON.parse(fs.readFileSync('reports/guest-career-history.json', 'utf8')));

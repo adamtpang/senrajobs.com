@@ -12,7 +12,10 @@ function webglAvailable() {
 }
 if (!webglAvailable()) { fallback.hidden = false; throw new Error('WebGL unavailable; showing the still cover'); }
 
-const W = 6, H = 9, D = 0.5, BOARD = 0.022;
+// The issue comes from the page: its asset folder, page count and thickness.
+const ISSUE_DIR = stage.dataset.dir, LAST = Number(stage.dataset.pages);
+const W = 6, H = 9, D = Number(stage.dataset.thickness) || 0.5, BOARD = 0.022;
+const pageImage = (n) => `${ISSUE_DIR}/pages/page-${String(n).padStart(2, '0')}.jpg`;
 const paper = new THREE.Color('#f7f5f0');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -42,7 +45,7 @@ scene.add(fill);
 
 const loader = new THREE.TextureLoader();
 const maxAniso = renderer.capabilities.getMaxAnisotropy();
-const texture = (file) => { const t = loader.load(`/assets/paperback/${file}`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t; };
+const texture = (url) => { const t = loader.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t; };
 
 // Page edges: many fine lines, slightly uneven, like a stack of uncoated paper.
 function edgeTexture(lines, vertical) {
@@ -73,9 +76,9 @@ const part = (geometry, materials, position) => {
   return mesh;
 };
 // Box material order: +x, -x, +y, -y, +z, -z. The spine is on the left (-x) when the front faces you.
-part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture('pages/page-01.jpg') }), plain], [0, 0, D / 2 - BOARD / 2]);
-part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture('pages/page-21.jpg') })], [0, 0, -D / 2 + BOARD / 2]);
-part(new THREE.BoxGeometry(BOARD, H, D), [plain, matte({ map: texture('spine.jpg') }), plain, plain, plain, plain], [-W / 2 + BOARD / 2, 0, 0]);
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture(pageImage(1)) }), plain], [0, 0, D / 2 - BOARD / 2]);
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture(pageImage(LAST)) })], [0, 0, -D / 2 + BOARD / 2]);
+part(new THREE.BoxGeometry(BOARD, H, D), [plain, matte({ map: texture(`${ISSUE_DIR}/spine.jpg`) }), plain, plain, plain, plain], [-W / 2 + BOARD / 2, 0, 0]);
 const edges = matte({ map: edgeTexture(220, true), roughness: 0.95 });
 const ends = matte({ map: edgeTexture(220, false), roughness: 0.95 });
 part(new THREE.BoxGeometry(W - 0.07, H - 0.07, D - 2 * BOARD), [edges, plain, ends, ends, plain, plain], [-0.01, 0, 0]);
