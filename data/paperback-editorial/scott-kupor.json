@@ -12,6 +12,7 @@
    "a": "Yeah, so I had a manager who told me that they're like, you guys suck… And I told her this, I'm like, look, that is the worst pitch I've ever heard. Like there's not a single person under the age of 30 today who is thinking about lifetime employment."
   }
  ],
- "pull": "In fact, we declared the last day of paper in the mine on June 30th.",
- "books": []
+ "pull": "In fact, we declared last day of paper in the mine on June 30th.",
+ "books": [],
+ "heard": {"declared last day": "declared the last day"}
 }

@@ -5,7 +5,7 @@
  "exchanges": [
   {
    "q": "You want to be the best in the world at what you do, even if that's not possible. Can you talk a little bit more about that?",
-   "a": "I either choose to do something and then… try to be the best or part of the best team or I will try not to do it at all… All sorts of rewards emotional and material are at the extremes… Same with my job and my colleagues trying to build best company there ever was. And we understand that's aspirational and likely nearly impossible. But I think if we get close to that accomplishment, the rewards, the fulfillment, the satisfaction, the learning along the way, financial rewards will be just exponentially greater than just doing well enough."
+   "a": "I either choose to do something and then… try to be the best or part of the best team or I will try not to do it at all… All sorts of rewards emotional and material are at the extremes… Same with my job and my colleagues trying to build best company there ever was. And we understand that's aspirational and unlikely, nearly impossible. But I think if we get close to that accomplishment, the rewards, the fulfillment, the satisfaction, the learning along the way, financial rewards will be just exponentially greater than just doing well enough."
   },
   {
    "q": "Why talent let's say over experience?",
@@ -16,5 +16,6 @@
  "books": [
   "Extreme Ownership",
   "Rafa"
- ]
+ ],
+ "heard": {"unlikely, nearly": "likely nearly"}
 }

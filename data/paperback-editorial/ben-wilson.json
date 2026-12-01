@@ -5,7 +5,7 @@
  "exchanges": [
   {
    "q": "Why did you start “How to Take Over the World” to begin with?",
-   "a": "Well, because I wanted it to exist in the world. Essentially, I was reading this biography of Napoleon, and I found myself extremely inspired. And at the time, I was listening to the Tim Ferriss podcast… And so I started thinking to myself, “Who do I wish Tim Ferriss would interview?”. And I realized I wished Tim Ferriss could interview Napoleon. Obviously, that was impossible, but I immediately had the realization, “Well, I could do that. I could be Tim Ferriss for dead people,”… And so I thought, “Oh, okay, there’s no way that I’m the only person who’s interested in this, so I’ll make it.”"
+   "a": "Well, because I wanted it to exist in the world. Essentially, I was reading this biography of Napoleon, and I found myself extremely inspired. And at the time, I was listening to the Tim Ferriss podcast… And so I started thinking to myself, “Who do I wish Tim Ferriss would interview?”. And I realized I wish Tim Ferriss could interview Napoleon. Obviously, that was impossible, but I immediately had the realization, “Well, I could do that. I could be Tim Ferriss for dead people,”… And so I thought, “Oh, okay, there’s no way that I’m the only person who’s interested in this, so I’ll make it.”"
   },
   {
    "q": "So why do you think breaking trade-offs is such a profound idea?",
@@ -19,5 +19,6 @@
    "said": "Education of a Bodybuilder"
   },
   "Shoe Dog"
- ]
+ ],
+ "heard": {"I realized I wish Tim": "I realized I wished Tim"}
 }

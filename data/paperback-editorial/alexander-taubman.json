@@ -9,12 +9,13 @@
   },
   {
    "context": "On the grandfather who built shopping centers",
-   "q": "There’s a great quote that you gave me about him called “threshold resistance.”… Can you talk about the idea? Why would it be called threshold resistance?",
+   "q": "There’s a great book that you gave me about him called “threshold resistance.”… Can you talk about the idea? Why would it be called threshold resistance?",
    "a": "The whole concept of threshold resistance is you want the shopper to be more likely to go into the store… you’d have to go through the windows in some dark alley in order to get to the door in the back… So his idea was bring the door to the front, have no threshold."
   }
  ],
  "pull": "If we have to force someone to use our Nexus platform, then the platform’s not good enough.",
  "books": [
   "Cable Cowboy"
- ]
+ ],
+ "heard": {"great book that": "great quote that"}
 }
