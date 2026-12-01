@@ -120,6 +120,8 @@ const updated = fetchedAt
 // from the home template so it matches the Content-Security-Policy hash.
 const sectorLabels = fs.existsSync('company-sectors.json') ? JSON.parse(fs.readFileSync('company-sectors.json', 'utf8')) : null;
 const analyticsSnippet = fs.readFileSync('template.html', 'utf8').split('\r').join('').match(/<script data-posthog-fleet>.*?<\/script>/s)?.[0] || '';
+// The paperback concept page (/paperback): a static three.js page that shares the home page's analytics snippet.
+if (fs.existsSync('paperback-template.html')) fs.writeFileSync('paperback.html', fs.readFileSync('paperback-template.html', 'utf8').replace('__ANALYTICS__', () => analyticsSnippet));
 const sectorPages = buildSectorPages({ companyRows, labels: sectorLabels, generated: updated, analytics: analyticsSnippet });
 if (sectorPages.missing.length) throw new Error(`company-sectors.json has no sector for: ${sectorPages.missing.join(', ')}`);
 const career = careerResearch(JSON.parse(fs.readFileSync('reports/guest-career-history.json', 'utf8')));

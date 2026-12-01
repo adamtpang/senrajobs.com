@@ -1,0 +1,136 @@
+// senrajobs.com/paperback: the Underlined paperback concept as a 3D object.
+// Units are inches: a 6 x 9 trade paperback, half an inch thick.
+import * as THREE from './three.module.min.js';
+import { OrbitControls } from './OrbitControls.js';
+
+const stage = document.getElementById('stage');
+const fallback = document.getElementById('fallback');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function webglAvailable() {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+}
+if (!webglAvailable()) { fallback.hidden = false; throw new Error('WebGL unavailable; showing the still cover'); }
+
+const W = 6, H = 9, D = 0.5, BOARD = 0.022;
+const paper = new THREE.Color('#efe6d3');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 200);
+camera.position.set(7, 2.6, 18.5);
+
+scene.add(new THREE.HemisphereLight("#fffdf8", "#e2dacb", 1.6));
+const key = new THREE.DirectionalLight('#fff6e8', 2.4);
+key.position.set(3, 22, 7);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.radius = 6;
+Object.assign(key.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 50 });
+scene.add(key);
+const fill = new THREE.DirectionalLight('#fffdf8', 1.5);
+fill.position.set(-10, 4, -6);
+scene.add(fill);
+
+const loader = new THREE.TextureLoader();
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+const texture = (file) => { const t = loader.load(`/assets/paperback/${file}`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t; };
+
+// Page edges: many fine lines, slightly uneven, like a stack of uncoated paper.
+function edgeTexture(lines, vertical) {
+  const c = document.createElement('canvas');
+  c.width = vertical ? 1024 : 64; c.height = vertical ? 64 : 1024;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f4eee2'; g.fillRect(0, 0, c.width, c.height);
+  const span = vertical ? c.width : c.height;
+  for (let i = 0; i < lines; i++) {
+    const p = (i / lines) * span + Math.random() * 0.8;
+    g.fillStyle = `rgba(120, 105, 85, ${0.05 + Math.random() * 0.09})`;
+    if (vertical) g.fillRect(p, 0, 0.9, c.height); else g.fillRect(0, p, c.width, 0.9);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+  return t;
+}
+const matte = (opts) => new THREE.MeshStandardMaterial({ roughness: 0.86, metalness: 0, ...opts });
+const plain = matte({ color: paper });
+
+const book = new THREE.Group();
+scene.add(book);
+const part = (geometry, materials, position) => {
+  const mesh = new THREE.Mesh(geometry, materials);
+  mesh.position.set(...position);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  book.add(mesh);
+  return mesh;
+};
+// Box material order: +x, -x, +y, -y, +z, -z. The spine is on the left (-x) when the front faces you.
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture('front.jpg') }), plain], [0, 0, D / 2 - BOARD / 2]);
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture('back.jpg') })], [0, 0, -D / 2 + BOARD / 2]);
+part(new THREE.BoxGeometry(BOARD, H, D), [plain, matte({ map: texture('spine.jpg') }), plain, plain, plain, plain], [-W / 2 + BOARD / 2, 0, 0]);
+const edges = matte({ map: edgeTexture(220, true), roughness: 0.95 });
+const ends = matte({ map: edgeTexture(220, false), roughness: 0.95 });
+part(new THREE.BoxGeometry(W - 0.07, H - 0.07, D - 2 * BOARD), [edges, plain, ends, ends, plain, plain], [-0.01, 0, 0]);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.09 }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -H / 2 - 0.02;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.enablePan = false;
+controls.minDistance = 11;
+controls.maxDistance = 38;
+controls.minPolarAngle = 0.35;
+controls.maxPolarAngle = Math.PI / 2 - 0.04;
+controls.autoRotate = !reduceMotion;
+controls.autoRotateSpeed = 0.55;
+controls.target.set(0, 0, 0);
+controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+// Front, Spine and Back buttons ease the camera to a fixed viewpoint.
+const views = { front: [5, 1.8, 19], spine: [-19, 1.8, 5], back: [-5, 1.8, -19] };
+let flight = null;
+document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => {
+  controls.autoRotate = false;
+  const to = new THREE.Vector3(...views[button.dataset.view]);
+  if (reduceMotion) { camera.position.copy(to); return; }
+  const from = new THREE.Spherical().setFromVector3(camera.position), end = new THREE.Spherical().setFromVector3(to);
+  let turn = end.theta - from.theta;
+  turn = Math.atan2(Math.sin(turn), Math.cos(turn)); // the short way round
+  flight = { from, end, turn, start: performance.now(), ms: 1000 };
+  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+}));
+
+function resize() {
+  const { clientWidth: w, clientHeight: h } = stage;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+renderer.setAnimationLoop((now) => {
+  if (flight) {
+    const t = Math.min(1, (now - flight.start) / flight.ms);
+    const e = 1 - Math.pow(1 - t, 3);
+    // Orbit around the book rather than cutting through it.
+    camera.position.setFromSpherical(new THREE.Spherical(flight.from.radius + (flight.end.radius - flight.from.radius) * e, flight.from.phi + (flight.end.phi - flight.from.phi) * e, flight.from.theta + flight.turn * e));
+    if (t === 1) flight = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+stage.dataset.ready = 'true';
