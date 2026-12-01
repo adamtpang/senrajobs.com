@@ -24,9 +24,34 @@ let spread = 0, page = 1, turning = null;
 const preload = new Set();
 const warm = (n) => { if (n && n >= 1 && n <= PAGES && !preload.has(n)) { preload.add(n); const i = new Image(); i.src = src(n); } };
 
+// Each page's text and where its lines sit (written by scripts/paperback/make-issues.mjs). It is laid over the
+// page image as invisible, selectable text, so a page can be copied from, searched and read by a screen reader.
+let TEXT = null;
+fetch(`${DIR}/pages/text.json`).then((r) => (r.ok ? r.json() : null)).then((t) => { TEXT = t; if (reader.open) render(); }).catch(() => {});
+function fit(layer) {
+  // Stretch each line to the width it has in print (the layer uses a stand-in font).
+  const width = layer.getBoundingClientRect().width;
+  if (!width) return;
+  const spans = [...layer.children], measured = spans.map((s) => s.getBoundingClientRect().width / (Number(s.dataset.k) || 1));
+  spans.forEach((s, i) => { if (measured[i]) { const k = (Number(s.dataset.w) * width) / measured[i]; s.dataset.k = k; s.style.transform = `scaleX(${k})`; } });
+}
+function setText(holder, n) {
+  let layer = holder.querySelector('.reader-text');
+  if (!layer) { layer = document.createElement('div'); layer.className = 'reader-text'; holder.appendChild(layer); }
+  if (layer.dataset.page === String(n || '')) { fit(layer); return; }
+  layer.dataset.page = n || ''; layer.textContent = '';
+  for (const [text, x, y, w, h, size] of (n && TEXT && TEXT[n - 1]) || []) {
+    const s = document.createElement('span');
+    s.textContent = text + ' '; s.dataset.w = w;
+    s.style.cssText = `left:${x * 100}%;top:${y * 100}%;height:${h * 100}%;font-size:${size * 100}cqh;line-height:${h * 100}cqh;`;
+    layer.appendChild(s);
+  }
+  fit(layer);
+}
 function setImg(img, n) {
   img.parentElement.hidden = !n;
   if (n) { img.src = src(n); img.alt = n === 1 ? 'Front cover' : n === PAGES ? 'Back cover' : `Page ${n}`; }
+  if (TEXT) setText(img.parentElement, n);
 }
 function render() {
   if (single.matches) {
@@ -80,6 +105,7 @@ function open() {
   if (reader.open) return;
   render();
   reader.showModal();
+  render();
   nextButton.focus();
   if (window.posthog?.capture) window.posthog.capture('paperback_reader_opened');
 }
@@ -106,6 +132,7 @@ function setZoom(on, e) {
 }
 // Wide screens: click the right half to go on, the left half to go back. Phones: tap to zoom in and out.
 book.addEventListener('click', (e) => {
+  if (!getSelection().isCollapsed) return; // a drag that selected text is not a page turn
   if (single.matches) { setZoom(!reader.classList.contains('zoomed'), e); return; }
   const box = book.getBoundingClientRect(); turn(e.clientX > box.left + box.width / 2 ? 1 : -1);
 });

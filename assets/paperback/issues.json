@@ -5,6 +5,7 @@
   "key": "2025-Q3",
   "span": "July to September 2025",
   "inProgress": false,
+  "through": "",
   "guests": [
    {
     "name": "Daniel Ek",
@@ -13,7 +14,7 @@
   ],
   "pages": 14,
   "pdf": "/assets/paperback/issues/1/david-senra-guests-no1-2025-q3.pdf",
-  "pdfBytes": 596650,
+  "pdfBytes": 596651,
   "dir": "/assets/paperback/issues/1"
  },
  {
@@ -22,6 +23,7 @@
   "key": "2025-Q4",
   "span": "October to December 2025",
   "inProgress": false,
+  "through": "",
   "guests": [
    {
     "name": "Michael Dell",
@@ -50,7 +52,7 @@
   ],
   "pages": 18,
   "pdf": "/assets/paperback/issues/2/david-senra-guests-no2-2025-q4.pdf",
-  "pdfBytes": 1846424,
+  "pdfBytes": 1846427,
   "dir": "/assets/paperback/issues/2"
  },
  {
@@ -59,6 +61,7 @@
   "key": "2026-Q1",
   "span": "January to March 2026",
   "inProgress": false,
+  "through": "",
   "guests": [
    {
     "name": "John Mackey",
@@ -95,7 +98,7 @@
   ],
   "pages": 24,
   "pdf": "/assets/paperback/issues/3/david-senra-guests-no3-2026-q1.pdf",
-  "pdfBytes": 2525173,
+  "pdfBytes": 2525179,
   "dir": "/assets/paperback/issues/3"
  },
  {
@@ -104,6 +107,7 @@
   "key": "2026-Q2",
   "span": "April to June 2026",
   "inProgress": false,
+  "through": "",
   "guests": [
    {
     "name": "Evan Spiegel",
@@ -152,7 +156,7 @@
   ],
   "pages": 30,
   "pdf": "/assets/paperback/issues/4/david-senra-guests-no4-2026-q2.pdf",
-  "pdfBytes": 3460682,
+  "pdfBytes": 3458732,
   "dir": "/assets/paperback/issues/4"
  },
  {
@@ -161,6 +165,7 @@
   "key": "2026-Q3",
   "span": "July to September 2026",
   "inProgress": false,
+  "through": "",
   "guests": [
    {
     "name": "Jonathan Ross",
@@ -233,7 +238,7 @@
   ],
   "pages": 42,
   "pdf": "/assets/paperback/issues/5/david-senra-guests-no5-2026-q3.pdf",
-  "pdfBytes": 5196271,
+  "pdfBytes": 5196363,
   "dir": "/assets/paperback/issues/5"
  },
  {
@@ -242,6 +247,7 @@
   "key": "2026-Q4",
   "span": "October to December 2026",
   "inProgress": true,
+  "through": "2026-11-29",
   "guests": [
    {
     "name": "Jeremy Stern",
@@ -310,7 +316,7 @@
   ],
   "pages": 40,
   "pdf": "/assets/paperback/issues/6/david-senra-guests-no6-2026-q4.pdf",
-  "pdfBytes": 4741284,
+  "pdfBytes": 4741612,
   "dir": "/assets/paperback/issues/6"
  }
 ]

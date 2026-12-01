@@ -132,7 +132,7 @@ if (fs.existsSync('assets/paperback/issues.json')) {
   const shortDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const render = (issue, path) => {
     const carousel = issues.map((other) => `<a href="/paperback/${other.number}"${other.number === issue.number ? ' aria-current="page"' : ''}><b>${esc(other.quarter)}</b><small>(No. ${other.number})</small></a>`).join('');
-    const status = `${issue.guests.length} ${issue.guests.length === 1 ? 'guest' : 'guests'}${issue.inProgress ? ' &middot; in progress' : ''}`;
+    const status = `${issue.guests.length} ${issue.guests.length === 1 ? 'guest' : 'guests'}${issue.through ? ` &middot; through ${shortDate(issue.through)}` : ''}`;
     const title = `David Senra, Guests, ${issue.quarter}`;
     return template
       .replace('__ANALYTICS__', () => analyticsSnippet)

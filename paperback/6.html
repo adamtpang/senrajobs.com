@@ -81,6 +81,11 @@
   .reader-page { position:relative; background:#fff; overflow:hidden; }
   .reader-page[hidden] { display:block !important; visibility:hidden; }
   .reader-book.single .reader-page[data-side="left"] { display:none !important; }
+  .reader-page { container-type:size; }
+  /* The page's own text, laid over its image: invisible, but it can be selected, searched and read aloud. */
+  .reader-text { position:absolute; inset:0; overflow:hidden; line-height:1; font-family:Georgia,"Times New Roman",serif; }
+  .reader-text span { position:absolute; white-space:pre; color:transparent; transform-origin:0 0; cursor:text; }
+  .reader-text span::selection { background:rgba(60,120,255,.32); color:transparent; }
   .reader-page img { display:block; width:100%; height:100%; object-fit:cover; user-select:none; -webkit-user-drag:none; }
   .reader-book[data-edge="spread"] [data-side="left"]::after { content:""; position:absolute; inset:0 0 0 auto; width:28px; background:linear-gradient(to left, rgba(0,0,0,.10), transparent); pointer-events:none; }
   .reader-book[data-edge="spread"] [data-side="right"]::after { content:""; position:absolute; inset:0 auto 0 0; width:28px; background:linear-gradient(to right, rgba(0,0,0,.10), transparent); pointer-events:none; }
@@ -133,7 +138,7 @@
   <div id="fallback" hidden><button type="button" class="fallback-open" data-open-reader aria-label="Open No. 6"><img src="/assets/paperback/issues/6/pages/page-01.jpg" alt="Cover of David Senra, Guests, Q4 2026" width="900" height="1350"></button></div>
 </main>
 <footer class="bottom">
-  <span class="ui left">No. 6 &middot; 16 guests &middot; in progress</span>
+  <span class="ui left">No. 6 &middot; 16 guests &middot; through Nov 29</span>
   <span class="ui fan">A fan edition. Not affiliated with David Senra.</span>
 </footer>
 <dialog id="reader" aria-label="David Senra, Guests, Q4 2026" data-dir="/assets/paperback/issues/6" data-pages="40">
@@ -153,7 +158,7 @@
   </div>
   <p class="reader-hint"><span class="wide">Arrow keys or click the page to turn.</span><span class="narrow">Tap the page to zoom. Swipe or use the arrows to turn.</span></p>
 </dialog>
-<script type="module" src="/assets/paperback/reader.js?v=dfb975afcdde"></script>
-<script type="module" src="/assets/paperback/paperback.js?v=dfb975afcdde"></script>
+<script type="module" src="/assets/paperback/reader.js?v=76a442b71f1f"></script>
+<script type="module" src="/assets/paperback/paperback.js?v=76a442b71f1f"></script>
 </body>
 </html>

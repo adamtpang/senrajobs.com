@@ -1,7 +1,8 @@
 // Builds every issue of the paperback: one numbered book per quarter of David Senra podcast guests.
 // Run from the repo root: node scripts/paperback/make-issues.mjs [--only=6]
 // Writes assets/paperback/issues/<n>/ (pages/page-XX.jpg, spine.jpg, the PDF) and assets/paperback/issues.json.
-// Issue 1 is the first quarter with a guest; the quarter in progress is the last issue and is marked as such.
+// Issue 1 is the first quarter with a guest; the current quarter is the last issue and says which date it runs through.
+// Every page's text is also saved with its position (pages/text.json), so the reader can lay real text over the page image.
 // Facts come from guests.json, photos.json, jobs.json and company-logos.json. Each guest gets a spread: the
 // portrait on the left, and on the right the words in data/paperback-editorial/<slug>.json (a headline and a
 // summary line that are ours, and exchanges and a pull quote that are the speakers' own words, checked against
@@ -243,6 +244,8 @@ function issueHtml(key, number, portraits, big) {
   const quarter = `Q${q} ${year}`, span = `${MONTHS[(q - 1) * 3]} to ${MONTHS[q * 3 - 1]} ${year}`;
   const issue = dated.filter((g) => quarterOf(g.date) === key).sort((a, b) => a.date.localeCompare(b.date)).map((g) => enrich(g, portraits, big));
   const word = WORDS[number] || String(number);
+  // The current quarter is an edition that runs through its latest episode.
+  const last = issue.at(-1).date, through = inProgress ? `through ${Number(last.slice(8))} ${MONTHS[Number(last.slice(5, 7)) - 1]}` : '';
   const head = `David Senra &middot; ${quarter}`;
   const pages = [];
 
@@ -250,7 +253,7 @@ function issueHtml(key, number, portraits, big) {
   // white, where the guests' portraits (white backgrounds) sit. Back and spine use the same split.
   pages.push(`<section class="page" style="background:#fff;color:#111;">
   <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;color:#fff;">
-    <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(255,255,255,.55);"><span>No. ${number}</span><span>${quarter}${inProgress ? ' &middot; in progress' : ''}</span></div>
+    <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(255,255,255,.55);"><span>No. ${number}</span><span>${quarter}${through ? ` &middot; ${through}` : ''}</span></div>
     <div style="position:absolute;left:0.47in;bottom:0.66in;${SERIF}font-size:50pt;line-height:.98;font-weight:500;letter-spacing:-.018em;font-variation-settings:'opsz' 60;color:#fff;">David Senra</div>
     <div style="position:absolute;left:0.5in;bottom:0.34in;${SERIF}font-style:italic;font-size:11pt;color:rgba(255,255,255,.75);">Guests, ${span}. A fan edition.</div>
   </div>
@@ -261,12 +264,12 @@ function issueHtml(key, number, portraits, big) {
   pages.push(`<section class="page recto"><div style="position:absolute;top:2.6in;left:0.75in;right:1.1in;">
   <div style="font-size:30pt;line-height:1.05;font-weight:400;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">David Senra</div>
   <div style="font-size:12pt;font-style:italic;color:#333;margin-top:10pt;">Guests, ${span}</div>
-  <div style="${EYEBROW}color:var(--soft);margin-top:42pt;">A fan edition &middot; Number ${word}${inProgress ? ' &middot; in progress' : ''}</div>
+  <div style="${EYEBROW}color:var(--soft);margin-top:42pt;">A fan edition &middot; Number ${word}${through ? ` &middot; ${through}` : ''}</div>
 </div></section>`);
   // Page 2, colophon (verso)
   pages.push(`<section class="page verso"><div class="block" style="top:auto;bottom:1in;"><div style="font-size:7.4pt;line-height:11pt;color:var(--soft);">
   <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">A fan edition. Not affiliated with or endorsed by David Senra, Founders, or any guest or company in it.</p>
-  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">Names, episode titles and dates are from the show&rsquo;s public episode feed; portraits are its episode artwork, cropped. Quotes are the speakers&rsquo; own words from the episodes, with filler words removed and cuts marked; headlines and summary lines are ours.${inProgress ? ` The quarter is still in progress; this edition runs through ${longDate(issue.at(-1).date)}.` : ''}</p>
+  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">Names, episode titles and dates are from the show&rsquo;s public episode feed; portraits are its episode artwork, cropped. Quotes are the speakers&rsquo; own words from the episodes, with filler words removed and cuts marked; headlines and summary lines are ours.${inProgress ? ` This edition covers the quarter through ${longDate(last)}.` : ''}</p>
   <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;">Set in Source Serif 4 and Hanken Grotesk.</p>
 </div></div><div class="folio">2</div></section>`);
   // Page 3, contents and a short note (recto). Guest spreads then start on page 4, portrait on the left.
@@ -312,7 +315,7 @@ function issueHtml(key, number, portraits, big) {
   // Interior: white paper, black text, grey for secondary lines.
   const paperColours = ':root { --paper:#fff; --ink:#111; --soft:#6b6b6b; --faint:#9a9a9a; --gold:#111; --note:#444; --rule:#dedede; }';
   const html = `${styleHead.replace(/<title>[^<]*<\/title>/, `<title>David Senra, Guests, ${quarter}</title>`).replace('</style>', `${paperColours}\n@media print { #spine { display: none !important; } }\n</style>`)}<body>\n${pages.join('\n')}\n${spine}\n</body>\n</html>\n`;
-  return { html, meta: { number, quarter, key, span, inProgress, guests: issue.map((g) => ({ name: g.name, date: g.date })), pages: pages.length } };
+  return { html, meta: { number, quarter, key, span, inProgress, through: inProgress ? last : '', guests: issue.map((g) => ({ name: g.name, date: g.date })), pages: pages.length } };
 }
 
 // Render each issue: check the layout, print the PDF, save page images and the spine.
@@ -357,6 +360,32 @@ for (const [i, key] of keys.entries()) {
     return out;
   }));
   if (problems.length) throw Error(`Issue ${number} (${meta.quarter}): ${problems.join('; ')}`);
+  // The text of every page, line by line, with where each line sits (fractions of the page): [text, x, y, width, height, font size].
+  const text = await page.evaluate(() => [...document.querySelectorAll('.page')].map((pg) => {
+    const box = pg.getBoundingClientRect(), lines = [], range = document.createRange();
+    const walker = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT);
+    let cur = null;
+    for (let node; (node = walker.nextNode());) {
+      const cs = getComputedStyle(node.parentElement);
+      if (cs.visibility === 'hidden' || cs.writingMode !== 'horizontal-tb') continue;
+      const size = parseFloat(cs.fontSize);
+      let firstInNode = true;
+      for (const m of node.data.matchAll(/\S+/g)) {
+        range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+        const r = range.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        const word = cs.textTransform === 'uppercase' ? m[0].toUpperCase() : m[0];
+        const gap = cur ? r.left - cur.right : 0;
+        if (cur && cur.size === size && Math.abs(r.top - cur.top) < 2 && gap > -1 && gap < size * 1.5) {
+          cur.text += (firstInNode && gap < size * 0.12 && !/^\s/.test(node.data) ? '' : ' ') + word; cur.right = r.right;
+        } else { cur = { text: word, left: r.left, top: r.top, right: r.right, height: r.height, size }; lines.push(cur); }
+        firstInNode = false;
+      }
+    }
+    const f = (v) => Math.round(v * 1e4) / 1e4;
+    return lines.map((l) => [l.text, f((l.left - box.left) / box.width), f((l.top - box.top) / box.height), f((l.right - l.left) / box.width), f(l.height / box.height), f(l.size / box.height)]);
+  }));
+  fs.writeFileSync(path.join(out, 'pages', 'text.json'), JSON.stringify(text) + '\n');
   const pdf = `david-senra-guests-no${number}-${key.toLowerCase()}.pdf`;
   for (const old of fs.readdirSync(out).filter((f) => f.endsWith('.pdf'))) fs.unlinkSync(path.join(out, old));
   await page.pdf({ path: path.join(out, pdf), width: '6in', height: '9in', printBackground: true, preferCSSPageSize: true });
@@ -389,7 +418,7 @@ for (const [i, key] of keys.entries()) {
     await card.close();
   }
   manifest.push({ ...meta, pdf: `/assets/paperback/issues/${number}/${pdf}`, pdfBytes: fs.statSync(path.join(out, pdf)).size, dir: `/assets/paperback/issues/${number}` });
-  console.log(`No. ${number} ${meta.quarter}${meta.inProgress ? ' (in progress)' : ''}: ${meta.guests.length} guest${meta.guests.length === 1 ? '' : 's'}, ${meta.pages} pages, ${(fs.statSync(path.join(out, pdf)).size / 1e6).toFixed(1)} MB`);
+  console.log(`No. ${number} ${meta.quarter}${meta.through ? ` (through ${meta.through})` : ''}: ${meta.guests.length} guest${meta.guests.length === 1 ? '' : 's'}, ${meta.pages} pages, ${(fs.statSync(path.join(out, pdf)).size / 1e6).toFixed(1)} MB`);
 }
 await browser.close();
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 1) + '\n');
