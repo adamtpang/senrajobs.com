@@ -113,6 +113,8 @@ for (const f of files) {
   if (!Array.isArray(e.exchanges) || e.exchanges.length !== 2) problems.push('needs exactly 2 exchanges');
   (e.exchanges || []).forEach((x, i) => {
     for (const k of ['q', 'a']) if (count(x[k]) > LIMITS[k]) problems.push(`exchange ${i + 1} ${k} is ${count(x[k])} words (max ${LIMITS[k]})`);
+    // An optional lead-in in our own words, for a question that needs context: short, no quote marks.
+    if (x.context && (count(x.context) > 12 || /["“”]/.test(x.context))) problems.push(`exchange ${i + 1} context must be our own words, max 12, no quote marks`);
     const qs = locate(T, x.q), as = locate(T, x.a);
     if (!qs.length) problems.push(`exchange ${i + 1} question not found verbatim: "${String(x.q).slice(0, 70)}"`);
     if (!as.length) problems.push(`exchange ${i + 1} answer not found verbatim: "${String(x.a).slice(0, 70)}"`);
