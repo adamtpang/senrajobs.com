@@ -149,6 +149,7 @@ function fitDistance() {
 }
 function resize() {
   const { clientWidth: w, clientHeight: h } = stage;
+  if (!w || !h) return; // a hidden or zero-sized tab: wait for a real size, or the camera goes to NaN for good
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
