@@ -17,5 +17,11 @@
  "books": [
   "Cable Cowboy"
  ],
- "heard": {"great book that": "great quote that"}
+ "heard": {"great book that": "great quote that"},
+ "stories": [
+  {
+   "title": "Twenty go-kart tracks",
+   "text": "We did a funny thing where we ended up like, we built one of the largest go-kart track companies in America. We partnered with 20 different locally owned go-kart tracks and created a platform.… And we realized there’s some really great businesses out there that people don’t spend a lot of time thinking about. And what if we could bring the world-class technology expertise of some of the companies like Ramp and Cognition and the labs, and you could bring some of that type of world-class AI team to the Main Street American businesses and enterprises? And that was the idea."
+  }
+ ]
 }

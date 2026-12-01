@@ -16,5 +16,11 @@
  "books": [
   "The Hitchhiker's Guide to the Galaxy"
  ],
- "heard": {"we learned how": "we learn how"}
+ "heard": {"we learned how": "we learn how"},
+ "stories": [
+  {
+   "title": "The creators had different problems",
+   "text": "When we started testing the dubbing idea with a lot of initially creators, the message we are getting back from the creators is like, \"Great, I would love to get dubbing one day, but today I have different problems. My problems are: I want to post-produce and change the line that was recorded in the wrong way.\" Or, \"Before I record my video, I want to be able to narrate the script and see how it sounds.\" Or, \"Instead of me speaking over a video, could I just have AI speak over that? So before I even think about dubbing, can you give me that?\" And that for us, it was like, okay, before we can solve dubbing, let's solve the research component to generate speech and make it sound great. And on the product side, let's actually deliver for people to be able to just narrate content. So let's pin down and ignore for a second the language shift."
+  }
+ ]
 }

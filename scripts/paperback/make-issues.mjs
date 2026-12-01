@@ -214,14 +214,15 @@ function guestSpread(g, number, folio) {
   return [photo, text];
 }
 
-// A story spread, after Humans of New York: one moment in the guest's own words. Left, a black page with a
-// the whole portrait and our title; right, the story set large. Stories come from the guest's
+// A story spread, after Humans of New York: one moment in the guest's own words. Left, the portrait filling the
+// page as it does on the guest's first spread, fading to black under our title; right, the story set large. Stories come from the guest's
 // editorial file and are checked word for word like every other quote.
 function storySpread(g, story, folio) {
   const left = `<section class="page verso" style="background:#0e0e0e;color:#fff;">
-  ${g.big ? `<img src="${g.big}" alt="" style="position:absolute;left:0.6in;top:0.6in;width:3.3in;height:auto;display:block;">` : ''}
-  <div style="position:absolute;left:0.6in;right:0.6in;top:5.45in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${esc(g.display)}</div>
-  <div style="position:absolute;left:0.58in;right:0.6in;top:5.78in;${SERIF}font-size:${story.title.length > 30 ? 28 : 34}pt;line-height:1.04;font-weight:500;letter-spacing:-.014em;font-variation-settings:'opsz' 60;">${esc(story.title)}</div>
+  ${g.big ? `<img src="${g.big}" alt="" style="position:absolute;left:0;top:0;display:block;width:100%;height:auto;">` : ''}
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,14,14,0) 57%,rgba(14,14,14,.85) 70%,#0e0e0e 77%);"></div>
+  <div style="position:absolute;left:0.6in;right:0.6in;top:6.95in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${esc(g.display)}</div>
+  <div style="position:absolute;left:0.58in;right:0.6in;top:7.2in;${SERIF}font-size:${story.title.length > 30 ? 26 : 30}pt;line-height:1.04;font-weight:500;letter-spacing:-.014em;font-variation-settings:'opsz' 60;">${esc(story.title)}</div>
   <div style="position:absolute;left:0.6in;right:0.6in;bottom:0.5in;${SERIF}font-style:italic;font-size:8.6pt;line-height:1.4;color:rgba(255,255,255,.7);">Told to David Senra, ${esc(longDate(g.date))}</div>
   <div class="folio" style="left:0.6in;bottom:0.28in;color:rgba(255,255,255,.5);">${folio}</div>
 </section>`;

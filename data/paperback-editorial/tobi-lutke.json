@@ -14,5 +14,11 @@
   }
  ],
  "pull": "My life’s a fractal of toolmaking.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "A documentary for the IPO roadshow",
+   "text": "In the IPO, we just looked for ways to, like, within the constrained rules by the SEC, do we have agency, where we can do different things? We sort of honed in on the IPO roadshow video. It’s like a horrible video player, the IPO roadshow website.… In every other IPO, we could find this CEO standing in front of a screen, camcorder, and just sort of going through the same slides. We’re like, “There’s no rule for that.… Let’s go through the history of why this company exists and why it’s important.” And we said, “What video can be put onto this space where no one expects it, that will somehow hook people into full-screen the video within the first 20 seconds, and actually watch the entire thing?” And we heard so much about this on the road. Like, so many people were like, “I always looked forward to meeting you. What you guys did with this video was insane.”"
+  }
+ ]
 }

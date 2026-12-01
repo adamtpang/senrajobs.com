@@ -16,5 +16,11 @@
  "books": [
   "Hardball",
   "Becoming Steve Jobs"
+ ],
+ "stories": [
+  {
+   "title": "Staying on the bus downtown",
+   "text": "In the summers in Houston, there were classes at Rice University for young kids, okay? And so you could go to Rice University, take these classes, and my mom, you know, kind of signed me up and it was great. You know, they had these college professors and they were teaching these classes. And the way I would get to Rice University is I would take the bus from our house, right? And it’ll like take you downtown, and I was, I was curious. So… I was like, \"Okay, if I just stay on the bus, takes me all the way downtown to where the really tall buildings are.\" So I go down there, it’s like really tall buildings. I’m like roaming around. I’m like 11 or 12 years old and I see like they’ve got like the stock exchange there and all these tickers going. I’m like, \"Wow, that’s pretty cool.\" So, I just started learning about the stock market."
+  }
  ]
 }

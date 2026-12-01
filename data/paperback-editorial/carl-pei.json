@@ -15,5 +15,11 @@
  "pull": "So we made a book before we made a product.",
  "books": [
   "Make Something Wonderful"
+ ],
+ "stories": [
+  {
+   "title": "A gap year with no plan",
+   "text": "I grew up in Stockholm and my dad told me that China's economy is growing really quickly, and I was quite confused about it because I was just online on my computer and playing games all the time. And then I started seeing that in the news, like in the newspaper. So I really wanted to go and see for myself. So after high school I told my parents, “I'm gonna go to China,” and they're like, “What do you mean? Show me a plan. Like, what are you gonna do?” I said, “I don't know what I'm gonna do. Like, I just want to see what's going on over there.”… I had just sold a website. I made a website about like Japanese anime that I sold for like $4,000. And so, you know, my parents couldn't stop me from going."
+  }
  ]
 }

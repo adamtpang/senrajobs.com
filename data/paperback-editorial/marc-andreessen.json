@@ -17,5 +17,11 @@
   { "title": "The Machiavellians", "said": "the Machavelians" },
   "Liftoff"
  ],
- "heard": {"I’ve just found": "I’ve just I found"}
+ "heard": {"I’ve just found": "I’ve just I found"},
+ "stories": [
+  {
+   "title": "Saying yes to Jim Clark",
+   "text": "The crystallized memory is dinner of 12 of us at this famous Italian restaurant in Palo Alto. … I remember that dinner very precisely for two reasons. Number one is I was the only one of the dozen … to say yes. And then the other was it’s the first time in my life I drank red wine. And I didn’t know what to make of it. And so I kept sipping it, trying to figure out if I liked it or not. And I didn’t realize that I was getting completely hammered because I had no idea how to calibrate red wine. And so the true version of the story is, you know, I leave the dinner and I’m like, \"Wow, this is amazing.\" Like, you know, I’m going to say yes to this. We’re going to do this. And I go to my car in the parking garage … I pull it and I rip the entire front end of the car off. It’s like this screaming metal sound."
+  }
+ ]
 }

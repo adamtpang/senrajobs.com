@@ -15,5 +15,11 @@
  "pull": "It is underestimated how much of a difference aggression and ambition makes.",
  "books": [
   "Freedom's Forge"
+ ],
+ "stories": [
+  {
+   "title": "The creature that walked overnight",
+   "text": "Back then I based my network architectures on biological, what’s called central pattern generators. So CPGs, they are the neural structures that create rhythmic movement for, you know, for walking, for your heartbeat.… And so I tried to recreate one of these for walking.… I hooked it up to physically simulated creatures, you know, very simple four-legged and then two-legged creatures.… And to my surprise it ended up working quite well. So overnight, I remember it’s quite rare that you have these Eureka moments, but I had this thing set up overnight and those computers were very slow back then. And then the next morning when I looked at the experiment, I literally had this two-legged creature walk over the screen fully physically simulated. You know, did a bit more research, you know, in that area and then realized this was going to work very well and thought I’d spin out a company to use these things as virtual stuntmen in movie scenes."
+  }
  ]
 }

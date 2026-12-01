@@ -15,5 +15,11 @@
  "pull": "My ambition should have been to run a movie studio in 1927.",
  "books": [
   "How to Win Friends and Influence People"
+ ],
+ "stories": [
+  {
+   "title": "Rupert said no",
+   "text": "I went to Rupert and I said, \"Next big business is the video game business.\" And I remember sitting in his office and I said, \"So, I think we should be in that business.\" He said, \"Great. Go start one.\"… And I said, \"Well, the only thing is like I see it as an entrepreneurial venture, so I'd like a piece of it.\" And he said, \"No interest. Like, that's not an offer.\"… And then coincidentally I get a call from a recruiter saying there's this startup pre-revenue video game business in Silicon Valley that is doing the most advanced video games. They're really going to be the next generation of video games. Are you interested? And I left. I took a 95% pay cut and moved my family from our beautiful house in West LA to Atherton, to a rental house that was going to be torn down."
+  }
  ]
 }

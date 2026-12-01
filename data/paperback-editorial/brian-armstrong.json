@@ -28,5 +28,11 @@
    "said": "PayPal Wars"
   }
  ],
- "heard": {"you’re just chasing": "you were chasing"}
+ "heard": {"you’re just chasing": "you were chasing"},
+ "stories": [
+  {
+   "title": "The missing buy button",
+   "text": "I thought we were making a wallet for payments on the internet, and so you could store Bitcoin, you could make Bitcoin payments. And this prototype went out and I remember like a couple hundred people signed up off of Reddit or something like that, but the app was not retaining users, right?… So I remember I emailed like three of these people who had signed up and I was like, “Hey, I built this app. Can I get on the phone with you?” And in the first few conversations, I was like, “I noticed you didn’t come back to the app.” And the guy was like, “Yeah, I mean the app was pretty cool, but like I just don’t have any Bitcoin.” And I remember something kind of clicked in my head and I was like, “Well, if there was, if I, if there was like a buy button in the app, would you have bought it here?”… And he’s like, “Yeah, probably.”"
+  }
+ ]
 }

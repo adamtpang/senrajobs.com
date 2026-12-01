@@ -22,5 +22,11 @@
   "The Managerial Revolution",
   "The Little Kingdom",
   "Return to the Little Kingdom"
+ ],
+ "stories": [
+  {
+   "title": "A weekend rewrite",
+   "text": "I rewrote… a system of our internal source repository system that hosts all the code in Shopify… That’s in production, thousands and thousands of engineers plus the rest of the company. Everyone commits into this thing. It’s like, I had to update it because we’re now merging pull requests at a rate which is like, I don’t know, 10 to 100 times higher than it has been at any other point in history in the company because of acceleration. So it needed to be faster. So now it’s faster. And that was a weekend project, not a multi-year rewrite."
+  }
  ]
 }
