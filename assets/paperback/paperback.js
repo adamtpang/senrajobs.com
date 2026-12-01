@@ -116,11 +116,24 @@ document.querySelectorAll('[data-view]').forEach((button) => button.addEventList
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
 }));
 
+// Fit the whole book in view at any viewport shape: the distance that fits its height in the vertical field
+// of view, or its width (plus a turning allowance) in the horizontal one, whichever is further.
+let zoomed = false;
+controls.addEventListener('start', () => { zoomed = true; });
+function fitDistance() {
+  const v = THREE.MathUtils.degToRad(camera.fov) / 2, hz = Math.atan(Math.tan(v) * camera.aspect);
+  return Math.max((H * 1.18) / 2 / Math.tan(v), (W * 1.3) / 2 / Math.tan(hz));
+}
 function resize() {
   const { clientWidth: w, clientHeight: h } = stage;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  const fit = fitDistance();
+  controls.minDistance = fit * 0.6;
+  controls.maxDistance = fit * 1.8;
+  for (const key of Object.keys(views)) views[key] = new THREE.Vector3(...(Array.isArray(views[key]) ? views[key] : views[key].toArray())).setLength(fit).toArray();
+  if (!zoomed) camera.position.setLength(fit);
 }
 new ResizeObserver(resize).observe(stage);
 resize();
