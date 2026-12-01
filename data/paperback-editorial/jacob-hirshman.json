@@ -1,0 +1,19 @@
+{
+ "transcript": "jacob-hirshman",
+ "headline": "A farmers bank for tech",
+ "dek": "Jacob Hirshman, co-founder of Erebor with Palmer Luckey, on founder-led banks, specialized lending and a farmers bank for builders",
+ "exchanges": [
+  {
+   "q": "You already mentioned the difference between a founder led and a manager led business. Why is that so important? Like, can you expand on this?",
+   "a": "When you're a founder, you just go exactly where the problem is, right?… For us, if customer service is the problem, then we're going to go there and fix it. If some other part of the onboarding flow is the problem, we're going to go there and fix it. You don't see that in manager led businesses because ultimately, even if the guy at the top is deciding today, I want to change this problem. It goes through 18 committees and 16 different layers of employees to try to fix that problem."
+  },
+  {
+   "q": "Okay, explain what the Farmers Bank did.",
+   "a": "If you farm corn, right, for example, in Iowa, and you've got specialized infrastructure, you've got specialized equipment that supports that, I'm a differentiated lender. So you, if I understand what's on your balance sheet, I understand it better than the market, right? So I can stand by you basically through all economic cycles."
+  }
+ ],
+ "pull": "But you should go to sleep every night knowing that your money is going to be there.",
+ "books": [
+  "The Hour of Fate"
+ ]
+}

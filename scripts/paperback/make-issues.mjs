@@ -2,8 +2,12 @@
 // Run from the repo root: node scripts/paperback/make-issues.mjs [--only=6]
 // Writes assets/paperback/issues/<n>/ (pages/page-XX.jpg, spine.jpg, the PDF) and assets/paperback/issues.json.
 // Issue 1 is the first quarter with a guest; the quarter in progress is the last issue and is marked as such.
-// Everything printed comes from guests.json, photos.json, jobs.json and company-logos.json; nothing is written
-// in anyone's voice. Needs the out-of-repo playwright-core and Chromium used by scripts/capture-rendered-boards.mjs.
+// Facts come from guests.json, photos.json, jobs.json and company-logos.json. Each guest gets a spread: the
+// portrait on the left, and on the right the words in data/paperback-editorial/<slug>.json (a headline and a
+// summary line that are ours, and exchanges and a pull quote that are the speakers' own words, checked against
+// the transcripts by scripts/paperback/check-editorial.mjs). A guest without a file gets a plain spread with
+// the episode title. Needs the out-of-repo playwright-core, qrcode and Chromium used by
+// scripts/capture-rendered-boards.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -12,6 +16,11 @@ import { pathToFileURL } from 'node:url';
 const repo = process.cwd();
 const read = (f) => JSON.parse(fs.readFileSync(path.join(repo, f), 'utf8'));
 const guests = read('guests.json'), jobs = read('jobs.json'), photos = read('photos.json'), logos = read('company-logos.json');
+const slugOf = (name) => name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const editorialDir = path.join(repo, 'data/paperback-editorial');
+const editorial = Object.fromEntries((fs.existsSync(editorialDir) ? fs.readdirSync(editorialDir) : []).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(editorialDir, f), 'utf8'))]));
+const tools = createRequire(path.join(process.env.LOCALAPPDATA, 'senrajobs-capture', 'package.json'));
+const QRCode = tools('qrcode');
 const styleHead = fs.readFileSync(path.join(repo, 'scripts/paperback/page-style.html'), 'utf8');
 const only = Number((process.argv.find((a) => a.startsWith('--only=')) || '').slice(7)) || null;
 
@@ -32,16 +41,18 @@ const currentKey = quarterOf(today);
 // Portraits. The episode artwork sets the guest's name in large type on the left, the person on the right,
 // and show and sponsor marks in the lower corners. For each image, find the white gap between the lettering
 // and the person, then frame the full head and shoulders (3:5, centred on the person, above the corner marks).
-const ASPECT = 0.6;
-async function cropPortraits(page, names) {
+// The spread's left page uses a larger frame (FRAME, the page below its top margin): the person centred, cut
+// above the corner marks, and any lettering left of the gap painted out with the artwork's own background.
+const ASPECT = 0.6, FRAME = 6 / 8.08;
+async function cropPortraits(page, names, mode = 'face') {
   const out = {};
   for (const name of names) {
-    const url = (photos[name] || '').replace(/\/\d+x\d+bb(\.[a-z]+)$/i, '/600x600bb$1');
+    const url = (photos[name] || '').replace(/\/\d+x\d+bb(\.[a-z]+)$/i, mode === 'face' ? '/600x600bb$1' : '/1600x1600bb$1');
     if (!url) continue;
     const res = await page.request.get(url);
     if (!res.ok()) throw Error(`Portrait for ${name} returned ${res.status()}`);
     const src = `data:${res.headers()['content-type'] || 'image/jpeg'};base64,${(await res.body()).toString('base64')}`;
-    out[name] = await page.evaluate(async ({ src, aspect }) => {
+    out[name] = await page.evaluate(async ({ src, aspect, mode, frame }) => {
       const img = new Image(); img.src = src; await img.decode();
       const W = img.naturalWidth, H = img.naturalHeight;
       const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -70,6 +81,39 @@ async function cropPortraits(page, names) {
       let sum = 0, weight = 0;
       for (let x = left; x < W; x++) { sum += x * cols[x]; weight += cols[x]; }
       const centre = weight ? sum / weight : (left + W) / 2;
+      if (mode === 'spread') {
+        const h = Math.round(H * 0.86), w = Math.min(W, Math.round(h * frame));
+        const x0 = Math.max(0, Math.min(W - w, Math.round(centre - w / 2)));
+        const o = document.createElement('canvas'); o.width = w; o.height = h;
+        const og = o.getContext('2d');
+        og.filter = 'grayscale(1) contrast(1.04)';
+        og.drawImage(img, x0, 0, w, h, 0, 0, w, h);
+        og.filter = 'none';
+        if (x0 < left) {
+          // Lettering left of the gap: erase dark shapes there that are not joined to the person. Work on a 2px
+          // grid; the person is every dark cell reachable from the right of the gap. Large unreached shapes in the
+          // upper two thirds are letters (clothing details are small or joined to the body).
+          const S = 2, gw = Math.ceil(w / S), gh = Math.ceil(h / S), gl = Math.floor((left - x0) / S);
+          const darkCell = new Uint8Array(gw * gh);
+          for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) { const x = x0 + gx * S, y = gy * S, i = (y * W + x) * 4; if (px[i] + px[i + 1] + px[i + 2] < 690) darkCell[gy * gw + gx] = 1; }
+          const seen = new Int32Array(gw * gh).fill(-1), queue = new Int32Array(gw * gh);
+          const flood = (start, label) => { let qh = 0, qt = 0, n = 0, minY = gh, minX = gw, maxX = 0; queue[qt++] = start; seen[start] = label;
+            while (qh < qt) { const c = queue[qh++], cx = c % gw, cy = (c - cx) / gw; n++; if (cy < minY) minY = cy; if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+              for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue; const k = ny * gw + nx; if (darkCell[k] && seen[k] < 0) { seen[k] = label; queue[qt++] = k; } } }
+            return { n, minY, minX, maxX }; };
+          for (let gy = 0; gy < gh; gy++) for (let gx = gl; gx < gw; gx++) { const k = gy * gw + gx; if (darkCell[k] && seen[k] < 0) flood(k, 0); }
+          const bg = (() => { const i = (2 * W + left) * 4; const v = Math.round((px[i] + px[i + 1] + px[i + 2]) / 3); return `rgb(${v},${v},${v})`; })();
+          og.fillStyle = bg;
+          let label = 1;
+          for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gl; gx++) {
+            const k = gy * gw + gx; if (!darkCell[k] || seen[k] >= 0) continue;
+            const c = flood(k, label++);
+            if (c.n < 40 || c.minY > gh * 0.78) continue;
+            for (let yy = 0; yy < gh; yy++) for (let xx = c.minX; xx <= c.maxX; xx++) if (seen[yy * gw + xx] === label - 1) og.fillRect(xx * S - 3, yy * S - 3, S + 6, S + 6);
+          }
+        }
+        return o.toDataURL('image/jpeg', 0.88);
+      }
       const maxH = Math.round(H * 0.87);
       let w = Math.min(W - left, Math.round(maxH * aspect)), h = Math.round(w / aspect);
       if (h > maxH) { h = maxH; w = Math.round(h * aspect); }
@@ -78,18 +122,18 @@ async function cropPortraits(page, names) {
       const og = o.getContext('2d'); og.filter = 'grayscale(1) contrast(1.04)';
       og.drawImage(img, x0, 0, w, h, 0, 0, o.width, o.height);
       return o.toDataURL('image/jpeg', 0.86);
-    }, { src, aspect: ASPECT });
+    }, { src, aspect: ASPECT, mode, frame: FRAME });
   }
   return out;
 }
 
-function enrich(g, portraits) {
+function enrich(g, portraits, big = {}) {
   const companies = g.companies.filter((c) => c.note !== 'acquired or closed').map((c) => {
     const name = c.name.split(' (')[0], role = (c.name.match(/\(([^)]*)\)/) || [])[1] || '';
     const logo = logos[name]?.src ? pathToFileURL(path.join(repo, logos[name].src)).href : '';
     return { name, role, roles: (jobs[c.name]?.roles || []).length, careers: c.careers || '', logo };
   });
-  return { ...g, companies, roles: companies.reduce((n, c) => n + c.roles, 0), portrait: portraits[g.name] || '' };
+  return { ...g, companies, roles: companies.reduce((n, c) => n + c.roles, 0), portrait: portraits[g.name] || '', big: big[g.name] || '' };
 }
 
 const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
@@ -111,11 +155,60 @@ function faceGrid(issue, width, height, gapX, nameH) {
   return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.12in ${gapX}in;width:${width}in;">${issue.map((g) => `<div style="width:${w.toFixed(3)}in;">${portrait(g, '100%')}<div style="${SANS}font-size:${w > 1.4 ? 8 : 5.8}pt;line-height:1.25;margin-top:4pt;color:#111;text-align:center;">${esc(g.name)}</div></div>`).join('')}</div>`;
 }
 
-function issueHtml(key, number, portraits) {
+// Editorial type, after the Colossus Review: a serif display face in sentence case, a light grotesque for
+// summaries and labels, generous white space. Source Serif 4 and Hanken Grotesk throughout.
+const SERIF = `font-family:'Source Serif 4',Georgia,serif;`;
+const KICK = `${SANS}font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;font-weight:500;`;
+const SMALL = `${SANS}font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#888;`;
+const quote = (s) => esc(s).replace(/'/g, '’').replace(/\.\.\./g, '…');
+const qrCache = {};
+const guestLink = (name) => `https://senrajobs.com/?view=companies&guest=${encodeURIComponent(name)}`;
+const qr = (url) => { if (!qrCache[url]) throw Error(`No QR code made for ${url}`); return qrCache[url]; };
+
+function guestSpread(g, number, folio) {
+  const e = editorial[slugOf(g.name)];
+  const hiring = g.companies.filter((c) => c.roles || c.careers);
+  const hiringLine = hiring.map((c) => `${esc(c.name)}${c.roles ? `, ${fmt(c.roles)} open role${c.roles === 1 ? '' : 's'}` : ', careers page'}`).join(' &middot; ');
+  const link = guestLink(g.name);
+  const longList = hiring.length > 4;
+  const photo = `<section class="page verso" style="background:#fff;">
+  <div style="position:absolute;left:0.5in;top:0.55in;${SMALL}color:#777;">Photograph: episode artwork, David Senra</div>
+  <div style="position:absolute;top:0.92in;left:0;right:0;bottom:0;overflow:hidden;background:#fff;">${g.big ? `<img src="${g.big}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;">` : ''}</div>
+  <div style="position:absolute;inset:0 0 0 auto;width:0.35in;background:linear-gradient(to left,rgba(0,0,0,.10),transparent);"></div>
+</section>`;
+  const exchanges = e ? e.exchanges.map((x) => `<p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
+      <p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${esc(g.name.split(' ').at(-1))}</span>${quote(x.a)}</p>`) : [];
+  const books = e?.books?.length ? `<div style="${SMALL}margin-bottom:5pt;">Books that came up</div><div style="${SANS}font-size:8pt;line-height:1.5;font-weight:300;color:#222;margin-bottom:7pt;">${e.books.map((b) => `<i style="${SERIF}font-weight:400;">${esc(typeof b === 'string' ? b : b.title)}</i>`).join(', ')}</div>` : '';
+  const text = `<section class="page recto" style="background:#fff;">
+  <div class="col" style="position:absolute;left:0.78in;right:0.62in;top:0.62in;bottom:0.5in;display:flex;flex-direction:column;">
+    <div style="text-align:center;${KICK}">Interview &middot; No. ${number}</div>
+    <div style="text-align:center;${SERIF}font-size:${e && e.headline.length > 26 ? 28 : 33}pt;line-height:1.02;font-weight:500;font-variation-settings:'opsz' 60;letter-spacing:-.012em;margin-top:12pt;">${esc(e ? e.headline : g.name)}</div>
+    <div style="text-align:center;${SANS}font-size:10pt;line-height:1.42;font-weight:300;color:#333;margin:9pt .2in 0;">${esc(e ? e.dek : g.title)}</div>
+    <div style="text-align:center;${SERIF}font-style:italic;font-size:7.8pt;color:#555;margin-top:8pt;">From David Senra&rsquo;s conversation with ${esc(g.name)}</div>
+    <div style="text-align:center;${SMALL}margin-top:5pt;">${esc(longDate(g.date))}</div>
+    <div style="width:0.5in;border-top:1px solid #111;margin:auto auto 15pt;"></div>
+    ${e ? `${exchanges[0]}
+    <div style="margin:8pt 0 14pt;padding:12pt .2in;border-top:1px solid #111;border-bottom:1px solid #111;text-align:center;${SERIF}font-style:italic;font-size:calc(${e.pull.length > 70 ? 14.5 : 17}pt * var(--s, 1));line-height:1.22;font-variation-settings:'opsz' 40;">&ldquo;${quote(e.pull)}&rdquo;</div>
+    ${exchanges[1]}
+    <div style="${SANS}font-size:6.4pt;line-height:1.4;font-weight:300;color:#888;margin-top:2pt;margin-bottom:auto;">Excerpts lightly edited: filler words removed; cuts marked &hellip;</div>` : `<div style="margin-bottom:auto;"></div>`}
+    <div style="border-top:1px solid #dcdcdc;padding-top:8pt;display:flex;justify-content:space-between;align-items:flex-end;gap:12pt;flex:none;">
+      <div style="min-width:0;">${books}
+        <div style="${SMALL}margin-bottom:5pt;">Hiring now</div>
+        <div style="${SANS}font-size:${longList ? 7 : 8}pt;line-height:1.5;font-weight:300;color:#222;">${hiringLine || 'No open roles listed'}</div>
+      </div>
+      <div style="width:0.56in;height:0.56in;flex:none;">${qr(link).replace('<svg', '<svg style="width:100%;height:100%;display:block"')}</div>
+    </div>
+  </div>
+  <div class="folio" style="right:0.62in;bottom:0.28in;">${folio + 1}</div>
+</section>`;
+  return [photo, text];
+}
+
+function issueHtml(key, number, portraits, big) {
   const [year, q] = key.split('-Q').map(Number);
   const inProgress = key === currentKey;
   const quarter = `Q${q} ${year}`, span = `${MONTHS[(q - 1) * 3]} to ${MONTHS[q * 3 - 1]} ${year}`;
-  const issue = dated.filter((g) => quarterOf(g.date) === key).sort((a, b) => a.date.localeCompare(b.date)).map((g) => enrich(g, portraits));
+  const issue = dated.filter((g) => quarterOf(g.date) === key).sort((a, b) => a.date.localeCompare(b.date)).map((g) => enrich(g, portraits, big));
   const totalRoles = issue.reduce((n, g) => n + g.roles, 0);
   const companyCount = new Set(issue.flatMap((g) => g.companies.map((c) => c.name))).size;
   const top = [...issue].sort((a, b) => b.roles - a.roles).filter((g) => g.roles).slice(0, 3);
@@ -123,82 +216,57 @@ function issueHtml(key, number, portraits) {
   const head = `David Senra &middot; ${quarter}`;
   const pages = [];
 
-  // Cover: the top third black with the show's name and the quarter; the lower two thirds white, where the
-  // guests' portraits (white backgrounds) sit. Back and spine use the same split.
+  // Cover: the top third black with the show's name set in the serif and the quarter; the lower two thirds
+  // white, where the guests' portraits (white backgrounds) sit. Back and spine use the same split.
   pages.push(`<section class="page" style="background:#fff;color:#111;">
   <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;color:#fff;">
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(255,255,255,.55);"><span>No. ${number}</span><span>${quarter}${inProgress ? ' &middot; in progress' : ''}</span></div>
-    <div class="ds-display" style="position:absolute;left:0.46in;bottom:0.62in;font-size:54pt;line-height:.86;color:#fff;">David<br>Senra</div>
-    <div style="position:absolute;left:0.5in;bottom:0.3in;${SANS}font-size:9.5pt;letter-spacing:.01em;color:rgba(255,255,255,.72);">Guests, ${span}</div>
+    <div style="position:absolute;left:0.47in;bottom:0.66in;${SERIF}font-size:50pt;line-height:.98;font-weight:500;letter-spacing:-.018em;font-variation-settings:'opsz' 60;color:#fff;">David Senra</div>
+    <div style="position:absolute;left:0.5in;bottom:0.34in;${SERIF}font-style:italic;font-size:11pt;color:rgba(255,255,255,.75);">Guests, ${span}</div>
   </div>
   <div style="position:absolute;top:3.3in;bottom:0.8in;left:0.5in;right:0.5in;display:flex;align-items:center;justify-content:center;">${faceGrid(issue, 5.0, 4.9, 0.1, 0.17)}</div>
   <div style="position:absolute;bottom:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(0,0,0,.45);"><span>Fan edition</span><span>senrajobs.com</span></div>
 </section>`);
-  // Title page
+  // Page 1, title (recto)
   pages.push(`<section class="page recto"><div style="position:absolute;top:2.6in;left:0.75in;right:1.1in;">
-  <div style="font-size:30pt;line-height:1.05;font-weight:300;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">David Senra</div>
+  <div style="font-size:30pt;line-height:1.05;font-weight:400;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">David Senra</div>
   <div style="font-size:12pt;font-style:italic;color:#333;margin-top:10pt;">Guests, ${span}</div>
   <div style="${EYEBROW}color:var(--soft);margin-top:42pt;">Number ${word}${inProgress ? ' &middot; in progress' : ''}</div>
 </div></section>`);
-  // Colophon
+  // Page 2, colophon (verso)
   pages.push(`<section class="page verso"><div class="block" style="top:auto;bottom:1in;"><div style="font-size:7.4pt;line-height:11pt;color:var(--soft);">
   <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">A fan edition made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or any guest or company in it.</p>
-  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">Names, episode titles and dates are from the show&rsquo;s public episode feed; portraits are its episode artwork, cropped. Open roles are counted on senrajobs.com on ${asOf}.${inProgress ? ` The quarter is still in progress; this edition runs through ${longDate(issue.at(-1).date)}.` : ''}</p>
-  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;">Set in Source Serif 4, Anton and Hanken Grotesk.</p>
-</div></div></section>`);
-  // Contents
-  const first = 5, pad = issue.length > 15 ? 2.6 : issue.length > 12 ? 3.4 : 5;
-  pages.push(`<section class="page recto"><div class="block" style="top:1.15in;">
-  <div style="${EYEBROW}color:var(--soft);margin-bottom:14pt;">Contents</div>
-  <div style="font-size:${issue.length > 15 ? 9 : 9.6}pt;line-height:12.4pt;">
-    ${issue.map((g, i) => `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${pad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${esc(g.name)}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${first + i}</span></div>`).join('')}
-    <div style="display:grid;grid-template-columns:1fr auto;padding:${pad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>The quarter in numbers</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${first + issue.length}</span></div>
+  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">Names, episode titles and dates are from the show&rsquo;s public episode feed; portraits are its episode artwork, cropped. Quotes are the speakers&rsquo; own words from the episodes, with filler words removed and cuts marked; headlines and summary lines are ours. Open roles are counted on senrajobs.com on ${asOf}.${inProgress ? ` The quarter is still in progress; this edition runs through ${longDate(issue.at(-1).date)}.` : ''}</p>
+  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;">Set in Source Serif 4 and Hanken Grotesk.</p>
+</div></div><div class="folio">2</div></section>`);
+  // Page 3, contents and a short note (recto). Guest spreads then start on page 4, portrait on the left.
+  const first = 4;
+  const small = issue.length > 12, rowPad = issue.length > 15 ? 2.4 : issue.length > 10 ? 3.2 : 4.6;
+  pages.push(`<section class="page recto"><div class="block" style="top:0.95in;display:flex;flex-direction:column;">
+  <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Contents</div>
+  <div style="font-size:${small ? 8.8 : 9.6}pt;line-height:12pt;">
+    ${issue.map((g, i) => { const e = editorial[slugOf(g.name)]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${esc(g.name)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${esc(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${first + 2 * i}</span></div>`; }).join('')}
+    <div style="display:grid;grid-template-columns:1fr auto;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>The quarter in numbers</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${first + 2 * issue.length}</span></div>
   </div>
+  <p style="margin-top:auto;font-size:9pt;line-height:13.5pt;text-align:left;text-indent:0;color:#333;">Working for a great founder can be an apprenticeship: learn how a company is built from the inside, then go and build your own. Here ${issue.length === 1 ? 'is the guest' : `are the ${issue.length} guests`} David Senra spoke with from ${span}, in their own words, and where their companies are hiring.</p>
 </div><div class="folio">3</div></section>`);
-  // A short note
-  pages.push(`<section class="page verso"><div class="rh">${head}</div><div class="block" style="top:2.4in;">
-  <p class="dropcap" style="font-size:11pt;line-height:17pt;">Working for a great founder can be an apprenticeship: learn how a company is built from the inside, then go and build your own.</p>
-  <p style="font-size:11pt;line-height:17pt;">Here ${issue.length === 1 ? 'is the guest' : `are the ${issue.length} guests`} David Senra spoke with from ${span}, the companies they built or run, and where those companies are hiring. The lines after each are yours.</p>
-</div><div class="folio">4</div></section>`);
-  // One page per guest
-  issue.forEach((g, i) => {
-    const folio = first + i, side = folio % 2 ? 'recto' : 'verso';
-    const many = g.companies.length > 5, twoCols = g.companies.length > 8;
-    const status = (c) => c.roles ? `${fmt(c.roles)} open role${c.roles === 1 ? '' : 's'}` : c.careers ? 'Careers page' : '&mdash;';
-    const rows = (twoCols ? '<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:12pt;">' : '') + g.companies.map((c) => `<div style="display:flex;align-items:center;gap:${many ? 6 : 8}pt;padding:${many ? 3 : 5}pt 0;border-bottom:.5px solid var(--rule);">${mark(c, many ? 13 : 16)}<span style="flex:1;min-width:0;font-size:${twoCols ? 7.8 : many ? 8.8 : 9.4}pt;line-height:1.2;">${esc(c.name)}</span><span style="font-size:${twoCols ? 7.2 : 8.2}pt;color:${c.roles ? 'var(--ink)' : 'var(--soft)'};white-space:nowrap;font-variant-numeric:lining-nums;">${twoCols ? (c.roles ? fmt(c.roles) : '&mdash;') : status(c)}</span></div>`).join('') + (twoCols ? '</div>' : '');
-    const words = g.name.split(' '), nameLines = words.length > 2 ? [words.slice(0, -1).join(' '), words.at(-1)] : words;
-    pages.push(`<section class="page ${side}">
-  <div class="rh">${side === 'verso' ? head : esc(g.name)}</div>
-  <div class="block" style="display:flex;flex-direction:column;">
-    <div style="display:flex;gap:0.22in;align-items:flex-end;flex:none;">
-      ${portrait(g, '1.5in')}
-      <div style="flex:1;min-width:0;padding-bottom:2pt;">
-        <div style="${EYEBROW}color:var(--gold);">${esc(longDate(g.date))}</div>
-        <div class="ds-display" style="font-size:${nameLines.some((l) => l.length > 9) ? 24 : 29}pt;line-height:.9;margin-top:7pt;color:var(--ink);">${nameLines.map(esc).join('<br>')}</div>
-        <p style="text-indent:0;margin-top:9pt;font-style:italic;font-size:9.6pt;line-height:13pt;text-align:left;color:#222;">${esc(g.title)}</p>
-      </div>
-    </div>
-    <div style="margin-top:16pt;border-top:.5px solid var(--rule);flex:none;">${rows}</div>
-    <div style="flex:1;min-height:38pt;margin-top:14pt;background:repeating-linear-gradient(to bottom, transparent 0, transparent 18.5pt, var(--rule) 18.5pt, var(--rule) 19pt);"></div>
-  </div>
-  <div class="folio">${folio}</div>
-</section>`);
-  });
-  // The quarter in numbers
-  const nf = first + issue.length, ns = nf % 2 ? 'recto' : 'verso';
-  pages.push(`<section class="page ${ns}"><div class="rh">${ns === 'verso' ? head : 'The quarter in numbers'}</div><div class="block" style="top:1.6in;">
+  // A spread per guest: portrait on the left (even page), the interview on the right.
+  issue.forEach((g, i) => pages.push(...guestSpread(g, number, first + 2 * i)));
+  // The quarter in numbers (verso, after the last spread)
+  const nf = first + 2 * issue.length;
+  pages.push(`<section class="page verso"><div class="rh">${head}</div><div class="block" style="top:1.6in;">
   <div style="${EYEBROW}color:var(--soft);margin-bottom:14pt;">The quarter in numbers</div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);padding:14pt 0;">
-    ${[[issue.length, issue.length === 1 ? 'guest' : 'guests'], [companyCount, companyCount === 1 ? 'company' : 'companies'], [totalRoles, 'open roles']].map(([n, l]) => `<div><div class="ds-display" style="font-size:30pt;color:var(--ink);">${fmt(n)}</div><div style="${EYEBROW}color:var(--soft);margin-top:6pt;">${l}</div></div>`).join('')}
+    ${[[issue.length, issue.length === 1 ? 'guest' : 'guests'], [companyCount, companyCount === 1 ? 'company' : 'companies'], [totalRoles, 'open roles']].map(([n, l]) => `<div><div style="font-size:30pt;line-height:1;font-weight:500;font-variation-settings:'opsz' 60;letter-spacing:-.01em;font-variant-numeric:lining-nums;color:var(--ink);">${fmt(n)}</div><div style="${EYEBROW}color:var(--soft);margin-top:6pt;">${l}</div></div>`).join('')}
   </div>
-  ${top.length ? top.map((g, i) => `<div style="display:grid;grid-template-columns:0.22in 1fr auto;gap:6pt;padding:7pt 0;border-bottom:.5px solid var(--rule);font-size:9.6pt;align-items:baseline;"><span style="color:var(--gold);">${i + 1}</span><span>${esc(g.name)}</span><span style="font-variant-numeric:lining-nums;">${fmt(g.roles)}</span></div>`).join('') : ''}
+  ${top.length ? top.map((g, i) => `<div style="display:grid;grid-template-columns:0.22in 1fr auto;gap:6pt;padding:7pt 0;border-bottom:.5px solid var(--rule);font-size:9.6pt;align-items:baseline;"><span style="color:var(--soft);">${i + 1}</span><span>${esc(g.name)}</span><span style="font-variant-numeric:lining-nums;">${fmt(g.roles)}</span></div>`).join('') : ''}
   <p style="text-indent:0;margin-top:14pt;font-size:8pt;line-height:12pt;color:var(--soft);text-align:left;">Open roles counted on ${esc(asOf)}.</p>
 </div><div class="folio">${nf}</div></section>`);
   // Back cover
   pages.push(`<section class="page" style="background:#fff;color:#111;">
   <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;color:#fff;">
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;${EYEBROW}color:rgba(255,255,255,.55);">David Senra &middot; Guests &middot; ${quarter}</div>
-    <div style="position:absolute;left:0.5in;right:0.9in;bottom:0.36in;font-size:15pt;line-height:20pt;font-weight:300;letter-spacing:-.01em;">Join a great founder, learn from the inside, then go build your own.</div>
+    <div style="position:absolute;left:0.5in;right:0.9in;bottom:0.36in;${SERIF}font-size:17pt;line-height:1.2;font-weight:400;letter-spacing:-.01em;font-variation-settings:'opsz' 40;">Join a great founder, learn from the inside, then go build your own.</div>
   </div>
   <div style="position:absolute;bottom:0.5in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;align-items:flex-end;">
     <div style="${SANS}font-size:7pt;line-height:10.5pt;color:rgba(0,0,0,.5);max-width:2.7in;">Fan edition made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or the guests.</div>
@@ -208,7 +276,7 @@ function issueHtml(key, number, portraits) {
   const spine = `<section id="spine" style="width:0.5in;height:9in;background:#fff;color:#111;position:relative;">
     <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;display:flex;align-items:center;justify-content:center;"><span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(255,255,255,.7);">No. ${number}</span></div>
     <div style="position:absolute;top:3in;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:0.4in 0 0.45in;">
-      <span style="writing-mode:vertical-rl;font-family:Anton,Impact,sans-serif;font-size:21pt;text-transform:uppercase;line-height:1;">David Senra</span>
+      <span style="writing-mode:vertical-rl;${SERIF}font-size:19pt;font-weight:500;letter-spacing:-.01em;line-height:1;">David Senra</span>
       <span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(0,0,0,.5);">${quarter}</span>
     </div>
   </section>`;
@@ -219,7 +287,7 @@ function issueHtml(key, number, portraits) {
 }
 
 // Render each issue: check the layout, print the PDF, save page images and the spine.
-const { chromium } = createRequire(path.join(process.env.LOCALAPPDATA, 'senrajobs-capture', 'package.json'))('playwright-core');
+const { chromium } = tools('playwright-core');
 const root = path.join(process.env.LOCALAPPDATA, 'ms-playwright');
 const builds = process.env.SENRA_CHROME ? [process.env.SENRA_CHROME] : fs.readdirSync(root).filter((n) => /^chromium-\d+$/.test(n)).sort((a, b) => b.slice(9) - a.slice(9)).map((b) => path.join(root, b, 'chrome-win64', 'chrome.exe')).filter((p) => fs.existsSync(p));
 let browser;
@@ -229,6 +297,8 @@ if (!browser) throw Error('No Chromium build would start');
 const cropper = await browser.newPage();
 await cropper.setContent('<!doctype html><title>crop</title>');
 const portraits = await cropPortraits(cropper, dated.map((g) => g.name));
+const big = await cropPortraits(cropper, dated.map((g) => g.name), 'spread');
+for (const g of dated) qrCache[guestLink(g.name)] = await QRCode.toString(guestLink(g.name), { type: 'svg', margin: 0, color: { dark: '#111111', light: '#0000' } });
 await cropper.close();
 
 const manifestPath = path.join(repo, 'assets/paperback/issues.json');
@@ -239,7 +309,7 @@ fs.mkdirSync(work, { recursive: true });
 for (const [i, key] of keys.entries()) {
   const number = i + 1;
   if (only && number !== only) { const kept = previous.find((p) => p.number === number); if (kept) manifest.push(kept); continue; }
-  const { html, meta } = issueHtml(key, number, portraits);
+  const { html, meta } = issueHtml(key, number, portraits, big);
   const file = path.join(work, `issue-${number}.html`);
   fs.writeFileSync(file, html);
   const out = path.join(repo, `assets/paperback/issues/${number}`);
@@ -248,9 +318,11 @@ for (const [i, key] of keys.entries()) {
   const page = await browser.newPage({ viewport: { width: 576, height: 864 }, deviceScaleFactor: 1.5625 });
   await page.goto(pathToFileURL(file).href, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  // Long interviews: step the text size down until the page fits, but no smaller than 80%.
+  await page.evaluate(() => { for (const col of document.querySelectorAll('.col')) { let k = 1; while (col.scrollHeight > col.clientHeight + 1 && k > 0.8) { k = Math.round((k - 0.02) * 100) / 100; col.style.setProperty('--s', k); } } });
   const problems = await page.evaluate(() => [...document.querySelectorAll('.page')].flatMap((pg, n) => {
-    const out = [], b = pg.querySelector('.block');
-    if (b && b.scrollHeight > b.clientHeight + 1) out.push(`page ${n + 1} overflows by ${b.scrollHeight - b.clientHeight}px`);
+    const out = [];
+    for (const b of pg.querySelectorAll('.block,.col')) if (b.scrollHeight > b.clientHeight + 1) out.push(`page ${n + 1} overflows by ${b.scrollHeight - b.clientHeight}px`);
     const box = pg.getBoundingClientRect();
     for (const el of pg.querySelectorAll('img,div')) { const r = el.getBoundingClientRect(); if (r.width && (r.bottom > box.bottom + 0.5 || r.right > box.right + 0.5)) { out.push(`page ${n + 1} has content past the trim`); break; } }
     return out;

@@ -1,0 +1,17 @@
+{
+ "transcript": "SCBFXL_Sn44",
+ "headline": "Buy the shares nobody wants",
+ "dek": "Adam Foroughi, co-founder and CEO of AppLovin, on stock buybacks, lean teams of A players and AI leverage",
+ "exchanges": [
+  {
+   "q": "There had to be a lot of people around you saying, \"What the hell's wrong with you? You got to be nuts going into debt to buy back your stocks of this shitty company.\"",
+   "a": "A lot of times like people like to be conservative when it comes to cash… I never believed in saving cash for a rainy day… So if I believe in the future and we're a really high cash generative business, we should always be buying back our shares… You look at a multiple of five times cash flow and you go, okay, why don't we just buy all the shares."
+  },
+  {
+   "q": "Explain… how AI has transformed the way you're running the business and the impact on the business.",
+   "a": "There's been breakaway speed on the potency of these technologies over the last few months… Over 80% of our code was LLM written and now it's much higher than that… If you lived in a world of B players, your 1x engineer might be 2x more efficient, but your 10x engineer might be 100x more efficient."
+  }
+ ],
+ "pull": "I want to be in the business of no sales, high-value product.",
+ "books": []
+}

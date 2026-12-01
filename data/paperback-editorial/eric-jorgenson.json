@@ -1,0 +1,22 @@
+{
+ "transcript": "CdBcZSau5iA",
+ "headline": "One book, a million Musks",
+ "dek": "Eric Jorgenson, author of The Book of Elon, on Elon Musk's algorithm, mission and the case for making stuff",
+ "exchanges": [
+  {
+   "q": "What do you hope people take away… Like what is the point?",
+   "a": "I have many hopes for this book, but the overarching one is like I hope that this book can generate like 1 million Musks. Like, I don't mean go follow his life blueprint. I don't mean start an electric car company, but I mean figure out a unique problem that nobody else is working on and dedicate your life to solving it. Like a thing that adds a new capability to humanity. Build a new thing. Biggest lesson of Elon's life to me is like we are all capable of so much more than we think."
+  },
+  {
+   "q": "Are there any other interesting stories that you can think of that come from the third step of the algorithm?",
+   "a": "I think the third step is the least interesting, honestly. I think… question requirements and delete are probably 80% of the lift. I think the simplify and optimize, the accelerate, and the automate are the things that people leap to naturally."
+  }
+ ],
+ "pull": "He burns clean fuel and dirty fuel at the same time.",
+ "books": [
+  "The Book of Elon",
+  { "title": "The Fish That Ate the Whale", "said": "fish that ate the whale" },
+  "Atlas Shrugged",
+  { "title": "A Mind at Play", "said": "a mind at play" }
+ ]
+}
