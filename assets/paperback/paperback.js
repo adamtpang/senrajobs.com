@@ -74,7 +74,7 @@ const part = (geometry, materials, position) => {
 };
 // Box material order: +x, -x, +y, -y, +z, -z. The spine is on the left (-x) when the front faces you.
 part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture('pages/page-01.jpg') }), plain], [0, 0, D / 2 - BOARD / 2]);
-part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture('pages/page-19.jpg') })], [0, 0, -D / 2 + BOARD / 2]);
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture('pages/page-21.jpg') })], [0, 0, -D / 2 + BOARD / 2]);
 part(new THREE.BoxGeometry(BOARD, H, D), [plain, matte({ map: texture('spine.jpg') }), plain, plain, plain, plain], [-W / 2 + BOARD / 2, 0, 0]);
 const edges = matte({ map: edgeTexture(220, true), roughness: 0.95 });
 const ends = matte({ map: edgeTexture(220, false), roughness: 0.95 });
