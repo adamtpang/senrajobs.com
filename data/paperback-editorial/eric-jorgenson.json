@@ -18,5 +18,11 @@
   { "title": "The Fish That Ate the Whale", "said": "fish that ate the whale" },
   "Atlas Shrugged",
   { "title": "A Mind at Play", "said": "a mind at play" }
+ ],
+ "stories": [
+  {
+   "title": "Elon's study before starting SpaceX",
+   "text": "There's actually a great story that I think is a really replicatable tactic that's underrated, that I think people can really use actually, which is when he was considering starting SpaceX. So this is after he sort of had his, like, bad experience in Russia and he's thinking about entering the launch market. He doesn't just say, like, \"I'm starting a company.\" What he does is do, he calls it a feasibility study. So he pulls in a bunch of engineers that have worked on the great launch vehicles. He starts reading all the books, as you say, like devouring the entire shelf, talking to all the people that he can, and he sets up a series of meetings with these engineers who are experienced to basically vet the idea of how good could launch be. Let's start with first principles. Let's start with a clean sheet of paper and what's possible in this market."
+  }
  ]
 }

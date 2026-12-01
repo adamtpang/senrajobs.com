@@ -13,5 +13,11 @@
   }
  ],
  "pull": "The only way that we're going to win is we're going to have to out-hustle everybody else.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "Bunk beds in the office",
+   "text": "We negotiate. I’m like, “I want half the company.” He’s like, “Oh, somebody in your role gets a quarter of a percent typically.”… “There’s one circumstance I have.” He was like, “What is it?” And I was like, “I have to live inside of the office.” And he was like, like, “Sure, but why?” And I was like, “Think of this as like the Vietnam War, right? Like we have this goofy name called AppLovin. We have no VC funding, right? You’re going to have some 5'8\" chubby kid go out there and go sell, you know, to game developers and advertisers.”… Him and this guy called Furqan at the time, they went to IKEA and they built… our bunk beds. I can tell you the other engineer, the second he saw the bunk beds, he was like, “Screw that. I’m definitely not living here.” When I saw that, I was like, “Home sweet home, you know. I’m time to get started.”"
+  }
+ ]
 }

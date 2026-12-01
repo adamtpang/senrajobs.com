@@ -15,5 +15,11 @@
  "pull": "I’ve spent probably more time reading books than I’ve spent doing any other activity in my life.",
  "books": [
   { "title": "The Aeneid", "said": "Aeneid" }
+ ],
+ "stories": [
+  {
+   "title": "Failing Spanish, choosing Russian",
+   "text": "I did so badly in high school Spanish that I could not place out of the freshman year language requirement that my college had. So I knew they were going to make me take a language for a year, so I just decided to pick the kind of weirdest sounding thing that I could suffer through for two semesters. So I picked Russian. It ended up completely changing my life. I fell in love with it. It was my major. I decided to spend a year and a half of my four-year college experience living and studying in Russia."
+  }
  ]
 }

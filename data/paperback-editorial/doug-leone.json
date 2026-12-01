@@ -14,5 +14,11 @@
  ],
  "pull": "I'm a low-level analyst and I have to prove myself.",
  "books": [{"title": "Return to the Little Kingdom", "said": "little kingdom"}, {"title": "The Nvidia Way", "said": "Nvidia Way"}, "The Merchant Bankers", "How to Make a Few Billion Dollars", "Hard Drive"],
- "heard": {"vision or greatness": "vision of greatness"}
+ "heard": {"vision or greatness": "vision of greatness"},
+ "stories": [
+  {
+   "title": "The only homeless Sequoia partner",
+   "text": "I remember when I was made a partner at Sequoia, I was down to zero money. I actually, I have never said that to anybody, but there was a time in my first month where I became a partner that I was homeless. I slept in my car for a week. I showered at 3000 Sand Hill Road.… I went through a divorce when I was 30 years of age and I gave my ex-wife everything and I was living on my car allowance of $400 a month. So, I didn't have a home for a month. And so, for a week or so, I slept in my car. And then one of the other associates let me live with him for about 3 weeks.… So, I chuckled for a week that I was a partner at Sequoia and I was homeless."
+  }
+ ]
 }

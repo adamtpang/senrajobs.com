@@ -13,5 +13,11 @@
   }
  ],
  "pull": "Marketing is empathy.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "A marker at the Greek restaurant",
+   "text": "So I met Steve Jobs and he was like, “Oh, this guy gets it all.”… We went to this Greek restaurant.… It was one of those restaurants where they put the paper thing with, they give you the crayons for the kids, you know, and they could draw. And so, we’re in the middle of lunch. I said, “You know, I want to build this headphone company.” He goes, “You can do it. You build a headphone company.” I said, “Why don’t we just do it together?” “I don’t want to do a headphone company. You build a headphone company, right?” So, I said, “Okay.” He goes, “Let me show you how.” And he called a guy, took all the food.… He said, “Give me a marker.” And the guy gave him a marker and he drew distribution, inventory. It’ll kill you. China. You can make things that are made in China, but they can’t look like they were made in China. I said, “Holy shit.”"
+  }
+ ]
 }

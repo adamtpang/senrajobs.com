@@ -19,5 +19,12 @@
  "books": [
   "Picasso’s War",
   "The Mind of Napoleon"
- ]
+ ],
+ "stories": [
+  {
+   "title": "Tell Bill Murray I'll call back",
+   "text": "I had a phone assistant, one for incoming and one for outgoing calls. So the incoming assistant said, \"It’s, Michael, Mr. Rockefeller for you.\" And I didn’t skip a beat and I said, \"Tell Bill Murray I’ll call him back.\" Because Bill used to call under different names all the time.… And Bill would give a name that he knew I had to pick up.… So my assistant said, \"It’s David Rockefeller.\" I said, \"Tell Bill I’ll call him back.\" She says, \"No, I think it really is Mr. Rockefeller. It’s his assistant and her name’s Marnie and she wants you to, Mr. Rockefeller is trying to reach you.\" I said, \"Look, it’s not David Rockefeller. You know it’s Bill. Just get a number. I’ll call him back.\" She said, \"Okay.\"… I’m a guy in LA with a beginning art collection, basically. No real cultural profile. And this is David Rockefeller. I mean, he’s a legend in the world of business and culture."
+  }
+ ],
+ "heard": {"name’s Marnie": "name’s Mary"}
 }

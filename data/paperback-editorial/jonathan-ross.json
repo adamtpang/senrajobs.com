@@ -21,5 +21,11 @@
    "title": "Thinking, Fast and Slow",
    "said": "thinking fast thinking slow"
   }
+ ],
+ "stories": [
+  {
+   "title": "The GitHub call I let go",
+   "text": "I remember getting a phone call from the CEO of GitHub basically saying, \"I need a bunch of GPUs. We’ve now gotten LLMs to be able to do code completion even though, you know, we’re part of Microsoft and everything. You know, we just can’t get GPUs. Could we use your chips, your LPUs?\" And I went to the team and I’m like, \"We got an opportunity. We can do this.\" … They’re like, \"No, it doesn’t work. There’s all these things that are in GPUs that we don’t have.\" And I’m like, \"Yeah, but none of those are important for LLMs.\" And they were looking at the wrong things. I let them convince me that we shouldn’t pursue it, even though in my bones I kind of knew that we should. … I had multiple lucky opportunities that I didn’t seize."
+  }
  ]
 }

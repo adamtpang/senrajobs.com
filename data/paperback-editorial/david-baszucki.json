@@ -13,5 +13,11 @@
   }
  ],
  "pull": "We have to look over here at that imaginary company and then be that company.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "Fifty users a day",
+   "text": "John made a couple very famous first Roblox games like Classic Crossroads and Chaos Canyon.… And then we had some users starting to play on Classic Crossroads.… I don't know what entrepreneur I heard this from. They said, “Look, just go buy 50 users a day from Google.” Like, that's it. And you can buy them for a buck, a buck a user. And so, we said, “Oh, that's a really good idea. Let's go buy 50 users a day.” That was the germination of all of Roblox. If we were able to like reverse engineer the whole social graph tree all the way back to the starting of Roblox, we'd probably see a one month period, you know, times 50 users times 30, probably see 1,500 users that were, saw some ad online, building game, come try it out. That are the initial social graph of everyone on Roblox."
+  }
+ ]
 }

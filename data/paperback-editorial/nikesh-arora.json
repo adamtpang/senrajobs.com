@@ -13,5 +13,12 @@
   }
  ],
  "pull": "I cannot win if 20 people around me don't feel they're winning.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "Round 24 of the cricket auction",
+   "text": "Egon and I bought a cricket team together in London.… Egon and I are the equal owners. He and I came up with this together, and he called me. I was about to go play golf at the AT&T, and he called me and says, “How’s the auction going?” It’s like 6 o’clock in the morning because it’s in London. I said, “The last auction went for two rounds. We’re at round number 24.” He’s like, “I know you’re going to want it cheap because you like value. It’s in your upbringing. This is sport. Welcome to sport. Don’t stop bidding. I will stay on the phone with you to give you moral courage.”… We ended up at 29 rounds.… I saw him at the range at 7 o’clock and he said, “Do we own the team?” Like, “Yeah, we own the team now.”"
+  }
+ ],
+ "heard": {"We’re at round number": "We are in round number", "We ended up at 29": "We went up at 29"}
 }

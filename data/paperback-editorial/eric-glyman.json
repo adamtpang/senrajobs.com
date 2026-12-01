@@ -13,5 +13,11 @@
   }
  ],
  "pull": "If we have a world that computers can think, your books should close themselves.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "Hiring the Minecraft server kids",
+   "text": "There’s an engineer and actually a whole litany now, a whole community of people at Ramp, who we found them because when they were 15 years old, they were playing like 80 hours, 100 hours a week just on Minecraft. And a few of them were known for building these private Minecraft servers that were so entertaining, other kids would love to play it. One of them paid his way through college… by making something that was entertaining. He became like a small business person when he was quite literally very small. And it turns out he knew all the other Minecraft developers.… A lot of traditional ways of looking for employees would go and say, \"Oh, they don’t have a college degree. They aren’t well-rounded in all these ways.\" But he has this incredible focus and drive."
+  }
+ ]
 }

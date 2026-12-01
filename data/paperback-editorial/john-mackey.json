@@ -16,5 +16,12 @@
  "books": [
   "Shoe Dog",
   "The American Dream"
- ]
+ ],
+ "stories": [
+  {
+   "title": "A standing ovation from meat cutters",
+   "text": "So many of our team members became millionaires through our stock option program. If you’re on a winning team that grows, you can make a lot of money, even if you’re not the most senior executives. We gave stock options to everybody that worked there. I remember going to an annual gathering, and we had hundreds and hundreds of people, and I got this, they had this standing ovation for me because they were telling me, \"We bought a house. I didn’t think we’d ever be able to buy a house. My kids, they can go to college now. I can retire. This is so great. I never thought it.\" And these are grocery people, right? They’re just, you know, people that were meat cutters and just ordinary team members who never thought they would really have any prosperity in the world. That is so deeply satisfying."
+  }
+ ],
+ "heard": {"they had this standing ovation": "they did a standing ovation"}
 }
