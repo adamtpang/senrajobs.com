@@ -27,7 +27,7 @@ Identity, episode date and title verified in the official feed (track 1000802049
 Identity, episode date and title verified in the official feed (track 1000801172887) and https://www.davidsenra.com/episode/vlad-tenev. The feed describes him as co-founder and CEO of Robinhood. Harmonic is not named in the episode description; the association comes from Harmonic's own site. His earlier startup selling trading software to hedge funds is mentioned in the feed without a name and is no longer operating, so it is not listed.
 
 ## Nikesh Arora (episode: Building a $250B Cybersecurity Giant | Nikesh Arora, Palo Alto Networks, 2026-11-08, https://podcasts.apple.com/us/podcast/id1836497887?i=1000800536977)
-- Palo Alto Networks: https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers (chairman and CEO since 2018, not founder; verified 2026-11-08, the official https://jobs.paloaltonetworks.com careers site links this exact Workday board, which reported 1359 postings)
+- Palo Alto Networks: https://jobs.paloaltonetworks.com/en/search-jobs (roles read from this official job site since 2026-11-30, because the Workday API refuses the daily refresh; chairman and CEO since 2018, not founder; verified 2026-11-08, the official https://jobs.paloaltonetworks.com careers site links this exact Workday board, which reported 1359 postings)
 
 Identity, episode date and title verified in the official feed (track 1000800536977) and https://www.davidsenra.com/episode/nikesh-arora. The feed describes him as chairman and CEO of Palo Alto Networks, not its founder; earlier roles at Google (chief business officer) and SoftBank (president) are past employment, not listed.
 

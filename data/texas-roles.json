@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-01T03:00:57.179Z",
+  "generatedAt": "2026-12-01T03:08:25.537Z",
   "counts": {
     "employers": 117,
-    "roles": 30665,
-    "texasRoles": 4157,
+    "roles": 31826,
+    "texasRoles": 4187,
     "usRemotePossibilities": 392,
-    "unknownLocations": 1096,
-    "staleRoles": 14293,
-    "complete": 45,
+    "unknownLocations": 982,
+    "staleRoles": 14042,
+    "complete": 47,
     "partial": 20,
-    "failed": 20,
+    "failed": 18,
     "link-only": 32
   },
   "disclosure": "Texas results use explicit Texas/TX or known Texas city names in published job locations, including secondary locations. City-name shorthand should be confirmed on the official posting. US-remote possibilities are separate and do not assert Texas eligibility. Incomplete/failed boards and stale records mean this inventory is not exhaustive.",
@@ -50138,6 +50138,1098 @@
       "texasEvidence": [
         {
           "location": "US, TX, Austin",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102816892160",
+      "title": "Channel Business Manager - Dell",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/austin/channel-business-manager-dell/47263/102816892160",
+      "location": "Austin, TX",
+      "rawLocation": "Austin, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Austin, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=5&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=5&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102224806672",
+      "title": "Channel Domain Consultant, Cortex",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/dallas/channel-domain-consultant-cortex/47263/102224806672",
+      "location": "Dallas, TX",
+      "rawLocation": "Dallas, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Dallas, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Dallas, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102464902112",
+      "title": "Cortex Domain Consultant",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/houston/cortex-domain-consultant/47263/102464902112",
+      "location": "Houston, TX",
+      "rawLocation": "Houston, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Houston, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Houston, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "101451090528",
+      "title": "Customer Success Architect, Public Sector",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/austin/customer-success-architect-public-sector/47263/101451090528",
+      "location": "Austin, TX",
+      "rawLocation": "Austin, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Austin, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=7&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=7&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "98054383648",
+      "title": "Deal Desk Manager",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/plano/deal-desk-manager/47263/98054383648",
+      "location": "Plano, TX",
+      "rawLocation": "Plano, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Plano, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=3&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=3&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Plano, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "96174871424",
+      "title": "Deal Desk Manager",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/plano/deal-desk-manager/47263/96174871424",
+      "location": "Plano, TX",
+      "rawLocation": "Plano, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Plano, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=12&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=12&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Plano, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "100024513984",
+      "title": "Director of Business Development - NTT",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/dallas/director-of-business-development-ntt/47263/100024513984",
+      "location": "Dallas, TX",
+      "rawLocation": "Dallas, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Dallas, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=2&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=2&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Dallas, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102829918560",
+      "title": "Director, Business Value Consulting",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/austin/director-business-value-consulting/47263/102829918560",
+      "location": "Austin, TX",
+      "rawLocation": "Austin, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Austin, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=5&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=5&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "103389709856",
+      "title": "District Sales Manager - Enterprise Browser",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/austin/district-sales-manager-enterprise-browser/47263/103389709856",
+      "location": "Austin, TX",
+      "rawLocation": "Austin, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Austin, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=4&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=4&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102566735712",
+      "title": "Global Solutions Architect - AI and Automation",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/texas/global-solutions-architect-ai-and-automation/47263/102566735712",
+      "location": "Texas, US",
+      "rawLocation": "Texas, US",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Texas, US",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=5&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=5&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Texas, US",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "103088912000",
+      "title": "Manager, Domain Consulting",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/dallas/manager-domain-consulting/47263/103088912000",
+      "location": "Dallas, TX",
+      "rawLocation": "Dallas, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Dallas, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=5&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=5&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Dallas, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "101043908528",
+      "title": "Manager, Technical Support",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/plano/manager-technical-support/47263/101043908528",
+      "location": "Plano, TX",
+      "rawLocation": "Plano, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Plano, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Plano, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "101464521776",
+      "title": "Mgr, Customer Success Engineering",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/texas/mgr-customer-success-engineering/47263/101464521776",
+      "location": "Texas, US",
+      "rawLocation": "Texas, US",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Texas, US",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Texas, US",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102956136496",
+      "title": "Principal Product Intelligence (Cortex CI, GTM Strategy Lead)",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/austin/principal-product-intelligence-cortex-ci-gtm-strategy-lead/47263/102956136496",
+      "location": "Austin, TX",
+      "rawLocation": "Austin, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Austin, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=7&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=7&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "103178685920",
+      "title": "Principal Technical Support Engineer",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/plano/principal-technical-support-engineer/47263/103178685920",
+      "location": "Plano, TX",
+      "rawLocation": "Plano, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Plano, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=4&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=4&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Plano, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102787447312",
+      "title": "Professional Services Staff Consultant",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/texas/professional-services-staff-consultant/47263/102787447312",
+      "location": "Texas, US",
+      "rawLocation": "Texas, US",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Texas, US",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Texas, US",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102956136080",
+      "title": "Regional Sales Manager - USAF",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/texas/regional-sales-manager-usaf/47263/102956136080",
+      "location": "Texas, US",
+      "rawLocation": "Texas, US",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Texas, US",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=7&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=7&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Texas, US",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "99763489072",
+      "title": "Senior Partner Solutions Architect",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/texas/senior-partner-solutions-architect/47263/99763489072",
+      "location": "Texas, US",
+      "rawLocation": "Texas, US",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Texas, US",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=2&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=2&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Texas, US",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102303935264",
+      "title": "Service Delivery Leader",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/texas/service-delivery-leader/47263/102303935264",
+      "location": "Texas, US",
+      "rawLocation": "Texas, US",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Texas, US",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Texas, US",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "101756483792",
+      "title": "Solutions Consultant 2",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/dallas/solutions-consultant-2/47263/101756483792",
+      "location": "Dallas, TX",
+      "rawLocation": "Dallas, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Dallas, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=4&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=4&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Dallas, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "97609092240",
+      "title": "Solutions Consultant, USAF",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/texas/solutions-consultant-usaf/47263/97609092240",
+      "location": "Texas, US",
+      "rawLocation": "Texas, US",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Texas, US",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=11&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=11&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Texas, US",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102050112336",
+      "title": "Sr Domain Consultant (AI Security)",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/dallas/sr-domain-consultant-ai-security/47263/102050112336",
+      "location": "Dallas, TX",
+      "rawLocation": "Dallas, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Dallas, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=6&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Dallas, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "99722094800",
+      "title": "Sr Manager, CDSS GTM",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/dallas/sr-manager-cdss-gtm/47263/99722094800",
+      "location": "Dallas, TX",
+      "rawLocation": "Dallas, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Dallas, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=4&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=4&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Dallas, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "102948691840",
+      "title": "Sr. National Channel Business Manager",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/texas/sr-national-channel-business-manager/47263/102948691840",
+      "location": "Texas, US",
+      "rawLocation": "Texas, US",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Texas, US",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=7&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=7&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Texas, US",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "96174882016",
+      "title": "Sr. Technical Support Engineer, Focused Services, NGFW",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/plano/sr-technical-support-engineer-focused-services-ngfw/47263/96174882016",
+      "location": "Plano, TX",
+      "rawLocation": "Plano, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Plano, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=3&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=3&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Plano, TX",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Palo Alto Networks",
+      "companyAssociations": [
+        "Palo Alto Networks"
+      ],
+      "founders": [
+        "Nikesh Arora"
+      ],
+      "connections": [],
+      "id": "101459048448",
+      "title": "Technical Support Engineer",
+      "officialUrl": "https://jobs.paloaltonetworks.com/en/job/plano/technical-support-engineer/47263/101459048448",
+      "location": "Plano, TX",
+      "rawLocation": "Plano, TX",
+      "secondaryLocations": [],
+      "allLocations": [
+        {
+          "raw": "Plano, TX",
+          "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=2&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+          "observedAt": "2026-12-01T03:08:02.063Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://jobs.paloaltonetworks.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=2&RecordsPerPage=100&Distance=50&RadiusUnitType=0&ShowRadius=False&IsPagination=True&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5&ResultsType=0",
+      "observedAt": "2026-12-01T03:08:02.063Z",
+      "lastAttempt": "2026-12-01T03:08:02.063Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Plano, TX",
           "basis": "explicit-state"
         }
       ]
@@ -106434,6 +107526,306 @@
       "texasEvidence": [
         {
           "location": "Austin, TX; Colorado Springs, CO; Honolulu, HI; Omaha, NE; St. Louis, MO; Washington, DC",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Snap",
+      "companyAssociations": [
+        "Snap"
+      ],
+      "founders": [
+        "Evan Spiegel"
+      ],
+      "connections": [],
+      "id": "Q426AMSMC3",
+      "title": "Account Manager, SMC",
+      "officialUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/Los-Angeles-California/Account-Manager--SMC_Q426AMSMC3-1",
+      "location": "Austin, Texas",
+      "rawLocation": "Austin, Texas",
+      "secondaryLocations": [
+        "Los Angeles, California",
+        "New York, New York",
+        "San Francisco, California"
+      ],
+      "allLocations": [
+        {
+          "raw": "Austin, Texas",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "Los Angeles, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "New York, New York",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "San Francisco, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://careers.snap.com/jobs",
+      "observedAt": "2026-12-01T03:08:00.253Z",
+      "lastAttempt": "2026-12-01T03:08:00.253Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Snap's official careers page index collected in full: 195 public roles. 0 invalid, 0 duplicate and 0 internal-only records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, Texas",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Snap",
+      "companyAssociations": [
+        "Snap"
+      ],
+      "founders": [
+        "Evan Spiegel"
+      ],
+      "connections": [],
+      "id": "R0047159",
+      "title": "Lead, SMC Advertiser Growth",
+      "officialUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/New-York-New-York/Lead--SMC-Advertiser-Growth--Brand-Ads-_R0047159-1",
+      "location": "Austin, Texas",
+      "rawLocation": "Austin, Texas",
+      "secondaryLocations": [
+        "Los Angeles, California",
+        "New York, New York",
+        "San Francisco, California",
+        "Seattle, Washington",
+        "Sunnyvale, California"
+      ],
+      "allLocations": [
+        {
+          "raw": "Austin, Texas",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "Los Angeles, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "New York, New York",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "San Francisco, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "Seattle, Washington",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "Sunnyvale, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://careers.snap.com/jobs",
+      "observedAt": "2026-12-01T03:08:00.253Z",
+      "lastAttempt": "2026-12-01T03:08:00.253Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Snap's official careers page index collected in full: 195 public roles. 0 invalid, 0 duplicate and 0 internal-only records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, Texas",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Snap",
+      "companyAssociations": [
+        "Snap"
+      ],
+      "founders": [
+        "Evan Spiegel"
+      ],
+      "connections": [],
+      "id": "R0046334",
+      "title": "Manager, SMC Marketing (B2B)",
+      "officialUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/Los-Angeles-California/Manager--SMC-Marketing--B2B-_R0046334-1",
+      "location": "Austin, Texas",
+      "rawLocation": "Austin, Texas",
+      "secondaryLocations": [
+        "Los Angeles, California",
+        "New York, New York",
+        "San Francisco, California",
+        "Seattle, Washington",
+        "Sunnyvale, California"
+      ],
+      "allLocations": [
+        {
+          "raw": "Austin, Texas",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "Los Angeles, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "New York, New York",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "San Francisco, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "Seattle, Washington",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "Sunnyvale, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://careers.snap.com/jobs",
+      "observedAt": "2026-12-01T03:08:00.253Z",
+      "lastAttempt": "2026-12-01T03:08:00.253Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Snap's official careers page index collected in full: 195 public roles. 0 invalid, 0 duplicate and 0 internal-only records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, Texas",
+          "basis": "explicit-state"
+        }
+      ]
+    },
+    {
+      "company": "Snap",
+      "companyAssociations": [
+        "Snap"
+      ],
+      "founders": [
+        "Evan Spiegel"
+      ],
+      "connections": [],
+      "id": "Q426SAMSMC5",
+      "title": "Senior Account Manager, SMC",
+      "officialUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/Los-Angeles-California/Senior-Account-Manager--SMC_Q426SAMSMC5",
+      "location": "Austin, Texas",
+      "rawLocation": "Austin, Texas",
+      "secondaryLocations": [
+        "Los Angeles, California",
+        "New York, New York",
+        "San Francisco, California"
+      ],
+      "allLocations": [
+        {
+          "raw": "Austin, Texas",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "Los Angeles, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "New York, New York",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        },
+        {
+          "raw": "San Francisco, California",
+          "sourceUrl": "https://careers.snap.com/jobs",
+          "observedAt": "2026-12-01T03:08:00.253Z",
+          "source": "employer-public-feed",
+          "confidence": "published"
+        }
+      ],
+      "workplace": "Unspecified",
+      "workplaceEvidence": null,
+      "publishedPay": null,
+      "payType": null,
+      "publishedPayRanges": [],
+      "sourceUrl": "https://careers.snap.com/jobs",
+      "observedAt": "2026-12-01T03:08:00.253Z",
+      "lastAttempt": "2026-12-01T03:08:00.253Z",
+      "sourceStatus": "current",
+      "coverageStatus": "complete",
+      "coverageReason": "Snap's official careers page index collected in full: 195 public roles. 0 invalid, 0 duplicate and 0 internal-only records excluded.",
+      "texasEvidence": [
+        {
+          "location": "Austin, Texas",
           "basis": "explicit-state"
         }
       ]
