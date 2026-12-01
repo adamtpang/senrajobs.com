@@ -13,7 +13,7 @@ function webglAvailable() {
 if (!webglAvailable()) { fallback.hidden = false; throw new Error('WebGL unavailable; showing the still cover'); }
 
 const W = 6, H = 9, D = 0.5, BOARD = 0.022;
-const paper = new THREE.Color('#efe6d3');
+const paper = new THREE.Color('#f7f5f0');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -73,8 +73,8 @@ const part = (geometry, materials, position) => {
   return mesh;
 };
 // Box material order: +x, -x, +y, -y, +z, -z. The spine is on the left (-x) when the front faces you.
-part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture('front.jpg') }), plain], [0, 0, D / 2 - BOARD / 2]);
-part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture('back.jpg') })], [0, 0, -D / 2 + BOARD / 2]);
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture('pages/page-01.jpg') }), plain], [0, 0, D / 2 - BOARD / 2]);
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture('pages/page-19.jpg') })], [0, 0, -D / 2 + BOARD / 2]);
 part(new THREE.BoxGeometry(BOARD, H, D), [plain, matte({ map: texture('spine.jpg') }), plain, plain, plain, plain], [-W / 2 + BOARD / 2, 0, 0]);
 const edges = matte({ map: edgeTexture(220, true), roughness: 0.95 });
 const ends = matte({ map: edgeTexture(220, false), roughness: 0.95 });
@@ -133,4 +133,11 @@ renderer.setAnimationLoop((now) => {
   controls.update();
   renderer.render(scene, camera);
 });
+// A click (not a drag) on the book opens the reader.
+const ray = new THREE.Raycaster(), pointer = new THREE.Vector2();
+const hitsBook = (e) => { const box = renderer.domElement.getBoundingClientRect(); pointer.set(((e.clientX - box.left) / box.width) * 2 - 1, -((e.clientY - box.top) / box.height) * 2 + 1); ray.setFromCamera(pointer, camera); return ray.intersectObject(book, true).length > 0; };
+let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('pointerup', (e) => { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6 && hitsBook(e)) document.dispatchEvent(new CustomEvent('open-reader')); down = null; });
+renderer.domElement.addEventListener('pointermove', (e) => { if (!down) renderer.domElement.style.cursor = hitsBook(e) ? 'pointer' : 'grab'; });
 stage.dataset.ready = 'true';
