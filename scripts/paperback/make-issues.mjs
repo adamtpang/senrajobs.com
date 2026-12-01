@@ -126,7 +126,7 @@ function issueHtml(key, number, portraits) {
   // Cover: the top third black with the show's name and the quarter; the lower two thirds white, where the
   // guests' portraits (white backgrounds) sit. Back and spine use the same split.
   pages.push(`<section class="page" style="background:#fff;color:#111;">
-  <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#1a1a1a;color:#fff;">
+  <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;color:#fff;">
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(255,255,255,.55);"><span>No. ${number}</span><span>${quarter}${inProgress ? ' &middot; in progress' : ''}</span></div>
     <div class="ds-display" style="position:absolute;left:0.46in;bottom:0.62in;font-size:54pt;line-height:.86;color:#fff;">David<br>Senra</div>
     <div style="position:absolute;left:0.5in;bottom:0.3in;${SANS}font-size:9.5pt;letter-spacing:.01em;color:rgba(255,255,255,.72);">Guests, ${span}</div>
@@ -196,7 +196,7 @@ function issueHtml(key, number, portraits) {
 </div><div class="folio">${nf}</div></section>`);
   // Back cover
   pages.push(`<section class="page" style="background:#fff;color:#111;">
-  <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#1a1a1a;color:#fff;">
+  <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;color:#fff;">
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;${EYEBROW}color:rgba(255,255,255,.55);">David Senra &middot; Guests &middot; ${quarter}</div>
     <div style="position:absolute;left:0.5in;right:0.9in;bottom:0.36in;font-size:15pt;line-height:20pt;font-weight:300;letter-spacing:-.01em;">Join a great founder, learn from the inside, then go build your own.</div>
   </div>
@@ -206,7 +206,7 @@ function issueHtml(key, number, portraits) {
   </div>
 </section>`);
   const spine = `<section id="spine" style="width:0.5in;height:9in;background:#fff;color:#111;position:relative;">
-    <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#1a1a1a;display:flex;align-items:center;justify-content:center;"><span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(255,255,255,.7);">No. ${number}</span></div>
+    <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;display:flex;align-items:center;justify-content:center;"><span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(255,255,255,.7);">No. ${number}</span></div>
     <div style="position:absolute;top:3in;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:0.4in 0 0.45in;">
       <span style="writing-mode:vertical-rl;font-family:Anton,Impact,sans-serif;font-size:21pt;text-transform:uppercase;line-height:1;">David Senra</span>
       <span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(0,0,0,.5);">${quarter}</span>

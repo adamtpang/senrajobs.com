@@ -78,8 +78,8 @@ const part = (geometry, materials, position) => {
   return mesh;
 };
 // Box material order: +x, -x, +y, -y, +z, -z. The spine is on the left (-x) when the front faces you.
-part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture(pageImage(1)), roughness: 0.78 }), plain], [0, 0, D / 2 - BOARD / 2]);
-part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture(pageImage(LAST)), roughness: 0.78 })], [0, 0, -D / 2 + BOARD / 2]);
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture(pageImage(1)), roughness: 0.9, envMapIntensity: 0.35 }), plain], [0, 0, D / 2 - BOARD / 2]);
+part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture(pageImage(LAST)), roughness: 0.9, envMapIntensity: 0.35 })], [0, 0, -D / 2 + BOARD / 2]);
 part(new THREE.BoxGeometry(BOARD, H, D), [plain, matte({ map: texture(`${ISSUE_DIR}/spine.jpg`) }), plain, plain, plain, plain], [-W / 2 + BOARD / 2, 0, 0]);
 const edges = matte({ map: edgeTexture(220, true), roughness: 0.95 });
 const ends = matte({ map: edgeTexture(220, false), roughness: 0.95 });
@@ -160,6 +160,16 @@ function resize() {
 new ResizeObserver(resize).observe(stage);
 resize();
 
+const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  stage.addEventListener('pointermove', (e) => {
+    if (down) { tilt.tx = tilt.ty = 0; return; }
+    const box = stage.getBoundingClientRect();
+    const nx = ((e.clientX - box.left) / box.width) * 2 - 1, ny = ((e.clientY - box.top) / box.height) * 2 - 1;
+    tilt.ty = nx * 0.16; tilt.tx = ny * 0.05;
+  });
+  stage.addEventListener('pointerleave', () => { tilt.tx = tilt.ty = 0; });
+}
 renderer.setAnimationLoop((now) => {
   if (flight) {
     const t = Math.min(1, (now - flight.start) / flight.ms);
@@ -168,6 +178,10 @@ renderer.setAnimationLoop((now) => {
     camera.position.setFromSpherical(new THREE.Spherical(flight.from.radius + (flight.end.radius - flight.from.radius) * e, flight.from.phi + (flight.end.phi - flight.from.phi) * e, flight.from.theta + flight.turn * e));
     if (t === 1) flight = null;
   }
+  // Hover tilt: the book leans a few degrees toward the pointer, easing back when it leaves.
+  tilt.x += (tilt.tx - tilt.x) * 0.08; tilt.y += (tilt.ty - tilt.y) * 0.08;
+  book.rotation.set(tilt.x, tilt.y, 0);
+  reflection.rotation.set(-tilt.x, tilt.y, 0);
   controls.update();
   renderer.render(scene, camera);
 });
