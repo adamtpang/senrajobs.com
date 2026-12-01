@@ -204,6 +204,30 @@ function guestSpread(g, number, folio) {
   return [photo, text];
 }
 
+// A story spread, after Humans of New York: one moment in the guest's own words. Left, a black page with a
+// close band of the portrait and our title; right, the story set large. Stories come from the guest's
+// editorial file and are checked word for word like every other quote.
+function storySpread(g, story, folio) {
+  const left = `<section class="page verso" style="background:#0e0e0e;color:#fff;">
+  <div style="position:absolute;top:0;left:0;right:0;height:3in;overflow:hidden;background:#fff;">${g.big ? `<img src="${g.big}" alt="" style="position:absolute;left:0;top:-0.55in;width:6in;height:auto;display:block;">` : ''}</div>
+  <div style="position:absolute;left:0.6in;right:0.6in;top:3.55in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${esc(g.name)}</div>
+  <div style="position:absolute;left:0.58in;right:0.6in;top:3.9in;${SERIF}font-size:${story.title.length > 30 ? 30 : 36}pt;line-height:1.04;font-weight:500;letter-spacing:-.014em;font-variation-settings:'opsz' 60;">${esc(story.title)}</div>
+  <div style="position:absolute;left:0.6in;right:0.6in;bottom:0.5in;${SERIF}font-style:italic;font-size:8.6pt;line-height:1.4;color:rgba(255,255,255,.7);">Told to David Senra, ${esc(longDate(g.date))}</div>
+  <div class="folio" style="left:0.6in;bottom:0.28in;color:rgba(255,255,255,.5);">${folio}</div>
+</section>`;
+  const right = `<section class="page recto" style="background:#fff;">
+  <div class="col" style="position:absolute;left:0.78in;right:0.7in;top:0.7in;bottom:0.6in;display:flex;flex-direction:column;">
+    <div style="margin-top:auto;${SERIF}font-size:54pt;line-height:.6;height:22pt;color:#111;">&ldquo;</div>
+    <p style="${SERIF}font-size:calc(13.4pt * var(--s, 1));line-height:1.5;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;letter-spacing:-.003em;">${quote(story.text)}</p>
+    <div style="width:0.5in;border-top:1px solid #111;margin:16pt 0 9pt;"></div>
+    <div style="${SMALL}color:#111;">${esc(g.name)}</div>
+    <div style="${SANS}font-size:6.4pt;line-height:1.4;font-weight:300;color:#888;margin-top:4pt;margin-bottom:auto;">In the guest&rsquo;s own words, lightly edited: filler words removed; cuts marked &hellip;</div>
+  </div>
+  <div class="folio" style="right:0.62in;bottom:0.28in;">${folio + 1}</div>
+</section>`;
+  return [left, right];
+}
+
 function issueHtml(key, number, portraits, big) {
   const [year, q] = key.split('-Q').map(Number);
   const inProgress = key === currentKey;
@@ -241,19 +265,22 @@ function issueHtml(key, number, portraits, big) {
 </div></div><div class="folio">2</div></section>`);
   // Page 3, contents and a short note (recto). Guest spreads then start on page 4, portrait on the left.
   const first = 4;
+  // Each guest takes a spread, plus one more per story; starts[i] is the guest's first page.
+  const storiesOf = (g) => editorial[slugOf(g.name)]?.stories || [];
+  const starts = []; { let p = first; for (const g of issue) { starts.push(p); p += 2 * (1 + storiesOf(g).length); } starts.push(p); }
   const small = issue.length > 12, rowPad = issue.length > 15 ? 2.4 : issue.length > 10 ? 3.2 : 4.6;
   pages.push(`<section class="page recto"><div class="block" style="top:0.95in;display:flex;flex-direction:column;">
   <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Contents</div>
   <div style="font-size:${small ? 8.8 : 9.6}pt;line-height:12pt;">
-    ${issue.map((g, i) => { const e = editorial[slugOf(g.name)]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${esc(g.name)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${esc(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${first + 2 * i}</span></div>`; }).join('')}
-    <div style="display:grid;grid-template-columns:1fr auto;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>The quarter in numbers</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${first + 2 * issue.length}</span></div>
+    ${issue.map((g, i) => { const e = editorial[slugOf(g.name)]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${esc(g.name)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${esc(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts[i]}</span></div>`; }).join('')}
+    <div style="display:grid;grid-template-columns:1fr auto;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>The quarter in numbers</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts.at(-1)}</span></div>
   </div>
   <p style="margin-top:auto;font-size:9pt;line-height:13.5pt;text-align:left;text-indent:0;color:#333;">Working for a great founder can be an apprenticeship: learn how a company is built from the inside, then go and build your own. Here ${issue.length === 1 ? 'is the guest' : `are the ${issue.length} guests`} David Senra spoke with from ${span}, in their own words, and where their companies are hiring.</p>
 </div><div class="folio">3</div></section>`);
   // A spread per guest: portrait on the left (even page), the interview on the right.
-  issue.forEach((g, i) => pages.push(...guestSpread(g, number, first + 2 * i)));
+  issue.forEach((g, i) => { pages.push(...guestSpread(g, number, starts[i])); storiesOf(g).forEach((st, k) => pages.push(...storySpread(g, st, starts[i] + 2 * (k + 1)))); });
   // The quarter in numbers (verso, after the last spread)
-  const nf = first + 2 * issue.length;
+  const nf = starts.at(-1);
   pages.push(`<section class="page verso"><div class="rh">${head}</div><div class="block" style="top:1.6in;">
   <div style="${EYEBROW}color:var(--soft);margin-bottom:14pt;">The quarter in numbers</div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);padding:14pt 0;">

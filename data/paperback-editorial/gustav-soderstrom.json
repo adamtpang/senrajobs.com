@@ -13,5 +13,11 @@
   }
  ],
  "pull": "I think our biggest risk is to ship the org chart.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "The survey about regret",
+   "text": "We surveyed our users through a third party anonymously.… We asked the question like, how do you feel about the time you spent… But then we also asked the opposite question. How much of your time did you regret afterwards?… On many of the big platforms people regretted almost 60% of the time they spent or more. And these were young people, you know. And what shocked me was before I saw that survey, I knew that these were insanely high engagement platforms, but I kind of mistakenly thought that they were there because they wanted to be there. I’m like, they’re probably enjoying it. Turns out when you ask them, they’re like, “No, I’m trapped. I feel horrible about the time I spend.”"
+  }
+ ]
 }

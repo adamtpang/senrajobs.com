@@ -18,7 +18,7 @@ const fixCuts = process.argv.includes('--fix-cuts');
 
 const FILLER = new Set(['um', 'uh', 'mhm', 'mm', 'hmm', 'uhhuh', 'ah', 'er', 'erm']);
 const MAX_CUT = 120, MAX_QA_GAP = 40;
-const LIMITS = { headline: 7, dek: 26, q: 45, a: 110, pull: 18 };
+const LIMITS = { headline: 7, dek: 26, q: 45, a: 110, pull: 18, storyTitle: 7, storyMin: 60, storyMax: 170 };
 
 const words = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
   .replace(/[‘’ʼ]/g, "'").replace(/[–—-]/g, ' ')
@@ -106,6 +106,7 @@ for (const f of files) {
     };
     for (const x of e.exchanges || []) { x.q = fix(x.q); x.a = fix(x.a); }
     if (e.pull) e.pull = fix(e.pull);
+    for (const st of e.stories || []) st.text = fix(st.text);
     if (changed) { fs.writeFileSync(path.join(dir, f), JSON.stringify(e, null, 1) + '\n'); console.log(`fixed ${slug}: removed ${changed} cut mark(s) that hid nothing`); }
   }
   const all = JSON.stringify(e);
@@ -120,6 +121,15 @@ for (const f of files) {
     if (!as.length) problems.push(`exchange ${i + 1} answer not found verbatim: "${String(x.a).slice(0, 70)}"`);
     if (qs.length && as.length && !qs.some(([, qe]) => as.some(([as0]) => as0 >= qe && as0 - qe <= MAX_QA_GAP)))
       problems.push(`exchange ${i + 1}: the answer does not follow the question within ${MAX_QA_GAP} words`);
+  });
+  // Stories (optional): one moment told in the guest's own words, HONY style. The text is verbatim like any
+  // quote (at most 3 cuts); the title is ours.
+  (e.stories || []).forEach((st, i) => {
+    const n = count(st.text);
+    if (n < LIMITS.storyMin || n > LIMITS.storyMax) problems.push(`story ${i + 1} is ${n} words (${LIMITS.storyMin} to ${LIMITS.storyMax})`);
+    if ((String(st.text).match(/…/g) || []).length > 3) problems.push(`story ${i + 1} has more than 3 cuts`);
+    if (!locate(T, st.text).length) problems.push(`story ${i + 1} not found verbatim: "${String(st.text).slice(0, 70)}"`);
+    if (!st.title || count(st.title) > LIMITS.storyTitle || /["“”]/.test(st.title)) problems.push(`story ${i + 1} title must be our own words, max ${LIMITS.storyTitle}, no quote marks`);
   });
   if (!e.pull) problems.push('missing pull');
   else {
