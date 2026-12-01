@@ -124,7 +124,11 @@ const analyticsSnippet = fs.readFileSync('template.html', 'utf8').split('\r').jo
 // manifest that scripts/paperback/make-issues.mjs writes. Shares the home page's analytics snippet.
 if (fs.existsSync('assets/paperback/issues.json')) {
   const issues = JSON.parse(fs.readFileSync('assets/paperback/issues.json', 'utf8'));
-  const template = fs.readFileSync('paperback-template.html', 'utf8');
+  // Version the scripts by content: they are cached for minutes, and a page must never pair with older code.
+  const assetHash = createHash('sha256').update(['paperback.js', 'reader.js', 'OrbitControls.js'].map((f) => fs.readFileSync(`assets/paperback/${f}`, 'utf8')).join('\n')).digest('hex').slice(0, 12);
+  const template = fs.readFileSync('paperback-template.html', 'utf8')
+    .replace('src="/assets/paperback/reader.js"', `src="/assets/paperback/reader.js?v=${assetHash}"`)
+    .replace('src="/assets/paperback/paperback.js"', `src="/assets/paperback/paperback.js?v=${assetHash}"`);
   const shortDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const render = (issue, path) => {
     const carousel = issues.map((other) => `<a href="/paperback/${other.number}"${other.number === issue.number ? ' aria-current="page"' : ''}><b>${esc(other.quarter)}</b><small>(No. ${other.number})</small></a>`).join('');
