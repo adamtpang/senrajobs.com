@@ -33,6 +33,16 @@ const fetched = new Date(Math.max(...Object.values(jobs).map((b) => Date.parse(b
 const today = central(new Date()), asOf = longDate(central(fetched));
 
 const dated = guests.map((g) => ({ ...g, date: (g.episode.title.match(/\((\d{4}-\d{2}-\d{2})\)$/) || [])[1], title: g.episode.title.replace(/ \(\d{4}-\d{2}-\d{2}\)$/, '').split(' | ')[0] })).filter((g) => g.date);
+// A guest's later episodes come from editorial files that name the guest and the date (e.g. tobi-lutke-2.json);
+// they reuse the guest's portrait and companies. Names print as displayName when a file gives one.
+for (const g of dated) g.slug = slugOf(g.name);
+for (const [slug, e] of Object.entries(editorial)) {
+  if (!e.guest || !e.date) continue;
+  const base = guests.find((x) => x.name === e.guest);
+  if (!base) throw Error(`${slug}.json names a guest that is not in guests.json: ${e.guest}`);
+  dated.push({ ...base, date: e.date, title: e.title || '', slug });
+}
+for (const g of dated) g.display = editorial[g.slug]?.displayName || editorial[slugOf(g.name)]?.displayName || g.name;
 const quarterOf = (iso) => `${iso.slice(0, 4)}-Q${Math.floor((Number(iso.slice(5, 7)) - 1) / 3) + 1}`;
 const keys = [...new Set(dated.map((g) => quarterOf(g.date)))].sort();
 const currentKey = quarterOf(today);
@@ -165,7 +175,7 @@ function faceGrid(issue, width, height, gapX, nameH) {
     if (h <= height) { best = { cols, w }; break; }
   }
   const { w } = best;
-  return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.12in ${gapX}in;width:${width}in;">${issue.map((g) => `<div style="width:${w.toFixed(3)}in;">${portrait(g, '100%')}<div style="${SANS}font-size:${w > 1.4 ? 8 : 5.8}pt;line-height:1.25;margin-top:4pt;color:#111;text-align:center;">${esc(g.name)}</div></div>`).join('')}</div>`;
+  return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.12in ${gapX}in;width:${width}in;">${issue.map((g) => `<div style="width:${w.toFixed(3)}in;">${portrait(g, '100%')}<div style="${SANS}font-size:${w > 1.4 ? 8 : 5.8}pt;line-height:1.25;margin-top:4pt;color:#111;text-align:center;">${esc(g.display)}</div></div>`).join('')}</div>`;
 }
 
 // Editorial type, after the Colossus Review: a serif display face in sentence case, a light grotesque for
@@ -175,21 +185,21 @@ const KICK = `${SANS}font-size:6.6pt;letter-spacing:.14em;text-transform:upperca
 const SMALL = `${SANS}font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#888;`;
 const quote = (s) => esc(s).replace(/'/g, '’').replace(/\.\.\./g, '…');
 function guestSpread(g, number, folio) {
-  const e = editorial[slugOf(g.name)];
+  const e = editorial[g.slug];
   const photo = `<section class="page verso" style="background:#fff;">
   <div style="position:absolute;left:0.5in;top:0.55in;${SMALL}color:#777;">Photograph: episode artwork, David Senra</div>
   <div style="position:absolute;top:0.92in;left:0;right:0;bottom:0;overflow:hidden;background:#fff;">${g.big ? `<img src="${g.big}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;">` : ''}</div>
   <div style="position:absolute;inset:0 0 0 auto;width:0.35in;background:linear-gradient(to left,rgba(0,0,0,.10),transparent);"></div>
 </section>`;
   const exchanges = e ? e.exchanges.map((x) => `${x.context ? `<p style="${SERIF}font-style:italic;font-size:calc(8.6pt * var(--s, 1));line-height:1.4;color:#666;margin-bottom:4pt;text-align:left;text-indent:0;">${esc(x.context)}</p>` : ''}<p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
-      <p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${esc(g.name.split(' ').at(-1))}</span>${quote(x.a)}</p>`) : [];
+      <p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${esc(g.display.split(' ').at(-1))}</span>${quote(x.a)}</p>`) : [];
   const books = e?.books?.length ? `<div style="${SMALL}margin-bottom:5pt;">Books that came up</div><div style="${SANS}font-size:8pt;line-height:1.5;font-weight:300;color:#222;">${e.books.map((b) => `<i style="${SERIF}font-weight:400;">${esc(typeof b === 'string' ? b : b.title)}</i>`).join(', ')}</div>` : '';
   const text = `<section class="page recto" style="background:#fff;">
   <div class="col" style="position:absolute;left:0.78in;right:0.62in;top:0.62in;bottom:0.5in;display:flex;flex-direction:column;">
     <div style="text-align:center;${KICK}">Interview &middot; No. ${number}</div>
     <div style="text-align:center;${SERIF}font-size:${e && e.headline.length > 26 ? 28 : 33}pt;line-height:1.02;font-weight:500;font-variation-settings:'opsz' 60;letter-spacing:-.012em;margin-top:12pt;">${esc(e ? e.headline : g.name)}</div>
     <div style="text-align:center;${SANS}font-size:10pt;line-height:1.42;font-weight:300;color:#333;margin:9pt .2in 0;">${esc(e ? e.dek : g.title)}</div>
-    <div style="text-align:center;${SERIF}font-style:italic;font-size:7.8pt;color:#555;margin-top:8pt;">From David Senra&rsquo;s conversation with ${esc(g.name)}</div>
+    <div style="text-align:center;${SERIF}font-style:italic;font-size:7.8pt;color:#555;margin-top:8pt;">From David Senra&rsquo;s conversation with ${esc(g.display)}</div>
     <div style="text-align:center;${SMALL}margin-top:5pt;">${esc(longDate(g.date))}</div>
     <div style="width:0.5in;border-top:1px solid #111;margin:auto auto 15pt;"></div>
     ${e ? `${exchanges[0]}
@@ -209,7 +219,7 @@ function guestSpread(g, number, folio) {
 function storySpread(g, story, folio) {
   const left = `<section class="page verso" style="background:#0e0e0e;color:#fff;">
   ${g.big ? `<img src="${g.big}" alt="" style="position:absolute;left:0.6in;top:0.6in;width:3.3in;height:auto;display:block;">` : ''}
-  <div style="position:absolute;left:0.6in;right:0.6in;top:5.45in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${esc(g.name)}</div>
+  <div style="position:absolute;left:0.6in;right:0.6in;top:5.45in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${esc(g.display)}</div>
   <div style="position:absolute;left:0.58in;right:0.6in;top:5.78in;${SERIF}font-size:${story.title.length > 30 ? 28 : 34}pt;line-height:1.04;font-weight:500;letter-spacing:-.014em;font-variation-settings:'opsz' 60;">${esc(story.title)}</div>
   <div style="position:absolute;left:0.6in;right:0.6in;bottom:0.5in;${SERIF}font-style:italic;font-size:8.6pt;line-height:1.4;color:rgba(255,255,255,.7);">Told to David Senra, ${esc(longDate(g.date))}</div>
   <div class="folio" style="left:0.6in;bottom:0.28in;color:rgba(255,255,255,.5);">${folio}</div>
@@ -219,7 +229,7 @@ function storySpread(g, story, folio) {
     <div style="margin-top:auto;${SERIF}font-size:54pt;line-height:.6;height:22pt;color:#111;">&ldquo;</div>
     <p style="${SERIF}font-size:calc(13.4pt * var(--s, 1));line-height:1.5;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;letter-spacing:-.003em;">${quote(story.text)}</p>
     <div style="width:0.5in;border-top:1px solid #111;margin:16pt 0 9pt;"></div>
-    <div style="${SMALL}color:#111;">${esc(g.name)}</div>
+    <div style="${SMALL}color:#111;">${esc(g.display)}</div>
     <div style="${SANS}font-size:6.4pt;line-height:1.4;font-weight:300;color:#888;margin-top:4pt;margin-bottom:auto;">In the guest&rsquo;s own words, lightly edited: filler words removed; cuts marked &hellip;</div>
   </div>
   <div class="folio" style="right:0.62in;bottom:0.28in;">${folio + 1}</div>
@@ -242,16 +252,16 @@ function issueHtml(key, number, portraits, big) {
   <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;color:#fff;">
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(255,255,255,.55);"><span>No. ${number}</span><span>${quarter}${inProgress ? ' &middot; in progress' : ''}</span></div>
     <div style="position:absolute;left:0.47in;bottom:0.66in;${SERIF}font-size:50pt;line-height:.98;font-weight:500;letter-spacing:-.018em;font-variation-settings:'opsz' 60;color:#fff;">David Senra</div>
-    <div style="position:absolute;left:0.5in;bottom:0.34in;${SERIF}font-style:italic;font-size:11pt;color:rgba(255,255,255,.75);">Guests, ${span}</div>
+    <div style="position:absolute;left:0.5in;bottom:0.34in;${SERIF}font-style:italic;font-size:11pt;color:rgba(255,255,255,.75);">Guests, ${span}. A fan edition.</div>
   </div>
   <div style="position:absolute;top:3.3in;bottom:0.8in;left:0.5in;right:0.5in;display:flex;align-items:center;justify-content:center;">${faceGrid(issue, 5.0, 4.9, 0.1, 0.17)}</div>
-  <div style="position:absolute;bottom:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(0,0,0,.45);"><span>Fan edition</span><span>Not affiliated with David Senra</span></div>
+  <div style="position:absolute;bottom:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}font-size:7pt;font-weight:600;color:#111;"><span>A fan edition</span><span>Not affiliated with or endorsed by David Senra</span></div>
 </section>`);
   // Page 1, title (recto)
   pages.push(`<section class="page recto"><div style="position:absolute;top:2.6in;left:0.75in;right:1.1in;">
   <div style="font-size:30pt;line-height:1.05;font-weight:400;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">David Senra</div>
   <div style="font-size:12pt;font-style:italic;color:#333;margin-top:10pt;">Guests, ${span}</div>
-  <div style="${EYEBROW}color:var(--soft);margin-top:42pt;">Number ${word}${inProgress ? ' &middot; in progress' : ''}</div>
+  <div style="${EYEBROW}color:var(--soft);margin-top:42pt;">A fan edition &middot; Number ${word}${inProgress ? ' &middot; in progress' : ''}</div>
 </div></section>`);
   // Page 2, colophon (verso)
   pages.push(`<section class="page verso"><div class="block" style="top:auto;bottom:1in;"><div style="font-size:7.4pt;line-height:11pt;color:var(--soft);">
@@ -262,13 +272,13 @@ function issueHtml(key, number, portraits, big) {
   // Page 3, contents and a short note (recto). Guest spreads then start on page 4, portrait on the left.
   const first = 4;
   // Each guest takes a spread, plus one more per story; starts[i] is the guest's first page.
-  const storiesOf = (g) => editorial[slugOf(g.name)]?.stories || [];
+  const storiesOf = (g) => editorial[g.slug]?.stories || [];
   const starts = []; { let p = first; for (const g of issue) { starts.push(p); p += 2 * (1 + storiesOf(g).length); } starts.push(p); }
   const small = issue.length > 12, rowPad = issue.length > 15 ? 2.4 : issue.length > 10 ? 3.2 : 4.6;
   pages.push(`<section class="page recto"><div class="block" style="top:0.95in;display:flex;flex-direction:column;">
   <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Contents</div>
   <div style="font-size:${small ? 8.8 : 9.6}pt;line-height:12pt;">
-    ${issue.map((g, i) => { const e = editorial[slugOf(g.name)]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${esc(g.name)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${esc(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts[i]}</span></div>`; }).join('')}
+    ${issue.map((g, i) => { const e = editorial[g.slug]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${esc(g.display)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${esc(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts[i]}</span></div>`; }).join('')}
     <div style="display:grid;grid-template-columns:1fr auto;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>Books from this issue</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts.at(-1)}</span></div>
   </div>
   <p style="margin-top:auto;font-size:9pt;line-height:13.5pt;text-align:left;text-indent:0;color:#333;">${issue.length === 1 ? 'The guest' : `The ${issue.length} guests`} David Senra spoke with from ${span}, in their own words.</p>
@@ -277,10 +287,10 @@ function issueHtml(key, number, portraits, big) {
   issue.forEach((g, i) => { pages.push(...guestSpread(g, number, starts[i])); storiesOf(g).forEach((st, k) => pages.push(...storySpread(g, st, starts[i] + 2 * (k + 1)))); });
   // Books from this issue (verso, after the last spread): every title named in the quarter's episodes.
   const nf = starts.at(-1);
-  const shelf = issue.map((g) => [g, editorial[slugOf(g.name)]?.books || []]).filter(([, b]) => b.length);
+  const shelf = issue.map((g) => [g, editorial[g.slug]?.books || []]).filter(([, b]) => b.length);
   pages.push(`<section class="page verso"><div class="rh">${head}</div><div class="col" style="position:absolute;left:1.4in;right:0.7in;top:1.1in;bottom:0.9in;display:flex;flex-direction:column;">
   <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Books from this issue</div>
-  ${shelf.map(([g, b]) => `<div style="padding:calc(5pt * var(--s, 1)) 0;border-top:.5px solid var(--rule);"><div style="${SMALL}color:#111;margin-bottom:2pt;">${esc(g.name)}</div><div style="${SERIF}font-style:italic;font-size:calc(9.4pt * var(--s, 1));line-height:1.4;">${b.map((x) => esc(typeof x === 'string' ? x : x.title)).join(', ')}</div></div>`).join('')}
+  ${shelf.map(([g, b]) => `<div style="padding:calc(5pt * var(--s, 1)) 0;border-top:.5px solid var(--rule);"><div style="${SMALL}color:#111;margin-bottom:2pt;">${esc(g.display)}</div><div style="${SERIF}font-style:italic;font-size:calc(9.4pt * var(--s, 1));line-height:1.4;">${b.map((x) => esc(typeof x === 'string' ? x : x.title)).join(', ')}</div></div>`).join('')}
   <p style="text-indent:0;margin-top:10pt;font-size:7.4pt;line-height:11pt;color:var(--soft);text-align:left;">Titles named in the episodes, by either speaker.</p>
 </div><div class="folio">${nf}</div></section>`);
   // Back cover
@@ -289,14 +299,14 @@ function issueHtml(key, number, portraits, big) {
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;${EYEBROW}color:rgba(255,255,255,.55);">David Senra &middot; Guests &middot; ${quarter}</div>
     <div style="position:absolute;left:0.47in;bottom:0.4in;${SERIF}font-size:26pt;line-height:1;font-weight:500;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">In their own words</div>
   </div>
-  <div style="position:absolute;top:3.5in;left:0.5in;right:0.5in;${SERIF}font-size:${issue.length > 12 ? 11 : 13}pt;line-height:1.55;color:#111;">${issue.map((g) => esc(g.name)).join(' &middot; ')}</div>
+  <div style="position:absolute;top:3.5in;left:0.5in;right:0.5in;${SERIF}font-size:${issue.length > 12 ? 11 : 13}pt;line-height:1.55;color:#111;">${issue.map((g) => esc(g.display)).join(' &middot; ')}</div>
   <div style="position:absolute;bottom:0.5in;left:0.5in;right:0.5in;${SANS}font-size:7pt;line-height:10.5pt;color:rgba(0,0,0,.5);">Fan edition. Not affiliated with or endorsed by David Senra, Founders, or the guests.</div>
 </section>`);
   const spine = `<section id="spine" style="width:0.5in;height:9in;background:#fff;color:#111;position:relative;">
     <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;display:flex;align-items:center;justify-content:center;"><span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(255,255,255,.7);">No. ${number}</span></div>
     <div style="position:absolute;top:3in;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:0.4in 0 0.45in;">
       <span style="writing-mode:vertical-rl;${SERIF}font-size:19pt;font-weight:500;letter-spacing:-.01em;line-height:1;">David Senra</span>
-      <span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(0,0,0,.5);">${quarter}</span>
+      <span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(0,0,0,.6);">Fan edition &middot; ${quarter}</span>
     </div>
   </section>`;
   // Interior: white paper, black text, grey for secondary lines.
@@ -307,6 +317,7 @@ function issueHtml(key, number, portraits, big) {
 
 // Render each issue: check the layout, print the PDF, save page images and the spine.
 const { chromium } = tools('playwright-core');
+const { PDFDocument } = tools('pdf-lib');
 const root = path.join(process.env.LOCALAPPDATA, 'ms-playwright');
 const builds = process.env.SENRA_CHROME ? [process.env.SENRA_CHROME] : fs.readdirSync(root).filter((n) => /^chromium-\d+$/.test(n)).sort((a, b) => b.slice(9) - a.slice(9)).map((b) => path.join(root, b, 'chrome-win64', 'chrome.exe')).filter((p) => fs.existsSync(p));
 let browser;
@@ -316,7 +327,7 @@ if (!browser) throw Error('No Chromium build would start');
 const cropper = await browser.newPage();
 await cropper.setContent('<!doctype html><title>crop</title>');
 const portraits = {};
-const big = await cropPortraits(cropper, dated.map((g) => g.name), 'spread');
+const big = await cropPortraits(cropper, [...new Set(dated.map((g) => g.name))], 'spread');
 await cropper.close();
 
 const manifestPath = path.join(repo, 'assets/paperback/issues.json');
@@ -333,7 +344,7 @@ for (const [i, key] of keys.entries()) {
   const out = path.join(repo, `assets/paperback/issues/${number}`);
   fs.mkdirSync(path.join(out, 'pages'), { recursive: true });
   for (const old of fs.readdirSync(path.join(out, 'pages'))) fs.unlinkSync(path.join(out, 'pages', old));
-  const page = await browser.newPage({ viewport: { width: 576, height: 864 }, deviceScaleFactor: 1.5625 });
+  const page = await browser.newPage({ viewport: { width: 576, height: 864 }, deviceScaleFactor: 2.0834 });
   await page.goto(pathToFileURL(file).href, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   // Long interviews: step the text size down until the page fits, but no smaller than 80%.
@@ -349,11 +360,34 @@ for (const [i, key] of keys.entries()) {
   const pdf = `david-senra-guests-no${number}-${key.toLowerCase()}.pdf`;
   for (const old of fs.readdirSync(out).filter((f) => f.endsWith('.pdf'))) fs.unlinkSync(path.join(out, old));
   await page.pdf({ path: path.join(out, pdf), width: '6in', height: '9in', printBackground: true, preferCSSPageSize: true });
+  { // The file's own details: say what it is, not which browser printed it.
+    const doc = await PDFDocument.load(fs.readFileSync(path.join(out, pdf)));
+    doc.setTitle(`David Senra, Guests, ${meta.quarter} (fan edition)`); doc.setAuthor('A fan edition. Not affiliated with David Senra.');
+    doc.setSubject(`The guests of David Senra's podcast, ${meta.span}, in their own words`); doc.setCreator('David Senra, Guests (fan edition)'); doc.setProducer('David Senra, Guests (fan edition)');
+    fs.writeFileSync(path.join(out, pdf), await doc.save());
+  }
   await page.addStyleTag({ content: 'body{padding:0!important;background:none!important}.page{margin:0!important;box-shadow:none!important}' });
   const els = await page.$$('.page');
   for (const [n, el] of els.entries()) await el.screenshot({ path: path.join(out, 'pages', `page-${String(n + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 82 });
   await page.locator('#spine').screenshot({ path: path.join(out, 'spine.jpg'), type: 'jpeg', quality: 88 });
   await page.close();
+  { // A 1200 x 630 card for link previews: the cover on black, with the title beside it.
+    const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    const cover = pathToFileURL(path.join(out, 'pages', 'page-01.jpg')).href;
+    await card.goto(pathToFileURL(file).href, { waitUntil: 'networkidle' });
+    await card.evaluate(({ cover, quarter, span, number }) => {
+      document.body.innerHTML = `<div style="position:fixed;inset:0;background:#000;color:#fff;display:flex;align-items:center;gap:70px;padding:0 90px;font-family:'Source Serif 4',Georgia,serif;">
+        <img src="${cover}" style="height:520px;width:auto;box-shadow:0 0 0 1px rgba(255,255,255,.12);">
+        <div><div style="font:500 13px 'Hanken Grotesk',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);">No. ${number} &middot; ${quarter}</div>
+        <div style="font-size:76px;line-height:1;font-weight:500;letter-spacing:-.02em;margin-top:18px;">David Senra</div>
+        <div style="font-size:30px;font-style:italic;color:rgba(255,255,255,.8);margin-top:14px;">Guests, ${span}</div>
+        <div style="font:500 14px 'Hanken Grotesk',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:44px;">A fan edition &middot; not affiliated</div></div></div>`;
+      document.body.style.cssText = 'margin:0;padding:0;background:#000';
+    }, { cover, quarter: meta.quarter, span: meta.span, number });
+    await card.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
+    await card.screenshot({ path: path.join(out, 'card.jpg'), type: 'jpeg', quality: 86 });
+    await card.close();
+  }
   manifest.push({ ...meta, pdf: `/assets/paperback/issues/${number}/${pdf}`, pdfBytes: fs.statSync(path.join(out, pdf)).size, dir: `/assets/paperback/issues/${number}` });
   console.log(`No. ${number} ${meta.quarter}${meta.inProgress ? ' (in progress)' : ''}: ${meta.guests.length} guest${meta.guests.length === 1 ? '' : 's'}, ${meta.pages} pages, ${(fs.statSync(path.join(out, pdf)).size / 1e6).toFixed(1)} MB`);
 }
