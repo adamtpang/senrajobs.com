@@ -9,11 +9,12 @@
   },
   {
    "q": "Okay, explain what the Farmers Bank did.",
-   "a": "If you farm corn, right, for example, in Iowa, and you've got specialized infrastructure, you've got specialized equipment that supports that, I'm a differentiated lender. So you, if I understand what's on your balance sheet, I understand it better than the market, right? So I can stand by you basically through all economic cycles."
+   "a": "If you farm corn, right, for example, in Iowa, and you've got specialized infrastructure, you've got specialized equipment that supports that, I'm a differentiated lender to you if I understand what's on your balance sheet. I understand it better than the market, right? So I can stand by you basically through all economic cycles."
   }
  ],
  "pull": "But you should go to sleep every night knowing that your money is going to be there.",
  "books": [
   "The Hour of Fate"
- ]
+ ],
+ "heard": {"lender to you if": "lender. So you, if"}
 }

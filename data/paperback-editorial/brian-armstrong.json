@@ -12,7 +12,7 @@
    "a": "We would have built it all back… I know that I could build it back because I started it when it was just me on a laptop, right?… I could go back to being on my laptop again if I had to, right?"
   }
  ],
- "pull": "The boulder was rolling down the hill and you were chasing it as fast as you could.",
+ "pull": "The boulder was rolling down the hill and you’re just chasing it as fast as you could.",
  "books": [
   "The Dip",
   {
@@ -27,5 +27,6 @@
    "title": "The PayPal Wars",
    "said": "PayPal Wars"
   }
- ]
+ ],
+ "heard": {"you’re just chasing": "you were chasing"}
 }

@@ -5,7 +5,7 @@
  "exchanges": [
   {
    "q": "Why did you say it's a consequential first call, though?",
-   "a": "I think it could have gone another way, where the first call wasn't as strong of a reception. They said, “We'll think about it. I've got to talk to my team. I got to talk to my CFO.”. And then maybe the second call also said something like that, and then the third call asked me, “Well, is anyone else doing it?” And I have to tell them, “No, you're my first call.” And time kills all deals, so having Micky actually answer the phone and commit on the spot got things started for us."
+   "a": "I think it could have gone another way, where the first call wasn't as strong of a reception. They said, “We'll think about it. I've got to talk to my team. I got to talk to my CFO.”. And then maybe the second call also said something like that, and then the third call asked me, “Well, is anyone else doing it?” And I have to tell him, “No, you're my first call.” And time kills all deals, so having Micky actually answer the phone and commit on the spot got things started for us."
   },
   {
    "q": "Is this when you said you started… you found entrepreneurship intoxicating even before you had success?",
@@ -13,5 +13,6 @@
   }
  ],
  "pull": "It was a consequence of too much success, which is quite rare.",
- "books": []
+ "books": [],
+ "heard": {"tell him,": "tell them,"}
 }

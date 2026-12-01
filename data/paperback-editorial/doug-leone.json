@@ -5,7 +5,7 @@
  "exchanges": [
   {
    "q": "You said an interesting question is to ask how and why somebody would dominate for decades. What's your answer to that?",
-   "a": "My partner in India said there are many roads to heaven. And so there are many ways to dominate… What's more interesting is how do you dominate when you have to remake yourself over and over again… If I look back on my career, each time I remade myself, it wasn't really done out of vision of greatness. It was done out of fear of just being gone."
+   "a": "My partner in India said there are many roads to heaven. And so there are many ways to dominate… What's more interesting is how do you dominate when you have to remake yourself over and over again… If I look back on my career, each time I remade myself, it wasn't really done out of vision or greatness. It was done out of fear of just being gone."
   },
   {
    "q": "Can you say more about the bounding of only having 20?",
@@ -13,5 +13,6 @@
   }
  ],
  "pull": "I'm a low-level analyst and I have to prove myself.",
- "books": [{"title": "Return to the Little Kingdom", "said": "little kingdom"}, {"title": "The Nvidia Way", "said": "Nvidia Way"}, "The Merchant Bankers", "How to Make a Few Billion Dollars", "Hard Drive"]
+ "books": [{"title": "Return to the Little Kingdom", "said": "little kingdom"}, {"title": "The Nvidia Way", "said": "Nvidia Way"}, "The Merchant Bankers", "How to Make a Few Billion Dollars", "Hard Drive"],
+ "heard": {"vision or greatness": "vision of greatness"}
 }
