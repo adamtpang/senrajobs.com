@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David Senra, Guests, Q4 2026 · senrajobs.com</title>
+<title>David Senra, Guests, Q4 2026</title>
 <meta name="description" content="The guests of David Senra's podcast from October to December 2026 so far, as a book you can open, read and download. A fan edition, not affiliated with David Senra or Founders.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://senrajobs.com/paperback/6">
 <meta property="og:title" content="David Senra, Guests, Q4 2026">
 <meta property="og:description" content="The guests of David Senra's podcast from October to December 2026 so far, as a book you can open, read and download. A fan edition, not affiliated with David Senra or Founders.">
 <meta property="og:image" content="https://senrajobs.com/assets/paperback/issues/6/pages/page-01.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪜</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
   :root { --bg:#000; --ink:#fff; --muted:rgba(255,255,255,.5); --faint:rgba(255,255,255,.2); --line:rgba(255,255,255,.12); color-scheme:dark; }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); }
-  body { font:15px/1.4 "Hanken Grotesk",Arial,sans-serif; display:grid; grid-template-rows:auto auto 1fr auto; min-height:100dvh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+  body { font:15px/1.4 "Hanken Grotesk",Arial,sans-serif; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 1fr auto; min-height:100dvh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
   a { color:inherit; text-decoration:none; }
   ::selection { background:#fff; color:#000; }
   .ui { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; }
@@ -25,7 +25,13 @@
   .ui-btn:focus-visible,.issues a:focus-visible { outline:1px solid var(--ink); outline-offset:4px; }
   .top { display:flex; justify-content:space-between; align-items:center; padding:12px 28px; }
   .top .home { font:400 20px/1 Anton,Impact,sans-serif; letter-spacing:.01em; text-transform:none; display:inline-flex; align-items:center; min-height:44px; }
-  .top .mid { color:var(--muted); }
+  .top .home span { color:var(--muted); margin-left:.3em; } .top .right { display:flex; gap:26px; }
+  .shelf { position:relative; min-width:0; max-width:100vw; overflow:hidden; }
+  .step { position:absolute; top:0; bottom:0; width:72px; display:flex; align-items:center; z-index:2; font:400 22px/1 "Hanken Grotesk",Arial,sans-serif; color:var(--ink); }
+  .step.prev { left:0; padding-left:28px; background:linear-gradient(to right,#000 55%,transparent); }
+  .step.next { right:0; padding-right:28px; justify-content:flex-end; background:linear-gradient(to left,#000 55%,transparent); }
+  a.step:hover { opacity:.6; } span.step { color:var(--faint); }
+  .step:focus-visible { outline:1px solid var(--ink); outline-offset:-6px; }
   .issues { display:flex; gap:44px; align-items:baseline; overflow-x:auto; scrollbar-width:none; padding:8px 50vw 4px; scroll-snap-type:x proximity; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
   .issues::-webkit-scrollbar { display:none; }
   .issues a { flex:none; display:inline-flex; align-items:baseline; gap:8px; scroll-snap-align:center; color:var(--faint); transition:color .2s ease; padding:6px 0; }
@@ -42,21 +48,12 @@
   .fallback-open img { height:100%; width:auto; }
   .bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:6px 28px 14px; border-top:1px solid var(--line); }
   .bottom .left { color:var(--muted); }
-  .bottom .right { display:flex; gap:28px; }
-  #details { position:fixed; right:28px; bottom:70px; width:min(340px,calc(100vw - 32px)); max-height:min(60vh,520px); overflow:auto; background:#111; color:var(--ink); padding:20px 22px; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.5); z-index:5; }
-  #details[hidden] { display:none; }
-  #details h2 { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; margin:0 0 10px; color:var(--muted); }
-  #details ol { margin:0 0 16px; padding:0; list-style:none; font-size:15px; }
-  #details li { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-top:1px solid var(--line); }
-  #details li span { color:var(--muted); font-size:13px; white-space:nowrap; }
-  #details p { margin:0; font-size:13px; line-height:1.5; color:var(--muted); }
+  
   @media(max-width:760px) {
-    .top { padding:8px 16px; } .top .mid { display:none; }
+    .top { padding:8px 16px; } .step { width:44px; } .step.prev { padding-left:14px; } .step.next { padding-right:14px; }
     .issues { gap:28px; padding:6px 50vw 2px; }
     #stage { min-height:58vh; }
-    .bottom { flex-direction:column; align-items:stretch; gap:0; padding:4px 16px 10px; }
-    .bottom .right { justify-content:space-between; gap:12px; }
-    #details { right:16px; left:16px; width:auto; bottom:110px; }
+    .bottom { flex-direction:column; align-items:flex-start; gap:4px; padding:8px 16px 12px; }
   }
   #reader { width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#000; color:#fff; }
   #reader::backdrop { background:#000; }
@@ -104,27 +101,24 @@
 </head>
 <body>
 <header class="top">
-  <a class="home" href="/">senrajobs.com</a>
-  <span class="ui mid">[ David Senra &middot; Guests, by quarter ]</span>
-  <a class="ui-btn" href="/">[ Jobs ]</a>
+  <a class="home" href="/paperback">David Senra <span>Guests</span></a>
+  <span class="right">
+    <button type="button" class="ui-btn" data-open-reader>Read</button>
+    <a class="ui-btn" href="/assets/paperback/issues/6/david-senra-guests-no6-2026-q4.pdf" download>PDF</a>
+  </span>
 </header>
-<nav class="issues" aria-label="Issues"><a href="/paperback/1"><b>Q3 2025</b><small>(No. 1)</small></a><a href="/paperback/2"><b>Q4 2025</b><small>(No. 2)</small></a><a href="/paperback/3"><b>Q1 2026</b><small>(No. 3)</small></a><a href="/paperback/4"><b>Q2 2026</b><small>(No. 4)</small></a><a href="/paperback/5"><b>Q3 2026</b><small>(No. 5)</small></a><a href="/paperback/6" aria-current="page"><b>Q4 2026</b><small>(No. 6)</small></a></nav>
+<div class="shelf">
+  <a class="step prev" href="/paperback/5" aria-label="Previous issue" rel="prev">&larr;</a>
+  <nav class="issues" aria-label="Issues"><a href="/paperback/1"><b>Q3 2025</b><small>(No. 1)</small></a><a href="/paperback/2"><b>Q4 2025</b><small>(No. 2)</small></a><a href="/paperback/3"><b>Q1 2026</b><small>(No. 3)</small></a><a href="/paperback/4"><b>Q2 2026</b><small>(No. 4)</small></a><a href="/paperback/5"><b>Q3 2026</b><small>(No. 5)</small></a><a href="/paperback/6" aria-current="page"><b>Q4 2026</b><small>(No. 6)</small></a></nav>
+  <span class="step next" aria-hidden="true">&rarr;</span>
+</div>
 <main id="stage" aria-label="A 3D model of David Senra, Guests, Q4 2026. Click to open it, drag to turn it." role="img" data-dir="/assets/paperback/issues/6" data-pages="36" data-thickness="0.684">
   <div id="fallback" hidden><button type="button" class="fallback-open" data-open-reader aria-label="Open No. 6"><img src="/assets/paperback/issues/6/pages/page-01.jpg" alt="Cover of David Senra, Guests, Q4 2026" width="900" height="1350"></button></div>
 </main>
 <footer class="bottom">
-  <span class="ui left">[ No. 6 &middot; 14 guests &middot; in progress ]</span>
-  <span class="right">
-    <button type="button" class="ui-btn" data-open-reader>Open book [+]</button>
-    <a class="ui-btn" href="/assets/paperback/issues/6/david-senra-guests-no6-2026-q4.pdf" download>PDF [&darr;]</a>
-    <button type="button" class="ui-btn" id="details-toggle" aria-expanded="false" aria-controls="details">Details [+]</button>
-  </span>
+  <span class="ui left">No. 6 &middot; 14 guests &middot; in progress</span>
+  <span class="ui left">Fan edition. Not affiliated with David Senra.</span>
 </footer>
-<aside id="details" hidden aria-label="About this issue">
-  <h2>No. 6 &middot; October to December 2026</h2>
-  <ol><li>Jeremy Stern<span>Oct 4</span></li><li>Ari Emanuel<span>Oct 7</span></li><li>Alexandr Wang<span>Oct 11</span></li><li>Ben Wilson<span>Oct 14</span></li><li>Kurt MacAlpine<span>Oct 18</span></li><li>Nik Storonsky<span>Oct 25</span></li><li>Kenn Ricci<span>Oct 28</span></li><li>Rafael Vivas<span>Nov 1</span></li><li>Scott Kupor<span>Nov 4</span></li><li>Nikesh Arora<span>Nov 8</span></li><li>Vlad Tenev<span>Nov 11</span></li><li>Michael Rubin<span>Nov 15</span></li><li>Jacob Hirshman<span>Nov 25</span></li><li>Carl Pei<span>Nov 29</span></li></ol>
-  <p>A fan edition made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or the guests. Portraits are the show&rsquo;s episode artwork, cropped. Open roles as of 30 November 2026.</p>
-</aside>
 <dialog id="reader" aria-label="David Senra, Guests, Q4 2026" data-dir="/assets/paperback/issues/6" data-pages="36">
   <div class="reader-top">
     <span class="reader-title">No. 6 &middot; Q4 2026</span>
@@ -142,7 +136,7 @@
   </div>
   <p class="reader-hint">Arrow keys or tap the page to turn.</p>
 </dialog>
-<script type="module" src="/assets/paperback/reader.js?v=88238e8adb31"></script>
-<script type="module" src="/assets/paperback/paperback.js?v=88238e8adb31"></script>
+<script type="module" src="/assets/paperback/reader.js?v=2ee3229114dd"></script>
+<script type="module" src="/assets/paperback/paperback.js?v=2ee3229114dd"></script>
 </body>
 </html>

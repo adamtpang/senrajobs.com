@@ -55,11 +55,11 @@ function edgeTexture(lines, vertical) {
   const c = document.createElement('canvas');
   c.width = vertical ? 1024 : 64; c.height = vertical ? 64 : 1024;
   const g = c.getContext('2d');
-  g.fillStyle = '#fbfbfa'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#e6d8ba'; g.fillRect(0, 0, c.width, c.height);
   const span = vertical ? c.width : c.height;
   for (let i = 0; i < lines; i++) {
     const p = (i / lines) * span + Math.random() * 0.8;
-    g.fillStyle = `rgba(90, 90, 90, ${0.05 + Math.random() * 0.09})`;
+    g.fillStyle = `rgba(110, 86, 52, ${0.08 + Math.random() * 0.14})`;
     if (vertical) g.fillRect(p, 0, 0.9, c.height); else g.fillRect(0, p, c.width, 0.9);
   }
   const t = new THREE.CanvasTexture(c);
@@ -81,9 +81,10 @@ const part = (geometry, materials, position) => {
 part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, matte({ map: texture(pageImage(1)), roughness: 0.9, envMapIntensity: 0.35 }), plain], [0, 0, D / 2 - BOARD / 2]);
 part(new THREE.BoxGeometry(W, H, BOARD), [plain, plain, plain, plain, plain, matte({ map: texture(pageImage(LAST)), roughness: 0.9, envMapIntensity: 0.35 })], [0, 0, -D / 2 + BOARD / 2]);
 part(new THREE.BoxGeometry(BOARD, H, D), [plain, matte({ map: texture(`${ISSUE_DIR}/spine.jpg`) }), plain, plain, plain, plain], [-W / 2 + BOARD / 2, 0, 0]);
+const tan = matte({ color: new THREE.Color('#e6d8ba') });
 const edges = matte({ map: edgeTexture(220, true), roughness: 0.95 });
 const ends = matte({ map: edgeTexture(220, false), roughness: 0.95 });
-part(new THREE.BoxGeometry(W - 0.07, H - 0.07, D - 2 * BOARD), [edges, plain, ends, ends, plain, plain], [-0.01, 0, 0]);
+part(new THREE.BoxGeometry(W - 0.07, H - 0.07, D - 2 * BOARD), [edges, tan, ends, ends, tan, tan], [-0.01, 0, 0]);
 
 // A reflection on a dark gloss floor: the book mirrored below the floor line, darkened and fading out with depth.
 // On a black stage, darkening is the same as fading, so no transparency or mirror render pass is needed.

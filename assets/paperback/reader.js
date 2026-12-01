@@ -117,3 +117,10 @@ if (details && detailsToggle) {
 }
 const current = document.querySelector('.issues [aria-current="page"]');
 if (current) current.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+// Left and right arrow keys step between issues while the book is closed.
+document.addEventListener('keydown', (e) => {
+  if (reader.open || e.altKey || e.ctrlKey || e.metaKey) return;
+  const link = e.key === 'ArrowLeft' ? document.querySelector('a.step.prev') : e.key === 'ArrowRight' ? document.querySelector('a.step.next') : null;
+  if (link) location.href = link.href;
+});

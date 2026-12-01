@@ -132,7 +132,6 @@ if (fs.existsSync('assets/paperback/issues.json')) {
   const shortDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const render = (issue, path) => {
     const carousel = issues.map((other) => `<a href="/paperback/${other.number}"${other.number === issue.number ? ' aria-current="page"' : ''}><b>${esc(other.quarter)}</b><small>(No. ${other.number})</small></a>`).join('');
-    const guestsList = issue.guests.map((g) => `<li>${esc(g.name)}<span>${esc(shortDate(g.date))}</span></li>`).join('');
     const status = `${issue.guests.length} ${issue.guests.length === 1 ? 'guest' : 'guests'}${issue.inProgress ? ' &middot; in progress' : ''}`;
     const title = `David Senra, Guests, ${issue.quarter}`;
     return template
@@ -142,10 +141,10 @@ if (fs.existsSync('assets/paperback/issues.json')) {
       .replaceAll('__PATH__', path)
       .replaceAll('__COVER__', `${issue.dir}/pages/page-01.jpg`)
       .replaceAll('__CAROUSEL__', carousel)
-      .replaceAll('__GUESTS__', guestsList)
+      .replaceAll('__PREV__', issue.number > 1 ? `<a class="step prev" href="/paperback/${issue.number - 1}" aria-label="Previous issue" rel="prev">&larr;</a>` : '<span class="step prev" aria-hidden="true">&larr;</span>')
+      .replaceAll('__NEXT__', issue.number < issues.length ? `<a class="step next" href="/paperback/${issue.number + 1}" aria-label="Next issue" rel="next">&rarr;</a>` : '<span class="step next" aria-hidden="true">&rarr;</span>')
       .replaceAll('__STATUS__', status)
       .replaceAll('__SPAN__', esc(issue.span))
-      .replaceAll('__AS_OF__', esc(issue.asOf))
       .replaceAll('__PDF__', issue.pdf)
       .replaceAll('__DIR__', issue.dir)
       .replaceAll('__PAGES__', String(issue.pages))
