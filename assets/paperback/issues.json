@@ -11,12 +11,9 @@
     "date": "2025-09-28"
    }
   ],
-  "companies": 3,
-  "roles": 218,
-  "asOf": "30 November 2026",
   "pages": 14,
   "pdf": "/assets/paperback/issues/1/david-senra-guests-no1-2025-q3.pdf",
-  "pdfBytes": 715932,
+  "pdfBytes": 650246,
   "dir": "/assets/paperback/issues/1"
  },
  {
@@ -47,12 +44,9 @@
     "date": "2025-12-21"
    }
   ],
-  "companies": 16,
-  "roles": 8659,
-  "asOf": "30 November 2026",
   "pages": 16,
   "pdf": "/assets/paperback/issues/2/david-senra-guests-no2-2025-q4.pdf",
-  "pdfBytes": 2023287,
+  "pdfBytes": 1644635,
   "dir": "/assets/paperback/issues/2"
  },
  {
@@ -95,12 +89,9 @@
     "date": "2026-03-29"
    }
   ],
-  "companies": 19,
-  "roles": 11875,
-  "asOf": "30 November 2026",
   "pages": 24,
   "pdf": "/assets/paperback/issues/3/david-senra-guests-no3-2026-q1.pdf",
-  "pdfBytes": 3182652,
+  "pdfBytes": 2612354,
   "dir": "/assets/paperback/issues/3"
  },
  {
@@ -155,12 +146,9 @@
     "date": "2026-06-28"
    }
   ],
-  "companies": 19,
-  "roles": 1005,
-  "asOf": "30 November 2026",
   "pages": 30,
   "pdf": "/assets/paperback/issues/4/david-senra-guests-no4-2026-q2.pdf",
-  "pdfBytes": 4369391,
+  "pdfBytes": 3540654,
   "dir": "/assets/paperback/issues/4"
  },
  {
@@ -239,12 +227,9 @@
     "date": "2026-09-30"
    }
   ],
-  "companies": 37,
-  "roles": 6058,
-  "asOf": "30 November 2026",
   "pages": 42,
   "pdf": "/assets/paperback/issues/5/david-senra-guests-no5-2026-q3.pdf",
-  "pdfBytes": 6546769,
+  "pdfBytes": 5311204,
   "dir": "/assets/paperback/issues/5"
  },
  {
@@ -311,12 +296,9 @@
     "date": "2026-11-29"
    }
   ],
-  "companies": 29,
-  "roles": 4069,
-  "asOf": "30 November 2026",
   "pages": 36,
   "pdf": "/assets/paperback/issues/6/david-senra-guests-no6-2026-q4.pdf",
-  "pdfBytes": 5258569,
+  "pdfBytes": 4284676,
   "dir": "/assets/paperback/issues/6"
  }
 ]

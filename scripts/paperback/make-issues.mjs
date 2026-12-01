@@ -6,7 +6,7 @@
 // portrait on the left, and on the right the words in data/paperback-editorial/<slug>.json (a headline and a
 // summary line that are ours, and exchanges and a pull quote that are the speakers' own words, checked against
 // the transcripts by scripts/paperback/check-editorial.mjs). A guest without a file gets a plain spread with
-// the episode title. Needs the out-of-repo playwright-core, qrcode and Chromium used by
+// the episode title. Needs the out-of-repo playwright-core and Chromium used by
 // scripts/capture-rendered-boards.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,6 @@ const slugOf = (name) => name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 const editorialDir = path.join(repo, 'data/paperback-editorial');
 const editorial = Object.fromEntries((fs.existsSync(editorialDir) ? fs.readdirSync(editorialDir) : []).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(editorialDir, f), 'utf8'))]));
 const tools = createRequire(path.join(process.env.LOCALAPPDATA, 'senrajobs-capture', 'package.json'));
-const QRCode = tools('qrcode');
 const styleHead = fs.readFileSync(path.join(repo, 'scripts/paperback/page-style.html'), 'utf8');
 const only = Number((process.argv.find((a) => a.startsWith('--only=')) || '').slice(7)) || null;
 
@@ -96,21 +95,35 @@ async function cropPortraits(page, names, mode = 'face') {
           const S = 2, gw = Math.ceil(w / S), gh = Math.ceil(h / S), gl = Math.floor((left - x0) / S);
           const darkCell = new Uint8Array(gw * gh);
           for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) { const x = x0 + gx * S, y = gy * S, i = (y * W + x) * 4; if (px[i] + px[i + 1] + px[i + 2] < 690) darkCell[gy * gw + gx] = 1; }
-          const seen = new Int32Array(gw * gh).fill(-1), queue = new Int32Array(gw * gh);
+          const seen = new Int32Array(gw * gh).fill(-1), queue = new Int32Array(gw * gh); let barrier = null;
           const flood = (start, label) => { let qh = 0, qt = 0, n = 0, minY = gh, minX = gw, maxX = 0; queue[qt++] = start; seen[start] = label;
             while (qh < qt) { const c = queue[qh++], cx = c % gw, cy = (c - cx) / gw; n++; if (cy < minY) minY = cy; if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
-              for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue; const k = ny * gw + nx; if (darkCell[k] && seen[k] < 0) { seen[k] = label; queue[qt++] = k; } } }
+              for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue; if (barrier && nx < gl && cx >= gl && !barrier[ny]) continue; const k = ny * gw + nx; if (darkCell[k] && seen[k] < 0) { seen[k] = label; queue[qt++] = k; } } }
             return { n, minY, minX, maxX }; };
-          for (let gy = 0; gy < gh; gy++) for (let gx = gl; gx < gw; gx++) { const k = gy * gw + gx; if (darkCell[k] && seen[k] < 0) flood(k, 0); }
-          const bg = (() => { const i = (2 * W + left) * 4; const v = Math.round((px[i] + px[i + 1] + px[i + 2]) / 3); return `rgb(${v},${v},${v})`; })();
-          og.fillStyle = bg;
-          let label = 1;
+          // The person may only spread left of the gap line through a tall crossing (shoulders); a thin stroke
+          // touching the hair (the foot of a letter) is not a way through.
+          const cross = new Uint8Array(gh); { let y = 0; while (y < gh) { if (!darkCell[y * gw + gl]) { y++; continue; } let e = y; while (e < gh && darkCell[e * gw + gl]) e++; if (e - y >= gh * 0.06) for (let k = y; k < e; k++) cross[k] = 1; y = e; } }
+          barrier = cross;
+          // Right of the gap line: each dark shape gets a label. Shapes that stay within a narrow strip beside
+          // the line are slivers of lettering (the tip of a stroke); everything else is the person.
+          const erase = [];
+          let label = 0;
+          for (let gy = 0; gy < gh; gy++) for (let gx = gl; gx < gw; gx++) {
+            const k = gy * gw + gx; if (!darkCell[k] || seen[k] >= 0) continue;
+            const c = flood(k, label);
+            if (c.maxX < gl + gw * 0.06 && c.n >= 6 && c.minY < gh * 0.6) erase.push([label, c]);
+            label++;
+          }
+          barrier = null;
           for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gl; gx++) {
             const k = gy * gw + gx; if (!darkCell[k] || seen[k] >= 0) continue;
-            const c = flood(k, label++);
-            if (c.n < 40 || c.minY > gh * 0.78) continue;
-            for (let yy = 0; yy < gh; yy++) for (let xx = c.minX; xx <= c.maxX; xx++) if (seen[yy * gw + xx] === label - 1) og.fillRect(xx * S - 3, yy * S - 3, S + 6, S + 6);
+            const c = flood(k, label);
+            if (c.n >= 40 && c.minY <= gh * 0.78) erase.push([label, c]);
+            label++;
           }
+          const bg = (() => { const i = (2 * W + left) * 4; const v = Math.round((px[i] + px[i + 1] + px[i + 2]) / 3); return `rgb(${v},${v},${v})`; })();
+          og.fillStyle = bg;
+          for (const [id, c] of erase) for (let yy = 0; yy < gh; yy++) for (let xx = c.minX; xx <= c.maxX; xx++) if (seen[yy * gw + xx] === id) og.fillRect(xx * S - 3, yy * S - 3, S + 6, S + 6);
         }
         return o.toDataURL('image/jpeg', 0.88);
       }
@@ -138,7 +151,7 @@ function enrich(g, portraits, big = {}) {
 
 const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 const mark = (c, size) => c.logo ? `<img src="${esc(c.logo)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px;object-fit:contain;flex:none;">` : `<span style="width:${size}px;height:${size}px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:#ececec;font-family:'Hanken Grotesk',Arial,sans-serif;font-size:6pt;font-weight:600;">${esc(initials(c.name))}</span>`;
-const portrait = (g, w) => `<img src="${g.portrait}" alt="" style="display:block;width:${w};height:auto;aspect-ratio:${ASPECT};object-fit:cover;flex:none;">`;
+const portrait = (g, w) => `<img src="${g.big}" alt="" style="display:block;width:${w};height:auto;aspect-ratio:${FRAME};object-fit:cover;flex:none;">`;
 const SANS = `font-family:'Hanken Grotesk',Arial,sans-serif;`;
 const EYEBROW = `${SANS}font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;font-weight:500;`;
 
@@ -147,8 +160,8 @@ const EYEBROW = `${SANS}font-size:6.4pt;letter-spacing:.14em;text-transform:uppe
 function faceGrid(issue, width, height, gapX, nameH) {
   let best = null;
   for (let cols = 1; cols <= 8; cols++) {
-    const w = Math.min((width - (cols - 1) * gapX) / cols, issue.length === 1 ? 2.3 : 1.6);
-    const rows = Math.ceil(issue.length / cols), h = rows * (w / ASPECT + nameH) + (rows - 1) * 0.12;
+    const w = Math.min((width - (cols - 1) * gapX) / cols, issue.length === 1 ? 2.7 : 1.7);
+    const rows = Math.ceil(issue.length / cols), h = rows * (w / FRAME + nameH) + (rows - 1) * 0.12;
     if (h <= height) { best = { cols, w }; break; }
   }
   const { w } = best;
@@ -161,16 +174,8 @@ const SERIF = `font-family:'Source Serif 4',Georgia,serif;`;
 const KICK = `${SANS}font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;font-weight:500;`;
 const SMALL = `${SANS}font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#888;`;
 const quote = (s) => esc(s).replace(/'/g, '’').replace(/\.\.\./g, '…');
-const qrCache = {};
-const guestLink = (name) => `https://senrajobs.com/?view=companies&guest=${encodeURIComponent(name)}`;
-const qr = (url) => { if (!qrCache[url]) throw Error(`No QR code made for ${url}`); return qrCache[url]; };
-
 function guestSpread(g, number, folio) {
   const e = editorial[slugOf(g.name)];
-  const hiring = g.companies.filter((c) => c.roles || c.careers);
-  const hiringLine = hiring.map((c) => `${esc(c.name)}${c.roles ? `, ${fmt(c.roles)} open role${c.roles === 1 ? '' : 's'}` : ', careers page'}`).join(' &middot; ');
-  const link = guestLink(g.name);
-  const longList = hiring.length > 4;
   const photo = `<section class="page verso" style="background:#fff;">
   <div style="position:absolute;left:0.5in;top:0.55in;${SMALL}color:#777;">Photograph: episode artwork, David Senra</div>
   <div style="position:absolute;top:0.92in;left:0;right:0;bottom:0;overflow:hidden;background:#fff;">${g.big ? `<img src="${g.big}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;">` : ''}</div>
@@ -178,7 +183,7 @@ function guestSpread(g, number, folio) {
 </section>`;
   const exchanges = e ? e.exchanges.map((x) => `${x.context ? `<p style="${SERIF}font-style:italic;font-size:calc(8.6pt * var(--s, 1));line-height:1.4;color:#666;margin-bottom:4pt;text-align:left;text-indent:0;">${esc(x.context)}</p>` : ''}<p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
       <p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${esc(g.name.split(' ').at(-1))}</span>${quote(x.a)}</p>`) : [];
-  const books = e?.books?.length ? `<div style="${SMALL}margin-bottom:5pt;">Books that came up</div><div style="${SANS}font-size:8pt;line-height:1.5;font-weight:300;color:#222;margin-bottom:7pt;">${e.books.map((b) => `<i style="${SERIF}font-weight:400;">${esc(typeof b === 'string' ? b : b.title)}</i>`).join(', ')}</div>` : '';
+  const books = e?.books?.length ? `<div style="${SMALL}margin-bottom:5pt;">Books that came up</div><div style="${SANS}font-size:8pt;line-height:1.5;font-weight:300;color:#222;">${e.books.map((b) => `<i style="${SERIF}font-weight:400;">${esc(typeof b === 'string' ? b : b.title)}</i>`).join(', ')}</div>` : '';
   const text = `<section class="page recto" style="background:#fff;">
   <div class="col" style="position:absolute;left:0.78in;right:0.62in;top:0.62in;bottom:0.5in;display:flex;flex-direction:column;">
     <div style="text-align:center;${KICK}">Interview &middot; No. ${number}</div>
@@ -191,13 +196,7 @@ function guestSpread(g, number, folio) {
     <div style="margin:8pt 0 14pt;padding:12pt .2in;border-top:1px solid #111;border-bottom:1px solid #111;text-align:center;${SERIF}font-style:italic;font-size:calc(${e.pull.length > 70 ? 14.5 : 17}pt * var(--s, 1));line-height:1.22;font-variation-settings:'opsz' 40;">&ldquo;${quote(e.pull)}&rdquo;</div>
     ${exchanges[1]}
     <div style="${SANS}font-size:6.4pt;line-height:1.4;font-weight:300;color:#888;margin-top:2pt;margin-bottom:auto;">Excerpts lightly edited: filler words removed; cuts marked &hellip;</div>` : `<div style="margin-bottom:auto;"></div>`}
-    <div style="border-top:1px solid #dcdcdc;padding-top:8pt;display:flex;justify-content:space-between;align-items:flex-end;gap:12pt;flex:none;">
-      <div style="min-width:0;">${books}
-        <div style="${SMALL}margin-bottom:5pt;">Hiring now</div>
-        <div style="${SANS}font-size:${longList ? 7 : 8}pt;line-height:1.5;font-weight:300;color:#222;">${hiringLine || 'No open roles listed'}</div>
-      </div>
-      <div style="width:0.56in;height:0.56in;flex:none;">${qr(link).replace('<svg', '<svg style="width:100%;height:100%;display:block"')}</div>
-    </div>
+    ${books ? `<div style="border-top:1px solid #dcdcdc;padding-top:8pt;flex:none;">${books}</div>` : ''}
   </div>
   <div class="folio" style="right:0.62in;bottom:0.28in;">${folio + 1}</div>
 </section>`;
@@ -205,13 +204,13 @@ function guestSpread(g, number, folio) {
 }
 
 // A story spread, after Humans of New York: one moment in the guest's own words. Left, a black page with a
-// close band of the portrait and our title; right, the story set large. Stories come from the guest's
+// the whole portrait and our title; right, the story set large. Stories come from the guest's
 // editorial file and are checked word for word like every other quote.
 function storySpread(g, story, folio) {
   const left = `<section class="page verso" style="background:#0e0e0e;color:#fff;">
-  <div style="position:absolute;top:0;left:0;right:0;height:3in;overflow:hidden;background:#fff;">${g.big ? `<img src="${g.big}" alt="" style="position:absolute;left:0;top:-0.55in;width:6in;height:auto;display:block;">` : ''}</div>
-  <div style="position:absolute;left:0.6in;right:0.6in;top:3.55in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${esc(g.name)}</div>
-  <div style="position:absolute;left:0.58in;right:0.6in;top:3.9in;${SERIF}font-size:${story.title.length > 30 ? 30 : 36}pt;line-height:1.04;font-weight:500;letter-spacing:-.014em;font-variation-settings:'opsz' 60;">${esc(story.title)}</div>
+  ${g.big ? `<img src="${g.big}" alt="" style="position:absolute;left:0.6in;top:0.6in;width:3.3in;height:auto;display:block;">` : ''}
+  <div style="position:absolute;left:0.6in;right:0.6in;top:5.45in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${esc(g.name)}</div>
+  <div style="position:absolute;left:0.58in;right:0.6in;top:5.78in;${SERIF}font-size:${story.title.length > 30 ? 28 : 34}pt;line-height:1.04;font-weight:500;letter-spacing:-.014em;font-variation-settings:'opsz' 60;">${esc(story.title)}</div>
   <div style="position:absolute;left:0.6in;right:0.6in;bottom:0.5in;${SERIF}font-style:italic;font-size:8.6pt;line-height:1.4;color:rgba(255,255,255,.7);">Told to David Senra, ${esc(longDate(g.date))}</div>
   <div class="folio" style="left:0.6in;bottom:0.28in;color:rgba(255,255,255,.5);">${folio}</div>
 </section>`;
@@ -233,9 +232,6 @@ function issueHtml(key, number, portraits, big) {
   const inProgress = key === currentKey;
   const quarter = `Q${q} ${year}`, span = `${MONTHS[(q - 1) * 3]} to ${MONTHS[q * 3 - 1]} ${year}`;
   const issue = dated.filter((g) => quarterOf(g.date) === key).sort((a, b) => a.date.localeCompare(b.date)).map((g) => enrich(g, portraits, big));
-  const totalRoles = issue.reduce((n, g) => n + g.roles, 0);
-  const companyCount = new Set(issue.flatMap((g) => g.companies.map((c) => c.name))).size;
-  const top = [...issue].sort((a, b) => b.roles - a.roles).filter((g) => g.roles).slice(0, 3);
   const word = WORDS[number] || String(number);
   const head = `David Senra &middot; ${quarter}`;
   const pages = [];
@@ -249,7 +245,7 @@ function issueHtml(key, number, portraits, big) {
     <div style="position:absolute;left:0.5in;bottom:0.34in;${SERIF}font-style:italic;font-size:11pt;color:rgba(255,255,255,.75);">Guests, ${span}</div>
   </div>
   <div style="position:absolute;top:3.3in;bottom:0.8in;left:0.5in;right:0.5in;display:flex;align-items:center;justify-content:center;">${faceGrid(issue, 5.0, 4.9, 0.1, 0.17)}</div>
-  <div style="position:absolute;bottom:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(0,0,0,.45);"><span>Fan edition</span><span>senrajobs.com</span></div>
+  <div style="position:absolute;bottom:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(0,0,0,.45);"><span>Fan edition</span><span>Not affiliated with David Senra</span></div>
 </section>`);
   // Page 1, title (recto)
   pages.push(`<section class="page recto"><div style="position:absolute;top:2.6in;left:0.75in;right:1.1in;">
@@ -259,8 +255,8 @@ function issueHtml(key, number, portraits, big) {
 </div></section>`);
   // Page 2, colophon (verso)
   pages.push(`<section class="page verso"><div class="block" style="top:auto;bottom:1in;"><div style="font-size:7.4pt;line-height:11pt;color:var(--soft);">
-  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">A fan edition made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or any guest or company in it.</p>
-  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">Names, episode titles and dates are from the show&rsquo;s public episode feed; portraits are its episode artwork, cropped. Quotes are the speakers&rsquo; own words from the episodes, with filler words removed and cuts marked; headlines and summary lines are ours. Open roles are counted on senrajobs.com on ${asOf}.${inProgress ? ` The quarter is still in progress; this edition runs through ${longDate(issue.at(-1).date)}.` : ''}</p>
+  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">A fan edition. Not affiliated with or endorsed by David Senra, Founders, or any guest or company in it.</p>
+  <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;margin-bottom:6pt;">Names, episode titles and dates are from the show&rsquo;s public episode feed; portraits are its episode artwork, cropped. Quotes are the speakers&rsquo; own words from the episodes, with filler words removed and cuts marked; headlines and summary lines are ours.${inProgress ? ` The quarter is still in progress; this edition runs through ${longDate(issue.at(-1).date)}.` : ''}</p>
   <p style="font-size:7.4pt;line-height:11pt;text-align:left;text-indent:0;">Set in Source Serif 4 and Hanken Grotesk.</p>
 </div></div><div class="folio">2</div></section>`);
   // Page 3, contents and a short note (recto). Guest spreads then start on page 4, portrait on the left.
@@ -273,32 +269,28 @@ function issueHtml(key, number, portraits, big) {
   <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Contents</div>
   <div style="font-size:${small ? 8.8 : 9.6}pt;line-height:12pt;">
     ${issue.map((g, i) => { const e = editorial[slugOf(g.name)]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${esc(g.name)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${esc(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts[i]}</span></div>`; }).join('')}
-    <div style="display:grid;grid-template-columns:1fr auto;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>The quarter in numbers</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts.at(-1)}</span></div>
+    <div style="display:grid;grid-template-columns:1fr auto;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>Books from this issue</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts.at(-1)}</span></div>
   </div>
-  <p style="margin-top:auto;font-size:9pt;line-height:13.5pt;text-align:left;text-indent:0;color:#333;">Working for a great founder can be an apprenticeship: learn how a company is built from the inside, then go and build your own. Here ${issue.length === 1 ? 'is the guest' : `are the ${issue.length} guests`} David Senra spoke with from ${span}, in their own words, and where their companies are hiring.</p>
+  <p style="margin-top:auto;font-size:9pt;line-height:13.5pt;text-align:left;text-indent:0;color:#333;">${issue.length === 1 ? 'The guest' : `The ${issue.length} guests`} David Senra spoke with from ${span}, in their own words.</p>
 </div><div class="folio">3</div></section>`);
   // A spread per guest: portrait on the left (even page), the interview on the right.
   issue.forEach((g, i) => { pages.push(...guestSpread(g, number, starts[i])); storiesOf(g).forEach((st, k) => pages.push(...storySpread(g, st, starts[i] + 2 * (k + 1)))); });
-  // The quarter in numbers (verso, after the last spread)
+  // Books from this issue (verso, after the last spread): every title named in the quarter's episodes.
   const nf = starts.at(-1);
-  pages.push(`<section class="page verso"><div class="rh">${head}</div><div class="block" style="top:1.6in;">
-  <div style="${EYEBROW}color:var(--soft);margin-bottom:14pt;">The quarter in numbers</div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);padding:14pt 0;">
-    ${[[issue.length, issue.length === 1 ? 'guest' : 'guests'], [companyCount, companyCount === 1 ? 'company' : 'companies'], [totalRoles, 'open roles']].map(([n, l]) => `<div><div style="font-size:30pt;line-height:1;font-weight:500;font-variation-settings:'opsz' 60;letter-spacing:-.01em;font-variant-numeric:lining-nums;color:var(--ink);">${fmt(n)}</div><div style="${EYEBROW}color:var(--soft);margin-top:6pt;">${l}</div></div>`).join('')}
-  </div>
-  ${top.length ? top.map((g, i) => `<div style="display:grid;grid-template-columns:0.22in 1fr auto;gap:6pt;padding:7pt 0;border-bottom:.5px solid var(--rule);font-size:9.6pt;align-items:baseline;"><span style="color:var(--soft);">${i + 1}</span><span>${esc(g.name)}</span><span style="font-variant-numeric:lining-nums;">${fmt(g.roles)}</span></div>`).join('') : ''}
-  <p style="text-indent:0;margin-top:14pt;font-size:8pt;line-height:12pt;color:var(--soft);text-align:left;">Open roles counted on ${esc(asOf)}.</p>
+  const shelf = issue.map((g) => [g, editorial[slugOf(g.name)]?.books || []]).filter(([, b]) => b.length);
+  pages.push(`<section class="page verso"><div class="rh">${head}</div><div class="col" style="position:absolute;left:1.4in;right:0.7in;top:1.1in;bottom:0.9in;display:flex;flex-direction:column;">
+  <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Books from this issue</div>
+  ${shelf.map(([g, b]) => `<div style="padding:calc(5pt * var(--s, 1)) 0;border-top:.5px solid var(--rule);"><div style="${SMALL}color:#111;margin-bottom:2pt;">${esc(g.name)}</div><div style="${SERIF}font-style:italic;font-size:calc(9.4pt * var(--s, 1));line-height:1.4;">${b.map((x) => esc(typeof x === 'string' ? x : x.title)).join(', ')}</div></div>`).join('')}
+  <p style="text-indent:0;margin-top:10pt;font-size:7.4pt;line-height:11pt;color:var(--soft);text-align:left;">Titles named in the episodes, by either speaker.</p>
 </div><div class="folio">${nf}</div></section>`);
   // Back cover
   pages.push(`<section class="page" style="background:#fff;color:#111;">
   <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;color:#fff;">
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;${EYEBROW}color:rgba(255,255,255,.55);">David Senra &middot; Guests &middot; ${quarter}</div>
-    <div style="position:absolute;left:0.5in;right:0.9in;bottom:0.36in;${SERIF}font-size:17pt;line-height:1.2;font-weight:400;letter-spacing:-.01em;font-variation-settings:'opsz' 40;">Join a great founder, learn from the inside, then go build your own.</div>
+    <div style="position:absolute;left:0.47in;bottom:0.4in;${SERIF}font-size:26pt;line-height:1;font-weight:500;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">In their own words</div>
   </div>
-  <div style="position:absolute;bottom:0.5in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;align-items:flex-end;">
-    <div style="${SANS}font-size:7pt;line-height:10.5pt;color:rgba(0,0,0,.5);max-width:2.7in;">Fan edition made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or the guests.</div>
-    <div style="width:1.2in;height:0.66in;border:.6px solid rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;${EYEBROW}font-size:5.6pt;color:rgba(0,0,0,.4);">ISBN placeholder</div>
-  </div>
+  <div style="position:absolute;top:3.5in;left:0.5in;right:0.5in;${SERIF}font-size:${issue.length > 12 ? 11 : 13}pt;line-height:1.55;color:#111;">${issue.map((g) => esc(g.name)).join(' &middot; ')}</div>
+  <div style="position:absolute;bottom:0.5in;left:0.5in;right:0.5in;${SANS}font-size:7pt;line-height:10.5pt;color:rgba(0,0,0,.5);">Fan edition. Not affiliated with or endorsed by David Senra, Founders, or the guests.</div>
 </section>`);
   const spine = `<section id="spine" style="width:0.5in;height:9in;background:#fff;color:#111;position:relative;">
     <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#0e0e0e;display:flex;align-items:center;justify-content:center;"><span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(255,255,255,.7);">No. ${number}</span></div>
@@ -310,7 +302,7 @@ function issueHtml(key, number, portraits, big) {
   // Interior: white paper, black text, grey for secondary lines.
   const paperColours = ':root { --paper:#fff; --ink:#111; --soft:#6b6b6b; --faint:#9a9a9a; --gold:#111; --note:#444; --rule:#dedede; }';
   const html = `${styleHead.replace(/<title>[^<]*<\/title>/, `<title>David Senra, Guests, ${quarter}</title>`).replace('</style>', `${paperColours}\n@media print { #spine { display: none !important; } }\n</style>`)}<body>\n${pages.join('\n')}\n${spine}\n</body>\n</html>\n`;
-  return { html, meta: { number, quarter, key, span, inProgress, guests: issue.map((g) => ({ name: g.name, date: g.date })), companies: companyCount, roles: totalRoles, asOf, pages: pages.length } };
+  return { html, meta: { number, quarter, key, span, inProgress, guests: issue.map((g) => ({ name: g.name, date: g.date })), pages: pages.length } };
 }
 
 // Render each issue: check the layout, print the PDF, save page images and the spine.
@@ -323,9 +315,8 @@ if (!browser) throw Error('No Chromium build would start');
 
 const cropper = await browser.newPage();
 await cropper.setContent('<!doctype html><title>crop</title>');
-const portraits = await cropPortraits(cropper, dated.map((g) => g.name));
+const portraits = {};
 const big = await cropPortraits(cropper, dated.map((g) => g.name), 'spread');
-for (const g of dated) qrCache[guestLink(g.name)] = await QRCode.toString(guestLink(g.name), { type: 'svg', margin: 0, color: { dark: '#111111', light: '#0000' } });
 await cropper.close();
 
 const manifestPath = path.join(repo, 'assets/paperback/issues.json');
@@ -368,4 +359,4 @@ for (const [i, key] of keys.entries()) {
 }
 await browser.close();
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 1) + '\n');
-console.log(`wrote ${path.relative(repo, manifestPath)} (${manifest.length} issues, roles as of ${asOf})`);
+console.log(`wrote ${path.relative(repo, manifestPath)} (${manifest.length} issues)`);
