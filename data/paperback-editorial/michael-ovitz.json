@@ -1,11 +1,11 @@
 {
  "transcript": "SHh03lzOJz0",
- "headline": "Ten years of torn-out ads",
- "dek": "Michael Ovitz, founder of CAA, on outworking doubters, ads in Variety, taking ideas from anybody and a circle of chairs",
+ "headline": "Doubt as a stimulant",
+ "dek": "Michael Ovitz, founder of CAA, on outworking doubters, taking ideas from anybody and a circle of chairs",
  "exchanges": [
   {
    "q": "When you jumped into the agent business in the very beginning, was it obvious that you were just going to be able to outwork everybody else around you?",
-   "a": "It was obvious to me, but no one else. Everyone said we were going to fail. … He said to me, “So good that you’re starting this business. In a year, you’ll be looking for a job.” … The four partners of that agency said, “We’ll never represent any movie stars.” … I said, “We’re going to have all of them.” … “I just know I’m going to outwork every one of them.” … Every time we signed a movie star, I took that ad, tore it, put it in an envelope to those four guys, and I did it for the next 10 years."
+   "a": "It was obvious to me, but no one else. Everyone said we were going to fail. One of my closest friends I worked with at William Morris said something to me I have not forgotten since he said it to me in 1974. It’s something I will never forget, and it turned out to be such a fantastic stimulant for me to this day.… He said to me, “So good that you’re starting this business. In a year, you’ll be looking for a job.” I said, “Really? And what makes you think that?” He said, “Oh, you’re going to fail.”"
   },
   {
    "q": "Explain this 200 chairs tied together.",
@@ -19,5 +19,11 @@
   "Shoe Dog",
   "Mind Your Own Business",
   "Make Something Wonderful"
+ ],
+ "stories": [
+  {
+   "title": "Ten years of torn-out ads",
+   "text": "A leading TV literary agency run by the best friend of one of our guys, we met with the thought of merging, which would give us what we needed, which were writers.… The four partners of that agency said, “We’ll never represent any movie stars.” And I looked at them, and I said, “Why do you say that?”… And he said, “You’ll never get them.” I said, “We’re going to have all of them.” And he said, “You’re just so arrogant.” I said, “I’m not arrogant at all, actually. I just know I’m going to outwork every one of them.” Every time we signed a movie star, which was once a week, we took out a… ad in Variety. This is when there were no computers. People actually read. And took one out every Friday. Every time we signed a movie star, I took that ad, tore it, put it in an envelope to those four guys, and I did it for the next 10 years."
+  }
  ]
 }

@@ -13,5 +13,11 @@
   }
  ],
  "pull": "It’s always the data that you can’t see that kills you.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "Late on every single delivery",
+   "text": "There was a Stanford football game in which we lost a lot of trust, where we were late on every single delivery because we didn’t have enough drivers on the road.… This is the third month of our operations, September of 2013, where it was a Saturday. We had no ability to fulfill the orders that came in. We had no ability to even shut down the website. So, we couldn’t even, like, stop the floodgates.… That volume spiked pretty hard. We had no ability to turn it off and no ability to fulfill. So, we were late by at least an hour on every single delivery.… When you see that you can lose someone’s trust on one order, you realize that you got to earn it again the next day."
+  }
+ ]
 }

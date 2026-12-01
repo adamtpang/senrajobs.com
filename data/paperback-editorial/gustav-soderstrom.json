@@ -1,17 +1,23 @@
 {
  "transcript": "qYnVDIgZxlI",
- "headline": "Optimizing for no regrets",
- "dek": "Gustav Söderström, co-CEO of Spotify, on preparing for the top job, the no regrets strategy and never shipping the org chart",
+ "headline": "Ship the product, not the org chart",
+ "dek": "Gustav Söderström, co-CEO of Spotify, on how Apple is run, what AI does to media habits and never shipping the org chart",
  "exchanges": [
   {
-   "q": "Did you articulate it as a strategy internally though?",
-   "a": "For a long time, we've had a strategy called no regrets… We surveyed our users through a third party anonymously… We asked the question like how do you feel about the time you spent… But then we also asked the opposite question. How much of your time did you regret afterwards?… On many of the big platforms people regretted almost 60% of the time they spent or more… Turns out when you ask them, they're like, “No, I'm trapped. I feel horrible about the time I spend.”"
+   "q": "Tell me how you think Apple's run.",
+   "a": "What I think is interesting about Apple is when I look at it from the outside, it's a functional org, right?… So supposedly on paper I think Apple should not be very well positioned to be able to build that kind of product. I always marvel that why aren't those functional leads just fighting each other? That's what usually happens. The only answer I've come to as I've spoken to people there is that it actually has to do with tenure of leadership."
   },
   {
-   "q": "I text Daniel… “Tell me what I should ask him.” And he goes, “Ask him to tell you how he prepared for the CEO role. We did something quite unusual. Can you describe what happened?”",
-   "a": "Daniel's very big on preparing… So already about three years ago, he asked me and Alex… to step up and become co-presidents and sort of start to run the day-to-day of Spotify for him… So when it actually came to sort of taking over… we already knew that part like by heart."
+   "q": "What's the thing that keeps you up at night? Like what do you think the weakest spot for Spotify is right now?",
+   "a": "I think the thing that keeps me up at night is not surprising, what AI truly means in the limit. I'm pretty sure that media habits are going to change because of AI. And so I don't think it's an option to just sit still."
   }
  ],
  "pull": "I think our biggest risk is to ship the org chart.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "The survey about regret",
+   "text": "We surveyed our users through a third party anonymously.… We asked the question like, how do you feel about the time you spent… But then we also asked the opposite question. How much of your time did you regret afterwards?… On many of the big platforms people regretted almost 60% of the time they spent or more. And these were young people, you know. And what shocked me was before I saw that survey, I knew that these were insanely high engagement platforms, but I kind of mistakenly thought that they were there because they wanted to be there. I’m like, they’re probably enjoying it. Turns out when you ask them, they’re like, “No, I’m trapped. I feel horrible about the time I spend.”"
+  }
+ ]
 }

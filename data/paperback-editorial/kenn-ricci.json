@@ -1,11 +1,11 @@
 {
  "transcript": "D76BdIPTfGw",
- "headline": "A pilot who gave everything away",
- "dek": "Kenn Ricci, who built Flight Options and Flexjet, on losing a company, giving away everything and customer service without approvals",
+ "headline": "No mergers, no approvals",
+ "dek": "Kenn Ricci, who built Flight Options and Flexjet, on why mergers are weakness, losing a company and customer service without approvals",
  "exchanges": [
   {
-   "q": "And then you said, you didn’t really figure out why you’re here until 2018. What was the answer that arrived in 2018?",
-   "a": "So remember, I’m still doing a little bit of flying.… And I read a biography about an Indian chief and in order to become head of his tribe, become chief, he had to prove that he was worthy of the tribe and that meant giving away all his worldly possessions. Somehow this sticks with me, I have the conversation, and in 1992 I decided to give away everything."
+   "q": "Why do you hate mergers?",
+   "a": "I hate them for me because for me, I think they’re a sign of weakness because you can’t build your business on your own.… And I would tell you 90% of the time, you could probably do this yourself without the acquisition.… You can integrate a culture if 10% of the workforce is being added, adding 30%, 40% culturally impossible. And then you’re gonna destroy your culture."
   },
   {
    "q": "So worst day of your life, let’s take me to that.",
@@ -13,5 +13,11 @@
   }
  ],
  "pull": "Within our organization, there is no approval process.",
- "books": []
+ "books": [],
+ "stories": [
+  {
+   "title": "Giving it all away in 1992",
+   "text": "I’m still doing a little bit of flying. I’m flying these rock stars.… And I read a biography about an Indian chief and in order to become head of his tribe, become chief, he had to prove that he was worthy of the tribe and that meant giving away all his worldly possessions. Somehow this sticks with me, I have the conversation, and in 1992 I decided to give away everything.… My courage was the giveaway of my assets.… I had to prove to myself that that wasn’t what ran my life, that the accumulation of wealth wasn’t going to be what ran my life, that I had the courage to use the talent I had, not for self-accumulation."
+  }
+ ]
 }
