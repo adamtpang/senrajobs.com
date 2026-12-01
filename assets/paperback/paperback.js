@@ -16,13 +16,13 @@ if (!webglAvailable()) { fallback.hidden = false; throw new Error('WebGL unavail
 const ISSUE_DIR = stage.dataset.dir, LAST = Number(stage.dataset.pages);
 const W = 6, H = 9, D = Number(stage.dataset.thickness) || 0.5, BOARD = 0.022;
 const pageImage = (n) => `${ISSUE_DIR}/pages/page-${String(n).padStart(2, '0')}.jpg`;
-const paper = new THREE.Color('#f7f5f0');
+const paper = new THREE.Color('#ffffff');
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.35;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
@@ -31,8 +31,8 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 200);
 camera.position.set(7, 2.6, 18.5);
 
-scene.add(new THREE.HemisphereLight("#fffdf8", "#e2dacb", 1.6));
-const key = new THREE.DirectionalLight('#fff6e8', 2.4);
+scene.add(new THREE.HemisphereLight("#ffffff", "#d8d8d8", 1.6));
+const key = new THREE.DirectionalLight('#ffffff', 2.4);
 key.position.set(3, 22, 7);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
@@ -52,11 +52,11 @@ function edgeTexture(lines, vertical) {
   const c = document.createElement('canvas');
   c.width = vertical ? 1024 : 64; c.height = vertical ? 64 : 1024;
   const g = c.getContext('2d');
-  g.fillStyle = '#f4eee2'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#fbfbfa'; g.fillRect(0, 0, c.width, c.height);
   const span = vertical ? c.width : c.height;
   for (let i = 0; i < lines; i++) {
     const p = (i / lines) * span + Math.random() * 0.8;
-    g.fillStyle = `rgba(120, 105, 85, ${0.05 + Math.random() * 0.09})`;
+    g.fillStyle = `rgba(90, 90, 90, ${0.05 + Math.random() * 0.09})`;
     if (vertical) g.fillRect(p, 0, 0.9, c.height); else g.fillRect(0, p, c.width, 0.9);
   }
   const t = new THREE.CanvasTexture(c);
@@ -122,7 +122,7 @@ let zoomed = false;
 controls.addEventListener('start', () => { zoomed = true; });
 function fitDistance() {
   const v = THREE.MathUtils.degToRad(camera.fov) / 2, hz = Math.atan(Math.tan(v) * camera.aspect);
-  return Math.max((H * 1.18) / 2 / Math.tan(v), (W * 1.3) / 2 / Math.tan(hz));
+  return Math.max((H * 1.1) / 2 / Math.tan(v), (W * 1.08) / 2 / Math.tan(hz));
 }
 function resize() {
   const { clientWidth: w, clientHeight: h } = stage;

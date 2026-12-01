@@ -47,19 +47,23 @@ async function cropPortraits(page, names) {
       const c = document.createElement('canvas'); c.width = W; c.height = H;
       const g = c.getContext('2d'); g.drawImage(img, 0, 0);
       const px = g.getImageData(0, 0, W, H).data;
-      const darkIn = (x, y0, y1) => { let n = 0; for (let y = y0; y < y1; y++) { const i = (y * W + x) * 4; if (px[i] + px[i + 1] + px[i + 2] < 330) n++; } return n; };
+      const darkIn = (x, y0, y1) => { let n = 0; for (let y = y0; y < y1; y++) { const i = (y * W + x) * 4; if (px[i] + px[i + 1] + px[i + 2] < 690) n++; } return n; };
       const top = Math.round(H * 0.03), mid = Math.round(H * 0.40); // the head band: lower rows hold clothing that spans the gap
       const cols = Array.from({ length: W }, (_, x) => darkIn(x, top, mid));
       // Start at the person (the dark mass in the right half) and walk left to the first run of near-empty
-      // columns at least 1.5% wide: that is the gap between the person and the lettering. Walking from the left
+      // columns at least 1.2% wide: that is the gap between the person and the lettering. Walking from the left
       // instead can stop in the space between two letters.
-      const minRun = Math.round(W * 0.015);
+      const minRun = Math.round(W * 0.012);
       let massX = 0, massW = 0;
       for (let x = Math.round(W * 0.5); x < W; x++) { massX += x * cols[x]; massW += cols[x]; }
       const personX = massW ? Math.round(massX / massW) : Math.round(W * 0.72);
-      let left = Math.round(W * 0.52), run = 0; // fallback when a long name touches the head
+      // A gap column is near-empty: under 8% of the band, so a thin horizontal stroke (the foot of an L that
+      // runs into the hair) still counts as gap. The frame then starts where the person begins.
+      const thin = Math.max(2, Math.round((mid - top) * 0.08));
+      let left = Math.round(W * 0.52), run = 0; // fallback when no gap is found
       for (let x = personX; x > Math.round(W * 0.2); x--) {
-        if (cols[x] <= 1) { run++; if (run >= minRun) { left = x + Math.round(run / 2); while (x > W * 0.2 && cols[x - 1] <= 1) { x--; run++; } left = x + Math.round(run / 2); break; } }
+        // Start the frame just before the person (the gap's right side), so no edge of the lettering shows.
+        if (cols[x] <= thin) { run++; if (run >= minRun) { left = x + run; break; } }
         else run = 0;
       }
       // Centre the frame on the person's mass to the right of the gap.
@@ -104,7 +108,7 @@ function faceGrid(issue, width, height, gapX, nameH) {
     if (h <= height) { best = { cols, w }; break; }
   }
   const { w } = best;
-  return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.12in ${gapX}in;width:${width}in;">${issue.map((g) => `<div style="width:${w.toFixed(3)}in;">${portrait(g, '100%')}<div style="${SANS}font-size:${w > 1.4 ? 8 : 5.8}pt;line-height:1.25;margin-top:4pt;color:rgba(255,255,255,.62);text-align:center;">${esc(g.name)}</div></div>`).join('')}</div>`;
+  return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.12in ${gapX}in;width:${width}in;">${issue.map((g) => `<div style="width:${w.toFixed(3)}in;">${portrait(g, '100%')}<div style="${SANS}font-size:${w > 1.4 ? 8 : 5.8}pt;line-height:1.25;margin-top:4pt;color:#111;text-align:center;">${esc(g.name)}</div></div>`).join('')}</div>`;
 }
 
 function issueHtml(key, number, portraits) {
@@ -119,18 +123,21 @@ function issueHtml(key, number, portraits) {
   const head = `David Senra &middot; ${quarter}`;
   const pages = [];
 
-  // Cover: black, the show's name, the quarter, the faces. Nothing else but a quiet fan-edition line.
-  pages.push(`<section class="page" style="background:#0c0c0c;color:#fff;">
-  <div style="position:absolute;top:0.52in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(255,255,255,.5);"><span>No. ${number}</span><span>${quarter}${inProgress ? ' &middot; in progress' : ''}</span></div>
-  <div class="ds-display" style="position:absolute;top:0.86in;left:0.46in;right:0.46in;font-size:58pt;line-height:.86;color:#fff;">David<br>Senra</div>
-  <div style="position:absolute;top:2.6in;left:0.5in;${SANS}font-size:10.5pt;letter-spacing:.01em;color:rgba(255,255,255,.72);">Guests, ${span}</div>
-  <div style="position:absolute;top:3.15in;bottom:0.95in;left:0.5in;right:0.5in;display:flex;align-items:center;justify-content:center;">${faceGrid(issue, 5.0, 4.85, 0.1, 0.17)}</div>
-  <div style="position:absolute;bottom:0.5in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(255,255,255,.42);"><span>Fan edition</span><span>senrajobs.com</span></div>
+  // Cover: the top third black with the show's name and the quarter; the lower two thirds white, where the
+  // guests' portraits (white backgrounds) sit. Back and spine use the same split.
+  pages.push(`<section class="page" style="background:#fff;color:#111;">
+  <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#1a1a1a;color:#fff;">
+    <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(255,255,255,.55);"><span>No. ${number}</span><span>${quarter}${inProgress ? ' &middot; in progress' : ''}</span></div>
+    <div class="ds-display" style="position:absolute;left:0.46in;bottom:0.62in;font-size:54pt;line-height:.86;color:#fff;">David<br>Senra</div>
+    <div style="position:absolute;left:0.5in;bottom:0.3in;${SANS}font-size:9.5pt;letter-spacing:.01em;color:rgba(255,255,255,.72);">Guests, ${span}</div>
+  </div>
+  <div style="position:absolute;top:3.3in;bottom:0.8in;left:0.5in;right:0.5in;display:flex;align-items:center;justify-content:center;">${faceGrid(issue, 5.0, 4.9, 0.1, 0.17)}</div>
+  <div style="position:absolute;bottom:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}color:rgba(0,0,0,.45);"><span>Fan edition</span><span>senrajobs.com</span></div>
 </section>`);
   // Title page
   pages.push(`<section class="page recto"><div style="position:absolute;top:2.6in;left:0.75in;right:1.1in;">
   <div style="font-size:30pt;line-height:1.05;font-weight:300;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">David Senra</div>
-  <div style="font-size:12pt;font-style:italic;color:#4a433a;margin-top:10pt;">Guests, ${span}</div>
+  <div style="font-size:12pt;font-style:italic;color:#333;margin-top:10pt;">Guests, ${span}</div>
   <div style="${EYEBROW}color:var(--soft);margin-top:42pt;">Number ${word}${inProgress ? ' &middot; in progress' : ''}</div>
 </div></section>`);
   // Colophon
@@ -168,7 +175,7 @@ function issueHtml(key, number, portraits) {
       <div style="flex:1;min-width:0;padding-bottom:2pt;">
         <div style="${EYEBROW}color:var(--gold);">${esc(longDate(g.date))}</div>
         <div class="ds-display" style="font-size:${nameLines.some((l) => l.length > 9) ? 24 : 29}pt;line-height:.9;margin-top:7pt;color:var(--ink);">${nameLines.map(esc).join('<br>')}</div>
-        <p style="text-indent:0;margin-top:9pt;font-style:italic;font-size:9.6pt;line-height:13pt;text-align:left;color:#3a342d;">${esc(g.title)}</p>
+        <p style="text-indent:0;margin-top:9pt;font-style:italic;font-size:9.6pt;line-height:13pt;text-align:left;color:#222;">${esc(g.title)}</p>
       </div>
     </div>
     <div style="margin-top:16pt;border-top:.5px solid var(--rule);flex:none;">${rows}</div>
@@ -188,20 +195,26 @@ function issueHtml(key, number, portraits) {
   <p style="text-indent:0;margin-top:14pt;font-size:8pt;line-height:12pt;color:var(--soft);text-align:left;">Open roles counted on ${esc(asOf)}.</p>
 </div><div class="folio">${nf}</div></section>`);
   // Back cover
-  pages.push(`<section class="page" style="background:#0c0c0c;color:#fff;">
-  <div style="position:absolute;top:0.52in;left:0.5in;right:0.5in;${EYEBROW}color:rgba(255,255,255,.5);">David Senra &middot; Guests &middot; ${quarter}</div>
-  <div style="position:absolute;top:3.4in;left:0.5in;right:0.9in;font-size:15pt;line-height:20pt;font-weight:300;letter-spacing:-.01em;">Join a great founder, learn from the inside, then go build your own.</div>
+  pages.push(`<section class="page" style="background:#fff;color:#111;">
+  <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#1a1a1a;color:#fff;">
+    <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;${EYEBROW}color:rgba(255,255,255,.55);">David Senra &middot; Guests &middot; ${quarter}</div>
+    <div style="position:absolute;left:0.5in;right:0.9in;bottom:0.36in;font-size:15pt;line-height:20pt;font-weight:300;letter-spacing:-.01em;">Join a great founder, learn from the inside, then go build your own.</div>
+  </div>
   <div style="position:absolute;bottom:0.5in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;align-items:flex-end;">
-    <div style="${SANS}font-size:7pt;line-height:10.5pt;color:rgba(255,255,255,.42);max-width:2.7in;">Fan edition made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or the guests.</div>
-    <div style="width:1.2in;height:0.66in;background:#fff;display:flex;align-items:center;justify-content:center;${EYEBROW}font-size:5.6pt;color:rgba(0,0,0,.4);">ISBN placeholder</div>
+    <div style="${SANS}font-size:7pt;line-height:10.5pt;color:rgba(0,0,0,.5);max-width:2.7in;">Fan edition made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or the guests.</div>
+    <div style="width:1.2in;height:0.66in;border:.6px solid rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;${EYEBROW}font-size:5.6pt;color:rgba(0,0,0,.4);">ISBN placeholder</div>
   </div>
 </section>`);
-  const spine = `<section id="spine" style="width:0.5in;height:9in;background:#0c0c0c;color:#fff;position:relative;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:0.45in 0;">
-    <span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(255,255,255,.55);">No. ${number}</span>
-    <span style="writing-mode:vertical-rl;font-family:Anton,Impact,sans-serif;font-size:21pt;text-transform:uppercase;line-height:1;">David Senra</span>
-    <span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(255,255,255,.55);">${quarter}</span>
+  const spine = `<section id="spine" style="width:0.5in;height:9in;background:#fff;color:#111;position:relative;">
+    <div style="position:absolute;top:0;left:0;right:0;height:3in;background:#1a1a1a;display:flex;align-items:center;justify-content:center;"><span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(255,255,255,.7);">No. ${number}</span></div>
+    <div style="position:absolute;top:3in;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:0.4in 0 0.45in;">
+      <span style="writing-mode:vertical-rl;font-family:Anton,Impact,sans-serif;font-size:21pt;text-transform:uppercase;line-height:1;">David Senra</span>
+      <span style="writing-mode:vertical-rl;${EYEBROW}color:rgba(0,0,0,.5);">${quarter}</span>
+    </div>
   </section>`;
-  const html = `${styleHead.replace(/<title>[^<]*<\/title>/, `<title>David Senra, Guests, ${quarter}</title>`).replace('</style>', '@media print { #spine { display: none !important; } }\n</style>')}<body>\n${pages.join('\n')}\n${spine}\n</body>\n</html>\n`;
+  // Interior: white paper, black text, grey for secondary lines.
+  const paperColours = ':root { --paper:#fff; --ink:#111; --soft:#6b6b6b; --faint:#9a9a9a; --gold:#111; --note:#444; --rule:#dedede; }';
+  const html = `${styleHead.replace(/<title>[^<]*<\/title>/, `<title>David Senra, Guests, ${quarter}</title>`).replace('</style>', `${paperColours}\n@media print { #spine { display: none !important; } }\n</style>`)}<body>\n${pages.join('\n')}\n${spine}\n</body>\n</html>\n`;
   return { html, meta: { number, quarter, key, span, inProgress, guests: issue.map((g) => ({ name: g.name, date: g.date })), companies: companyCount, roles: totalRoles, asOf, pages: pages.length } };
 }
 
