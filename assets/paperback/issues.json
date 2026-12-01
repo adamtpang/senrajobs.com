@@ -1,0 +1,328 @@
+[
+ {
+  "number": 1,
+  "quarter": "Q3 2025",
+  "key": "2025-Q3",
+  "span": "July to September 2025",
+  "inProgress": false,
+  "status": "",
+  "guests": [
+   {
+    "name": "Daniel Ek",
+    "date": "2025-09-28"
+   }
+  ],
+  "companies": 3,
+  "roles": 218,
+  "asOf": "30 November 2026",
+  "pages": 8,
+  "pdf": "/assets/paperback/issues/1/underlined-no1-2025-q3.pdf",
+  "pdfBytes": 494211,
+  "dir": "/assets/paperback/issues/1"
+ },
+ {
+  "number": 2,
+  "quarter": "Q4 2025",
+  "key": "2025-Q4",
+  "span": "October to December 2025",
+  "inProgress": false,
+  "status": "",
+  "guests": [
+   {
+    "name": "Michael Dell",
+    "date": "2025-10-12"
+   },
+   {
+    "name": "Brad Jacobs",
+    "date": "2025-10-26"
+   },
+   {
+    "name": "Todd Graves",
+    "date": "2025-11-09"
+   },
+   {
+    "name": "James Dyson",
+    "date": "2025-12-07"
+   },
+   {
+    "name": "Patrick O'Shaughnessy",
+    "date": "2025-12-21"
+   }
+  ],
+  "companies": 16,
+  "roles": 8659,
+  "asOf": "30 November 2026",
+  "pages": 12,
+  "pdf": "/assets/paperback/issues/2/underlined-no2-2025-q4.pdf",
+  "pdfBytes": 1082598,
+  "dir": "/assets/paperback/issues/2"
+ },
+ {
+  "number": 3,
+  "quarter": "Q1 2026",
+  "key": "2026-Q1",
+  "span": "January to March 2026",
+  "inProgress": false,
+  "status": "",
+  "guests": [
+   {
+    "name": "John Mackey",
+    "date": "2026-01-04"
+   },
+   {
+    "name": "Tobi Lutke",
+    "date": "2026-01-18"
+   },
+   {
+    "name": "Jimmy Iovine",
+    "date": "2026-02-01"
+   },
+   {
+    "name": "Jason Fried",
+    "date": "2026-02-15"
+   },
+   {
+    "name": "Brian Armstrong",
+    "date": "2026-03-01"
+   },
+   {
+    "name": "Marc Andreessen",
+    "date": "2026-03-15"
+   },
+   {
+    "name": "Eric Jorgenson",
+    "date": "2026-03-24"
+   },
+   {
+    "name": "Tony Xu",
+    "date": "2026-03-29"
+   }
+  ],
+  "companies": 19,
+  "roles": 11875,
+  "asOf": "30 November 2026",
+  "pages": 15,
+  "pdf": "/assets/paperback/issues/3/underlined-no3-2026-q1.pdf",
+  "pdfBytes": 1392860,
+  "dir": "/assets/paperback/issues/3"
+ },
+ {
+  "number": 4,
+  "quarter": "Q2 2026",
+  "key": "2026-Q2",
+  "span": "April to June 2026",
+  "inProgress": false,
+  "status": "",
+  "guests": [
+   {
+    "name": "Evan Spiegel",
+    "date": "2026-04-12"
+   },
+   {
+    "name": "David Baszucki",
+    "date": "2026-04-26"
+   },
+   {
+    "name": "Adam Foroughi",
+    "date": "2026-05-03"
+   },
+   {
+    "name": "Dana White",
+    "date": "2026-05-10"
+   },
+   {
+    "name": "Strauss Zelnick",
+    "date": "2026-05-17"
+   },
+   {
+    "name": "Rick Rubin",
+    "date": "2026-05-24"
+   },
+   {
+    "name": "Ivanka Trump",
+    "date": "2026-05-31"
+   },
+   {
+    "name": "Gustav Soderstrom",
+    "date": "2026-06-07"
+   },
+   {
+    "name": "Ed Catmull",
+    "date": "2026-06-14"
+   },
+   {
+    "name": "Steve Stoute",
+    "date": "2026-06-21"
+   },
+   {
+    "name": "Scott Wu",
+    "date": "2026-06-28"
+   }
+  ],
+  "companies": 19,
+  "roles": 1005,
+  "asOf": "30 November 2026",
+  "pages": 18,
+  "pdf": "/assets/paperback/issues/4/underlined-no4-2026-q2.pdf",
+  "pdfBytes": 1768647,
+  "dir": "/assets/paperback/issues/4"
+ },
+ {
+  "number": 5,
+  "quarter": "Q3 2026",
+  "key": "2026-Q3",
+  "span": "July to September 2026",
+  "inProgress": false,
+  "status": "",
+  "guests": [
+   {
+    "name": "Jonathan Ross",
+    "date": "2026-07-05"
+   },
+   {
+    "name": "Eric Glyman",
+    "date": "2026-07-12"
+   },
+   {
+    "name": "Jeff Zalaznick",
+    "date": "2026-07-19"
+   },
+   {
+    "name": "David Heinemeier Hansson",
+    "date": "2026-07-26"
+   },
+   {
+    "name": "Micky Malka",
+    "date": "2026-08-02"
+   },
+   {
+    "name": "Michael Ovitz",
+    "date": "2026-08-09"
+   },
+   {
+    "name": "Lulu Cheng Meservey",
+    "date": "2026-08-12"
+   },
+   {
+    "name": "Travis Kalanick",
+    "date": "2026-08-16"
+   },
+   {
+    "name": "Sam Altman",
+    "date": "2026-08-23"
+   },
+   {
+    "name": "Torsten Reil",
+    "date": "2026-08-26"
+   },
+   {
+    "name": "Doug Leone",
+    "date": "2026-08-30"
+   },
+   {
+    "name": "Zach Dell",
+    "date": "2026-09-06"
+   },
+   {
+    "name": "Mati Staniszewski",
+    "date": "2026-09-09"
+   },
+   {
+    "name": "Luca Ferrari",
+    "date": "2026-09-13"
+   },
+   {
+    "name": "Peter Rahal",
+    "date": "2026-09-20"
+   },
+   {
+    "name": "Ronnie Fieg",
+    "date": "2026-09-27"
+   },
+   {
+    "name": "Alexander Taubman",
+    "date": "2026-09-30"
+   }
+  ],
+  "companies": 37,
+  "roles": 6058,
+  "asOf": "30 November 2026",
+  "pages": 24,
+  "pdf": "/assets/paperback/issues/5/underlined-no5-2026-q3.pdf",
+  "pdfBytes": 2457154,
+  "dir": "/assets/paperback/issues/5"
+ },
+ {
+  "number": 6,
+  "quarter": "Q4 2026",
+  "key": "2026-Q4",
+  "span": "October to December 2026",
+  "inProgress": true,
+  "status": "In progress: guests through 29 November 2026",
+  "guests": [
+   {
+    "name": "Jeremy Stern",
+    "date": "2026-10-04"
+   },
+   {
+    "name": "Ari Emanuel",
+    "date": "2026-10-07"
+   },
+   {
+    "name": "Alexandr Wang",
+    "date": "2026-10-11"
+   },
+   {
+    "name": "Ben Wilson",
+    "date": "2026-10-14"
+   },
+   {
+    "name": "Kurt MacAlpine",
+    "date": "2026-10-18"
+   },
+   {
+    "name": "Nik Storonsky",
+    "date": "2026-10-25"
+   },
+   {
+    "name": "Kenn Ricci",
+    "date": "2026-10-28"
+   },
+   {
+    "name": "Rafael Vivas",
+    "date": "2026-11-01"
+   },
+   {
+    "name": "Scott Kupor",
+    "date": "2026-11-04"
+   },
+   {
+    "name": "Nikesh Arora",
+    "date": "2026-11-08"
+   },
+   {
+    "name": "Vlad Tenev",
+    "date": "2026-11-11"
+   },
+   {
+    "name": "Michael Rubin",
+    "date": "2026-11-15"
+   },
+   {
+    "name": "Jacob Hirshman",
+    "date": "2026-11-25"
+   },
+   {
+    "name": "Carl Pei",
+    "date": "2026-11-29"
+   }
+  ],
+  "companies": 29,
+  "roles": 4069,
+  "asOf": "30 November 2026",
+  "pages": 21,
+  "pdf": "/assets/paperback/issues/6/underlined-no6-2026-q4.pdf",
+  "pdfBytes": 1999019,
+  "dir": "/assets/paperback/issues/6"
+ }
+]

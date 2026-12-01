@@ -2,15 +2,15 @@
 // page through. Desktop shows spreads with a page turn; narrow screens show one page at a time.
 // Opens from the "Read it" button, from a click on the 3D book (paperback.js fires 'open-reader'),
 // or from the still cover when WebGL is unavailable.
-const PAGES = 21;
-const src = (n) => `/assets/paperback/pages/page-${String(n).padStart(2, '0')}.jpg`;
+const reader = document.getElementById('reader');
+const PAGES = Number(reader.dataset.pages), DIR = reader.dataset.dir;
+const src = (n) => `${DIR}/pages/page-${String(n).padStart(2, '0')}.jpg`;
 // Page 1 is the front cover (alone, on the right), page 2 the title page (a recto, alone),
 // then verso/recto pairs, and page 19 the back cover (alone, on the left).
 const SPREADS = [[null, 1], [null, 2]];
 for (let n = 3; n < PAGES; n += 2) SPREADS.push([n, n + 1 < PAGES ? n + 1 : null]);
 SPREADS.push([PAGES, null]);
 
-const reader = document.getElementById('reader');
 const book = reader.querySelector('.reader-book');
 const left = reader.querySelector('[data-side="left"] img');
 const right = reader.querySelector('[data-side="right"] img');

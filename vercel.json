@@ -1,6 +1,6 @@
 {
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/new", "destination": "/new.html" }, { "source": "/paperback", "destination": "/paperback.html" }, { "source": "/founders", "destination": "/founders.html" }, { "source": "/sectors/:slug", "destination": "/sectors/:slug.html" }, { "source": "/companies/most-roles", "destination": "/companies/most-roles.html" }],
+  "rewrites": [{ "source": "/new", "destination": "/new.html" }, { "source": "/paperback", "destination": "/paperback.html" }, { "source": "/paperback/:n", "destination": "/paperback/:n.html" }, { "source": "/founders", "destination": "/founders.html" }, { "source": "/sectors/:slug", "destination": "/sectors/:slug.html" }, { "source": "/companies/most-roles", "destination": "/companies/most-roles.html" }],
   "functions": { "api/assistant.mjs": { "maxDuration": 30 } },
   "headers": [
     {
