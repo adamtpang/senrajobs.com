@@ -13,12 +13,12 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪜</text></svg>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-  :root { --bg:#efede8; --ink:#111; --muted:rgba(17,17,17,.48); --faint:rgba(17,17,17,.16); --line:rgba(17,17,17,.12); }
+  :root { --bg:#000; --ink:#fff; --muted:rgba(255,255,255,.5); --faint:rgba(255,255,255,.2); --line:rgba(255,255,255,.12); color-scheme:dark; }
   * { box-sizing:border-box; }
   html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); }
   body { font:15px/1.4 "Hanken Grotesk",Arial,sans-serif; display:grid; grid-template-rows:auto auto 1fr auto; min-height:100dvh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
   a { color:inherit; text-decoration:none; }
-  ::selection { background:#111; color:#fff; }
+  ::selection { background:#fff; color:#000; }
   .ui { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; }
   .ui-btn { font:500 11px/1 "Hanken Grotesk",Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; background:none; border:0; color:var(--ink); padding:0; cursor:pointer; display:inline-flex; align-items:center; min-height:44px; gap:6px; }
   .ui-btn:hover { opacity:.6; }
@@ -39,11 +39,11 @@
   #fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
   #fallback[hidden] { display:none; }
   .fallback-open { border:0; padding:0; background:none; cursor:pointer; height:82%; display:flex; }
-  .fallback-open img { height:100%; width:auto; box-shadow:0 24px 60px rgba(0,0,0,.25); }
+  .fallback-open img { height:100%; width:auto; }
   .bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:6px 28px 14px; border-top:1px solid var(--line); }
   .bottom .left { color:var(--muted); }
   .bottom .right { display:flex; gap:28px; }
-  #details { position:fixed; right:28px; bottom:70px; width:min(340px,calc(100vw - 32px)); max-height:min(60vh,520px); overflow:auto; background:#fff; color:var(--ink); padding:20px 22px; box-shadow:0 18px 50px rgba(0,0,0,.14); z-index:5; }
+  #details { position:fixed; right:28px; bottom:70px; width:min(340px,calc(100vw - 32px)); max-height:min(60vh,520px); overflow:auto; background:#111; color:var(--ink); padding:20px 22px; border:1px solid var(--line); box-shadow:0 18px 50px rgba(0,0,0,.5); z-index:5; }
   #details[hidden] { display:none; }
   #details h2 { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; margin:0 0 10px; color:var(--muted); }
   #details ol { margin:0 0 16px; padding:0; list-style:none; font-size:15px; }
@@ -58,21 +58,21 @@
     .bottom .right { justify-content:space-between; gap:12px; }
     #details { right:16px; left:16px; width:auto; bottom:110px; }
   }
-  #reader { width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#f4f3f0; color:#000; }
-  #reader::backdrop { background:rgba(0,0,0,.5); }
+  #reader { width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#000; color:#fff; }
+  #reader::backdrop { background:#000; }
   #reader[open] { display:flex; flex-direction:column; }
-  .reader-top { display:flex; align-items:center; gap:20px; padding:10px 24px; border-bottom:1px solid var(--line); background:#fff; font-size:15px; }
+  .reader-top { display:flex; align-items:center; gap:20px; padding:10px 24px; border-bottom:1px solid var(--line); background:#000; font-size:15px; }
   .reader-title { font-weight:500; }
   .reader-count { color:var(--muted); margin-left:auto; font-variant-numeric:tabular-nums; }
   .reader-dl,.reader-close { font:500 15px "Hanken Grotesk",Arial,sans-serif; min-height:40px; padding:0 18px; border-radius:50px; display:inline-flex; align-items:center; cursor:pointer; text-decoration:none; }
-  .reader-dl { border:1px solid rgba(0,0,0,.2); color:#000; } .reader-dl:hover { border-color:#000; }
-  .reader-close { border:0; background:#000; color:#fff; }
+  .reader-dl { border:1px solid rgba(255,255,255,.3); color:#fff; } .reader-dl:hover { border-color:#fff; }
+  .reader-close { border:0; background:#fff; color:#000; }
   .reader-stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; gap:16px; padding:20px; }
-  .reader-turn { flex:none; width:48px; height:48px; border-radius:50%; border:1px solid rgba(0,0,0,.2); background:#fff; font-size:20px; cursor:pointer; }
+  .reader-turn { flex:none; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:#000; color:#fff; font-size:20px; cursor:pointer; }
   .reader-turn:disabled { opacity:.25; cursor:default; }
   .reader-book { --h:min(calc(100dvh - 150px), calc((100vw - 180px) * .75)); position:relative; height:var(--h); width:calc(var(--h) * 4 / 3); display:grid; grid-template-columns:1fr 1fr; perspective:2600px; cursor:pointer; }
   .reader-book.single { --h:min(calc(100dvh - 150px), calc((100vw - 140px) * 1.5)); width:calc(var(--h) * 2 / 3); grid-template-columns:1fr; }
-  .reader-page { position:relative; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,.14); overflow:hidden; }
+  .reader-page { position:relative; background:#fff; overflow:hidden; }
   .reader-page[hidden] { display:block !important; visibility:hidden; }
   .reader-book.single .reader-page[data-side="left"] { display:none !important; }
   .reader-page img { display:block; width:100%; height:100%; object-fit:cover; user-select:none; -webkit-user-drag:none; }
@@ -142,7 +142,7 @@
   </div>
   <p class="reader-hint">Arrow keys or tap the page to turn.</p>
 </dialog>
-<script type="module" src="/assets/paperback/reader.js?v=62bf05f45d67"></script>
-<script type="module" src="/assets/paperback/paperback.js?v=62bf05f45d67"></script>
+<script type="module" src="/assets/paperback/reader.js?v=5755d4d6a8e7"></script>
+<script type="module" src="/assets/paperback/paperback.js?v=5755d4d6a8e7"></script>
 </body>
 </html>
