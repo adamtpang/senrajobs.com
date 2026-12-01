@@ -27,7 +27,7 @@ Browse companies by sector: https://senrajobs.com/sectors/ai-software, https://s
 - Harmonic: https://jobs.ashbyhq.com/Harmonic
 
 ## Nikesh Arora
-- Palo Alto Networks: https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers
+- Palo Alto Networks: https://jobs.paloaltonetworks.com/en/search-jobs
 
 ## Scott Kupor
 - Andreessen Horowitz: https://a16z.com/about/jobs/

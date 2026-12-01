@@ -1,8 +1,8 @@
-// The Underlined reader on senrajobs.com/paperback: the 19 pages of the public edition as a book you can
+// The Underlined reader on senrajobs.com/paperback: every page of the current issue as a book you can
 // page through. Desktop shows spreads with a page turn; narrow screens show one page at a time.
 // Opens from the "Read it" button, from a click on the 3D book (paperback.js fires 'open-reader'),
 // or from the still cover when WebGL is unavailable.
-const PAGES = 19;
+const PAGES = 21;
 const src = (n) => `/assets/paperback/pages/page-${String(n).padStart(2, '0')}.jpg`;
 // Page 1 is the front cover (alone, on the right), page 2 the title page (a recto, alone),
 // then verso/recto pairs, and page 19 the back cover (alone, on the left).

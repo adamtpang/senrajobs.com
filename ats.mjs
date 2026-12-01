@@ -17,6 +17,8 @@ import { snapPay } from './snap-pay.mjs';
 import { fetchCulinary } from './culinary-feed.mjs';
 import { fetchNode,fetchCrystal } from './scoped-foundation-studio-feed.mjs';
 import { fetchPayPal } from './paypal-feed.mjs';
+import { fetchSnap } from './snap-feed.mjs';
+import { fetchPanw } from './panw-feed.mjs';
 import { fetchFlexjet } from './flexjet-feed.mjs';
 import { fetchBeats } from './beats-feed.mjs';
 import { fetchAdp } from './adp-feed.mjs';
@@ -66,7 +68,7 @@ export const SOURCE_OVERRIDES = {
   'Bending Spoons':{kind:'spoons-page',slug:'bendingspoons',identityUrl:'https://jobs.bendingspoons.com/'},
   Corient:{kind:'workday',slug:'ci|wd3|CORIENT_EXTERNAL_CAREER-SITE',identityUrl:'https://corient.com/us/en/careers'},
   OpenAI:{kind:'ashby',slug:'openai'}, ElevenLabs:{kind:'ashby',slug:'elevenlabs'}, 'Base Power':{kind:'ashby',slug:'base-power'}, 'Neko Health':{kind:'ashby',slug:'neko-health'},
-  Snap:{kind:'workday',slug:'snapchat|wd1|snap'}, 'Nvidia (Ross Chief Software Architect; confirmed July 2026)':{kind:'workday',slug:'nvidia|wd5|NVIDIAExternalCareerSite'},
+  Snap:{kind:'snap-public',slug:'snap',identityUrl:'https://careers.snap.com/jobs',scope:'Snap official careers page job index; the Workday API answers 429 to the daily refresh since Nov 2026.'}, 'Palo Alto Networks':{kind:'panw-public',slug:'paloaltonetworks',identityUrl:'https://jobs.paloaltonetworks.com/en/search-jobs',scope:'Palo Alto Networks official job site; the Workday API answers 429 to the daily refresh since Nov 2026.'}, 'Nvidia (Ross Chief Software Architect; confirmed July 2026)':{kind:'workday',slug:'nvidia|wd5|NVIDIAExternalCareerSite'},
   'Atoms (formerly City Storage Systems)':{kind:'atoms-public',slug:'all',identityUrl:'https://atoms.co/openroles'},
   CloudKitchens:{kind:'atoms-public',slug:'CloudKitchens',identityUrl:'https://atoms.co/openroles?company=CloudKitchens'},
   'Pronto AI (Atoms group company)':{kind:'atoms-public',slug:'Pronto AI',identityUrl:'https://atoms.co/openroles?company=Pronto'},
@@ -104,6 +106,8 @@ export function sourceIdentityMatches(source,name) {
  if(source.kind==='flexjet-public')return ({Flexjet:'flexjet','Flexjet Technical Services':'flexjet-technical'})[brand]===source.slug;
  if(source.kind==='ci-public')return brand==='CI Financial'&&source.slug==='ci-financial';
  if(source.kind==='paypal-public')return brand==='PayPal'&&source.slug==='paypal';
+ if(source.kind==='snap-public')return brand==='Snap'&&source.slug==='snap';
+ if(source.kind==='panw-public')return brand==='Palo Alto Networks'&&source.slug==='paloaltonetworks';
  if(source.kind==='beats-public')return brand==='Beats by Dre'&&source.slug==='beats';
  if(source.kind==='adp-public')return brand==='Love.Life'&&source.slug==='17763c3e-6689-4e44-8e0b-eac90764d9d5|9200392115678_2';
  if(source.kind==='bamboohr-public')return brand==='TrailRunner International'&&source.slug==='trailrunner';
@@ -188,6 +192,8 @@ export async function fetchBoard(source,{request=requestPublic,maxPages=500,obse
  if(source.kind==='flexjet-public')return fetchFlexjet(source,{request,observedAt});
  if(source.kind==='ci-public')return fetchCiFinancial({request,maxPages,observedAt,mapJob:mapATSJob});
  if(source.kind==='paypal-public')return fetchPayPal({request,observedAt});
+ if(source.kind==='snap-public')return fetchSnap({request,observedAt});
+ if(source.kind==='panw-public')return fetchPanw({request,observedAt});
  if(source.kind==='beats-public')return fetchBeats({request,observedAt});
  if(source.kind==='adp-public')return fetchAdp(source,{request,observedAt});
  if(source.kind==='bamboohr-public')return fetchBambooHr(source,{request,observedAt});
@@ -283,8 +289,26 @@ export function retainBoard(previous,result,observedAt){
  // Absence from that complete account invalidates its old listing, not unrelated channels.
  const completedBoards=new Set((result.completedPublicBoards||[]).filter(s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s)));
  const exhausted=url=>{try{const u=new URL(url);return u.protocol==='https:'&&['job-boards.greenhouse.io','boards.greenhouse.io'].includes(u.hostname)&&/^\/[^/]+\/jobs\/\d+\/?$/.test(u.pathname)&&completedBoards.has(u.pathname.split('/')[1]);}catch{return false;}};
- if(result.status==='partial')for(const role of previous?.roles||[])if(!current.has(role.url)&&!superseded.has(role.url)&&!excluded.has(role.url)&&!exhausted(role.url))current.set(role.url,{...role,sourceStatus:'retained-previous'});
+ // When an employer moves to a different source (for example off a blocked Workday API onto its own
+ // careers site), the old source's rows are not evidence about the new one, so none are retained.
+ const switched=!!(previous?.source&&result.source&&previous.source!==result.source);
+ if(result.status==='partial'&&!switched)for(const role of previous?.roles||[])if(!current.has(role.url)&&!superseded.has(role.url)&&!excluded.has(role.url)&&!exhausted(role.url))current.set(role.url,{...role,sourceStatus:'retained-previous'});
  const pageReceipts=result.pageReceipts?.map(p=>({url:p.url,...(p.page!=null?{page:p.page}:{}),...(p.start!=null?{start:p.start,end:p.end}:{}),...(p.offset!=null?{offset:p.offset,appliedFacets:p.appliedFacets,status:p.status}:{}),total:p.total,rows:p.rows,...(p.excluded!=null?{excluded:p.excluded}:{}),...(p.invalid!=null?{invalid:p.invalid}:{})}));
   const previousByUrl=new Map((previous?.roles||[]).map(role=>[role.url,role]));
-  return {source:result.source,sourceUrl:result.endpoint,fetched:observedAt,roles:[...current.values()].map(role=>({...role,firstSeen:previousByUrl.get(role.url)?.firstSeen||previousByUrl.get(role.url)?.observedAt||role.observedAt||observedAt})),coverage:{status:result.status,listingStatus:result.status,reason:result.reason,total:result.total,pages:result.pages,observedAt,...(pageReceipts?{pageReceipts}:{}),...(result.partitionReceipt?{partitionReceipt:result.partitionReceipt}:{}),retained:result.status==='partial'&&!!previous}};
+  // First-seen dates follow the posting, not its address: same URL first, then the same posting id,
+  // and after a source switch the same title and location when exactly one earlier row matches.
+  const previousById=new Map((previous?.roles||[]).filter(role=>role.id).map(role=>[String(role.id),role]));
+  // Sources format places differently ("Office - Israel - Tel Aviv" vs "Tel Aviv, Tel Aviv"), so after a
+  // switch a match needs the same title plus one shared place word, or the only earlier row with that title.
+  const norm=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const placeWords=role=>new Set(norm(role.location).split(' ').filter(word=>word.length>2&&!['office','remote','the','and','usa','united','states'].includes(word)));
+  const byTitle=new Map();if(switched)for(const role of previous?.roles||[]){const k=norm(role.title);if(!byTitle.has(k))byTitle.set(k,[]);byTitle.get(k).push(role);}
+  const claimed=new Set();
+  const bySwitch=role=>{const list=byTitle.get(norm(role.title))?.filter(old=>!claimed.has(old));if(!list?.length)return null;const words=placeWords(role);const near=list.filter(old=>[...placeWords(old)].some(word=>words.has(word)));const pick=near.length===1?near[0]:list.length===1?list[0]:null;if(pick)claimed.add(pick);return pick;};
+  // An unmatched role right after a switch existed before this run if the employer says it was posted
+  // earlier, so its posted date stands in for first seen and old postings do not look new.
+  const switchedPosted=role=>{if(!switched)return null;const posted=Date.parse(role.publishedAt||'');return Number.isFinite(posted)&&posted<Date.parse(observedAt)?new Date(posted).toISOString():null;};
+  const matched=new Map();
+  const earlierFor=role=>{if(!matched.has(role.url))matched.set(role.url,previousByUrl.get(role.url)||(role.id&&previousById.get(String(role.id)))||(switched&&bySwitch(role))||null);return matched.get(role.url);};
+  return {source:result.source,sourceUrl:result.endpoint,fetched:observedAt,roles:[...current.values()].map(role=>({...role,firstSeen:earlierFor(role)?.firstSeen||earlierFor(role)?.observedAt||switchedPosted(role)||role.observedAt||observedAt})),coverage:{status:result.status,listingStatus:result.status,reason:result.reason,total:result.total,pages:result.pages,observedAt,...(pageReceipts?{pageReceipts}:{}),...(result.partitionReceipt?{partitionReceipt:result.partitionReceipt}:{}),retained:result.status==='partial'&&!!previous}};
 }

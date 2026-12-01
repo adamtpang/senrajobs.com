@@ -61,8 +61,17 @@ assert.ok(!live.some(episode => episode.summary && /made possible by/i.test(epis
 // 2026-11-13 design pass (see DESIGN.md). Line endings are normalized.
 const norm = (text) => text.replace(/\r\n/g, '\n').replace(/app\.[0-9a-f]{16}\.js/g, 'app.HASH.js');
 const pageBytes = (page) => norm(fs.readFileSync(page).toString('utf8'));
-for (const page of ['about.html', 'privacy.html', 'career-research.mjs']) {
-  const previous = norm(execFileSync('git', ['show', `2aa3a66:${page}`], { encoding: 'utf8' }));
+// about.html and privacy.html changed on purpose since (fan notice moved to /about on 2026-11-29; fonts and
+// the privacy text on 2026-11-30), so only career-research.mjs is still pinned. The 2026-11-30 font swap
+// (licensed Adobe Fonts kit and Schmalfette file replaced by self-hosted OFL Anton and Hanken Grotesk)
+// is applied to the old bytes before comparing.
+const fontSwap = (text) => text
+  .split('<link rel="stylesheet" href="https://use.typekit.net/qcy7obf.css">').join('<link rel="stylesheet" href="/assets/fonts/fonts.css">')
+  .replace(/[ \t]*@font-face\s*\{\s*font-family:\s*"Schmalfette Grotesk";[^}]*\}\n?/g, '')
+  .split('"Schmalfette Grotesk"').join('Anton')
+  .split('"tt-commons-pro"').join('"Hanken Grotesk"');
+for (const page of ['career-research.mjs']) {
+  const previous = fontSwap(norm(execFileSync('git', ['show', `2aa3a66:${page}`], { encoding: 'utf8' })));
   assert.equal(pageBytes(page), previous, `${page} must match the page from before the theme change`);
 }
 for (const page of ['index.html', 'about.html', 'privacy.html', 'research.html', 'new.html']) {
@@ -75,7 +84,7 @@ const foundersPage = fs.readFileSync('founders.html', 'utf8');
 assert.ok(foundersPage.includes('Episode page') || foundersPage.includes('Show page'));
 assert.ok(foundersPage.includes('Ari Emanuel'));
 assert.ok(foundersPage.includes('https://www.founderspodcast.com/episodes/'));
-assert.ok(foundersPage.includes('Schmalfette Grotesk') && foundersPage.includes('use.typekit.net'));
+assert.ok(foundersPage.includes('Anton') && foundersPage.includes('/assets/fonts/fonts.css'));
 assert.ok(!foundersPage.includes('data-set-theme') && !foundersPage.includes('/assets/theme.css') && !foundersPage.includes('fonts.googleapis.com'));
 assert.ok(!foundersPage.includes('__COUNT__') && !foundersPage.includes('__LIST__'));
 assert.equal((foundersPage.match(/class="episode"/g) || []).length, catalog.episodes.length);

@@ -18,8 +18,8 @@ or a second font set without Adam asking for it.
 | | Value |
 | --- | --- |
 | Feel | Black on white, one loud condensed headline, everything else plain |
-| Display face | Schmalfette Grotesk (Adobe Fonts), fallback Impact. Headline only |
-| Text face | TT Commons Pro (`tt-commons-pro`, Adobe Fonts), fallback Arial |
+| Display face | Anton (SIL OFL, self-hosted in assets/fonts), fallback Impact. Headline only |
+| Text face | Hanken Grotesk (SIL OFL, variable, self-hosted in assets/fonts), fallback Arial |
 | Colors | `#000` text, `#fff` page, `--muted` `#666`, `--line` `#e3e3e3`, surfaces `#f3f3f3` and `#eee`, dark controls `#111` |
 | Corners | Pills for inputs and the chat button, 4px for small tiles |
 

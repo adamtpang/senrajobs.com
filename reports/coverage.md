@@ -1,8 +1,8 @@
 # Public location coverage
 
-Observed 2026-12-01T03:00:57.179Z.
+Observed 2026-12-01T03:17:29.452Z.
 
-117 employers; 45 complete, 20 partial, 20 failed, 32 link-only. 30665 unique role URLs; 4157 Texas-location roles, 392 US-remote possibilities (Texas eligibility unconfirmed), 1096 unknown locations, 14293 stale/retained roles.
+117 employers; 47 complete, 20 partial, 18 failed, 32 link-only. 31826 unique role URLs; 4187 Texas-location roles, 392 US-remote possibilities (Texas eligibility unconfirmed), 982 unknown locations, 14042 stale/retained roles.
 
 This is not an exhaustive inventory of all Texas jobs. No headquarters-based location inference is used. Read data/coverage.json for source URLs, timestamps, pagination and detail limits.
 
@@ -76,7 +76,7 @@ This is not an exhaustive inventory of all Texas jobs. No headquarters-based loc
 | OnePay | complete | 31 | 0 | 30 | 0 | Public listing retrieved |
 | OpenAI | complete | 867 | 0 | 16 | 0 | Public listing retrieved |
 | Otter | partial | 26 | 2 | 0 | 0 | 26 indexed postings for Otter, selected by explicit Brand metadata or its official otter public board. Published employer labels are preserved. This does not establish every brand hiring channel or zero openings when no postings match. cssmerge: 339 (complete); atoms: 152 (complete); lab37: 25 (complete); otter: 23 (complete). 187 mirrors merged only when internal requisition, title, published locations and full normalized description agree. Other hiring channels and unassigned brands remain unverified. Failed or partial channels cannot invalidate older postings. |
-| Palo Alto Networks | failed | 0 | 0 | 0 | 0 | Roles removed after 14 days without a successful refresh. HTTP 429 |
+| Palo Alto Networks | complete | 1217 | 26 | 0 | 0 | Palo Alto Networks job site collected in full: 1217 of 1217 advertised roles over 13 pages. 0 invalid and 0 duplicate records excluded. |
 | Patagon | link-only | 0 | 0 | 0 | 0 | No verified careers URL or official domain in research |
 | PayPal | partial | 394 | 109 | 0 | 0 | Public Eightfold employee board partially collected: collected 375 unique rows against an advertised total of 384. 0 invalid and 9 duplicate records excluded. Contractor and other hiring channels are not part of this board. |
 | Picnic | partial | 48 | 3 | 0 | 0 | 48 indexed postings for Picnic, selected by explicit Brand metadata. Published employer labels are preserved. This does not establish every brand hiring channel or zero openings when no postings match. cssmerge: 339 (complete); atoms: 152 (complete); lab37: 25 (complete); otter: 23 (complete). 187 mirrors merged only when internal requisition, title, published locations and full normalized description agree. Other hiring channels and unassigned brands remain unverified. Failed or partial channels cannot invalidate older postings. |
@@ -104,7 +104,7 @@ This is not an exhaustive inventory of all Texas jobs. No headquarters-based loc
 | Sentient Jet | failed | 0 | 0 | 0 | 0 | This scoped source requires a fresh manual employer-assignment review; retaining prior verified roles with their original observation dates. Parent-wide discovery is disabled. |
 | Sequoia Capital | link-only | 0 | 0 | 0 | 0 | No supported ATS found during bounded official-site discovery |
 | Shopify | complete | 113 | 0 | 0 | 0 | Exhausted public page payload (role list): 113 unique listed roles; no independently advertised global total |
-| Snap | failed | 251 | 0 | 0 | 114 | HTTP 429 |
+| Snap | complete | 195 | 4 | 0 | 0 | Snap's official careers page index collected in full: 195 public roles. 0 invalid, 0 duplicate and 0 internal-only records excluded. |
 | SpaceX / Starlink | complete | 3149 | 1170 | 9 | 0 | Public listing retrieved |
 | Spotify | complete | 102 | 0 | 0 | 0 | Public listing retrieved; Public listing retrieved |
 | Take-Two Interactive | partial | 187 | 26 | 0 | 2 | Take-Two Interactive: 32 (complete); 2K: 81 (complete); Rockstar Games: 15 (complete); NaturalMotion: 6 (complete); Zynga: 39 (complete); Ghost Story Games: 4 (complete); Small Giant Games: 3 (complete); Nordeus: 11 (partial). 6 mirrored postings merged by employer job identity, title and location. These verified channels do not establish exhaustive subsidiary coverage. Gearbox's direct careers page is blocked; remaining studios and cross-channel mirrors require reconciliation. |
