@@ -3,68 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Underlined, a paperback of David Senra&rsquo;s guests · senrajobs.com</title>
-<meta name="description" content="The guests of David Senra's podcast, one quarter at a time, as paperbacks you can open, read and download. A fan concept, not affiliated with David Senra or Founders.">
+<title>David Senra, Guests, Q4 2026 · senrajobs.com</title>
+<meta name="description" content="The guests of David Senra's podcast from October to December 2026 so far, as a book you can open, read and download. A fan edition, not affiliated with David Senra or Founders.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://senrajobs.com/paperback">
-<meta property="og:title" content="Underlined, a paperback of David Senra&rsquo;s guests">
-<meta property="og:description" content="The guests of David Senra's podcast, one quarter at a time, as paperbacks you can open, read and download. A fan concept, not affiliated with David Senra or Founders.">
+<meta property="og:title" content="David Senra, Guests, Q4 2026">
+<meta property="og:description" content="The guests of David Senra's podcast from October to December 2026 so far, as a book you can open, read and download. A fan edition, not affiliated with David Senra or Founders.">
 <meta property="og:image" content="https://senrajobs.com/assets/paperback/issues/6/pages/page-01.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪜</text></svg>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-  :root { --muted:#666; --line:#e3e3e3; }
+  :root { --bg:#efede8; --ink:#111; --muted:rgba(17,17,17,.48); --faint:rgba(17,17,17,.16); --line:rgba(17,17,17,.12); }
   * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; background:#fff; color:#000; }
-  body { font:18px/1.45 "Hanken Grotesk",Arial,sans-serif; display:flex; flex-direction:column; min-height:100dvh; }
-  a { color:inherit; }
-  ::selection { background:#000; color:#fff; }
-  .bar { display:flex; align-items:center; gap:24px; min-height:64px; padding:8px 40px; border-bottom:1px solid var(--line); }
-  .bar-name { font:400 24px/1 Anton,Impact,sans-serif; text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
-  .bar a.back { margin-left:auto; color:var(--muted); font-size:15px; text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
-  .bar a.back:hover { color:#000; }
-  main { flex:1; display:grid; grid-template-columns:minmax(260px,380px) minmax(0,1fr); gap:24px; padding:40px; max-width:1440px; width:100%; margin:0 auto; }
-  h1 { font:400 clamp(56px,7vw,104px)/.86 Anton,Impact,sans-serif; margin:0; letter-spacing:-.01em; }
-  .lede { font-size:20px; margin:20px 0 0; }
-  .how { color:var(--muted); font-size:15px; margin:10px 0 0; }
-  .views { display:flex; gap:8px; margin-top:24px; flex-wrap:wrap; }
-  .views button { font:500 15px "Hanken Grotesk",Arial,sans-serif; min-height:44px; padding:0 18px; border:1px solid var(--line); background:#fff; color:#000; cursor:pointer; }
-  .views button[aria-pressed="true"] { border-color:#000; }
-  .views button:active { transform:scale(.97); }
-  .contents { margin:32px 0 0; padding:0; list-style:none; border-top:1px solid var(--line); font-size:15px; }
-  .contents li { padding:10px 0; border-bottom:1px solid var(--line); }
-  .contents span { color:var(--muted); display:block; font-size:13px; }
-  .fine { color:var(--muted); font-size:13px; margin-top:24px; }
-  #stage { position:relative; min-height:520px; cursor:grab; touch-action:none; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); }
+  body { font:15px/1.4 "Hanken Grotesk",Arial,sans-serif; display:grid; grid-template-rows:auto auto 1fr auto; min-height:100dvh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  ::selection { background:#111; color:#fff; }
+  .ui { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; }
+  .ui-btn { font:500 11px/1 "Hanken Grotesk",Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; background:none; border:0; color:var(--ink); padding:0; cursor:pointer; display:inline-flex; align-items:center; min-height:44px; gap:6px; }
+  .ui-btn:hover { opacity:.6; }
+  .ui-btn:focus-visible,.issues a:focus-visible { outline:1px solid var(--ink); outline-offset:4px; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:12px 28px; }
+  .top .home { font:400 20px/1 Anton,Impact,sans-serif; letter-spacing:.01em; text-transform:none; display:inline-flex; align-items:center; min-height:44px; }
+  .top .mid { color:var(--muted); }
+  .issues { display:flex; gap:44px; align-items:baseline; overflow-x:auto; scrollbar-width:none; padding:8px 50vw 4px; scroll-snap-type:x proximity; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .issues::-webkit-scrollbar { display:none; }
+  .issues a { flex:none; display:inline-flex; align-items:baseline; gap:8px; scroll-snap-align:center; color:var(--faint); transition:color .2s ease; padding:6px 0; }
+  .issues a:hover { color:var(--muted); }
+  .issues a[aria-current="page"] { color:var(--ink); }
+  .issues b { font:400 clamp(36px,5vw,64px)/1 Anton,Impact,sans-serif; letter-spacing:.005em; text-transform:uppercase; }
+  .issues small { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; }
+  #stage { position:relative; min-height:440px; cursor:grab; touch-action:none; }
   #stage:active { cursor:grabbing; }
   #stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
   #fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
   #fallback[hidden] { display:none; }
-  .fallback-open { border:0; padding:0; background:none; cursor:pointer; max-height:90%; max-width:80%; display:flex; }
-  .fallback-open img { width:100%; height:auto; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-  .actions .primary { font:500 16px "Hanken Grotesk",Arial,sans-serif; min-height:44px; padding:0 22px; border:0; border-radius:50px; background:#000; color:#fff; cursor:pointer; }
-  .actions .primary:hover { background:#333; } .actions .primary:active { transform:scale(.97); }
-  .actions .secondary { font:500 16px "Hanken Grotesk",Arial,sans-serif; min-height:44px; padding:0 22px; border:1px solid rgba(0,0,0,.2); border-radius:50px; display:inline-flex; align-items:center; text-decoration:none; color:#000; }
-  .actions .secondary:hover { border-color:#000; }
-  .issue { margin:28px 0 0; font-size:13px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
-  .issue + .contents { margin-top:10px; }
-  .issue-nav { margin-top:28px; border-top:1px solid var(--line); padding-top:12px; }
-  .issue-nav h2 { font-size:13px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:500; margin:0 0 8px; }
-  .issue-nav ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
-  .issue-nav a { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border:1px solid rgba(0,0,0,.2); border-radius:50px; text-decoration:none; font-size:15px; }
-  .issue-nav a:hover { border-color:#000; }
-  .issue-nav a[aria-current="page"] { background:#000; color:#fff; border-color:#000; }
-  .shelf { max-width:1440px; width:100%; margin:0 auto; padding:40px; }
-  .shelf-head { max-width:760px; }
-  .shelf-grid { list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:40px 28px; }
-  .shelf-grid a { display:block; text-decoration:none; color:#000; }
-  .shelf-grid img { display:block; width:100%; height:auto; box-shadow:0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.14); transition:transform 180ms ease-out; }
-  @media(hover:hover) { .shelf-grid a:hover img { transform:translateY(-4px); } }
-  @media(prefers-reduced-motion:reduce) { .shelf-grid img { transition:none; } .shelf-grid a:hover img { transform:none; } }
-  .shelf-grid b { display:block; margin-top:14px; font-size:18px; font-weight:500; }
-  .shelf-grid span { display:block; color:var(--muted); font-size:15px; }
-  @media(max-width:860px) { .shelf { padding:24px 16px 40px; } .shelf-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 16px; } }
+  .fallback-open { border:0; padding:0; background:none; cursor:pointer; height:82%; display:flex; }
+  .fallback-open img { height:100%; width:auto; box-shadow:0 24px 60px rgba(0,0,0,.25); }
+  .bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:6px 28px 14px; border-top:1px solid var(--line); }
+  .bottom .left { color:var(--muted); }
+  .bottom .right { display:flex; gap:28px; }
+  #details { position:fixed; right:28px; bottom:70px; width:min(340px,calc(100vw - 32px)); max-height:min(60vh,520px); overflow:auto; background:#fff; color:var(--ink); padding:20px 22px; box-shadow:0 18px 50px rgba(0,0,0,.14); z-index:5; }
+  #details[hidden] { display:none; }
+  #details h2 { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:500; margin:0 0 10px; color:var(--muted); }
+  #details ol { margin:0 0 16px; padding:0; list-style:none; font-size:15px; }
+  #details li { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-top:1px solid var(--line); }
+  #details li span { color:var(--muted); font-size:13px; white-space:nowrap; }
+  #details p { margin:0; font-size:13px; line-height:1.5; color:var(--muted); }
+  @media(max-width:760px) {
+    .top { padding:8px 16px; } .top .mid { display:none; }
+    .issues { gap:28px; padding:6px 50vw 2px; }
+    #stage { min-height:58vh; }
+    .bottom { flex-direction:column; align-items:stretch; gap:0; padding:4px 16px 10px; }
+    .bottom .right { justify-content:space-between; gap:12px; }
+    #details { right:16px; left:16px; width:auto; bottom:110px; }
+  }
   #reader { width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#f4f3f0; color:#000; }
   #reader::backdrop { background:rgba(0,0,0,.5); }
   #reader[open] { display:flex; flex-direction:column; }
@@ -105,25 +98,51 @@
     .reader-turn[data-turn="next"] { left:calc(50% + 12px); }
   }
   @media(prefers-reduced-motion:reduce) { .reader-leaf { transition:none; } }
-  #fallback img { max-height:90%; max-width:80%; box-shadow:0 18px 40px rgba(0,0,0,.18); }
-  @media(max-width:860px) {
-    .bar { padding:8px 16px; }
-    main { grid-template-columns:1fr; padding:24px 16px 40px; }
-    #stage { min-height:64vh; order:-1; }
-    h1 { font-size:clamp(48px,16vw,80px); }
-  }
+
 </style>
 <script data-posthog-fleet>(function(){if(!['senrajobs.com','www.senrajobs.com'].includes(location.hostname)||window.__posthogFleet)return;function load(){if(window.__posthogFleet)return;window.__posthogFleet=1;var s=document.createElement('script');s.async=true;s.src='https://us-assets.i.posthog.com/static/array.js';s.onload=function(){if(!window.posthog||!window.posthog.init)return;window.posthog.init('phc_FCpCP9mIsb9IcxpX0Qqi6FmJ48sVvscAYIrZmtRHIq4',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',capture_pageview:true,capture_pageleave:true,autocapture:false,disable_session_recording:true,disable_surveys:true,before_send:function(e){e.properties.site=location.hostname;for(var k of Object.keys(e.properties)){if(/referr|initial|utm_|gclid|fbclid|msclkid/.test(k))delete e.properties[k];}e.properties['\u0024current_url']=location.origin+location.pathname;return e;},loaded:function(p){p.register({site:location.hostname})}});};document.head.appendChild(s);}if(window.requestIdleCallback)requestIdleCallback(load,{timeout:4000});else addEventListener('load',function(){setTimeout(load,1500);});})();</script>
 </head>
 <body>
-<header class="bar"><a class="bar-name" href="/">senrajobs.com</a><a class="back" href="/">← Back to the guests</a></header>
-<main class="shelf">
-  <div class="shelf-head">
-    <h1>Underlined</h1>
-    <p class="lede">The guests of David Senra&rsquo;s podcast, one quarter at a time, as a paperback: their faces, their episodes, the companies they built, and where those companies are hiring. Open any issue to turn it, read it, or download it.</p>
-  </div>
-  <ol class="shelf-grid" reversed><li><a href="/paperback/6"><img src="/assets/paperback/issues/6/pages/page-01.jpg" alt="Cover of Underlined, No. 6, Q4 2026" width="900" height="1350" loading="lazy" decoding="async"><b>No. 6 &middot; Q4 2026</b><span>14 guests, in progress</span></a></li><li><a href="/paperback/5"><img src="/assets/paperback/issues/5/pages/page-01.jpg" alt="Cover of Underlined, No. 5, Q3 2026" width="900" height="1350" loading="lazy" decoding="async"><b>No. 5 &middot; Q3 2026</b><span>17 guests</span></a></li><li><a href="/paperback/4"><img src="/assets/paperback/issues/4/pages/page-01.jpg" alt="Cover of Underlined, No. 4, Q2 2026" width="900" height="1350" loading="lazy" decoding="async"><b>No. 4 &middot; Q2 2026</b><span>11 guests</span></a></li><li><a href="/paperback/3"><img src="/assets/paperback/issues/3/pages/page-01.jpg" alt="Cover of Underlined, No. 3, Q1 2026" width="900" height="1350" loading="lazy" decoding="async"><b>No. 3 &middot; Q1 2026</b><span>8 guests</span></a></li><li><a href="/paperback/2"><img src="/assets/paperback/issues/2/pages/page-01.jpg" alt="Cover of Underlined, No. 2, Q4 2025" width="900" height="1350" loading="lazy" decoding="async"><b>No. 2 &middot; Q4 2025</b><span>5 guests</span></a></li><li><a href="/paperback/1"><img src="/assets/paperback/issues/1/pages/page-01.jpg" alt="Cover of Underlined, No. 1, Q3 2025" width="900" height="1350" loading="lazy" decoding="async"><b>No. 1 &middot; Q3 2025</b><span>1 guest</span></a></li></ol>
-  <p class="fine">A fan concept made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or the guests. Portraits are the show&rsquo;s episode artwork, cropped. Open-role counts are as of 30 November 2026.</p>
+<header class="top">
+  <a class="home" href="/">senrajobs.com</a>
+  <span class="ui mid">[ David Senra &middot; Guests, by quarter ]</span>
+  <a class="ui-btn" href="/">[ Jobs ]</a>
+</header>
+<nav class="issues" aria-label="Issues"><a href="/paperback/1"><b>Q3 2025</b><small>(No. 1)</small></a><a href="/paperback/2"><b>Q4 2025</b><small>(No. 2)</small></a><a href="/paperback/3"><b>Q1 2026</b><small>(No. 3)</small></a><a href="/paperback/4"><b>Q2 2026</b><small>(No. 4)</small></a><a href="/paperback/5"><b>Q3 2026</b><small>(No. 5)</small></a><a href="/paperback/6" aria-current="page"><b>Q4 2026</b><small>(No. 6)</small></a></nav>
+<main id="stage" aria-label="A 3D model of David Senra, Guests, Q4 2026. Click to open it, drag to turn it." role="img" data-dir="/assets/paperback/issues/6" data-pages="21" data-thickness="0.474">
+  <div id="fallback" hidden><button type="button" class="fallback-open" data-open-reader aria-label="Open No. 6"><img src="/assets/paperback/issues/6/pages/page-01.jpg" alt="Cover of David Senra, Guests, Q4 2026" width="900" height="1350"></button></div>
 </main>
+<footer class="bottom">
+  <span class="ui left">[ No. 6 &middot; 14 guests &middot; in progress ]</span>
+  <span class="right">
+    <button type="button" class="ui-btn" data-open-reader>Open book [+]</button>
+    <a class="ui-btn" href="/assets/paperback/issues/6/david-senra-guests-no6-2026-q4.pdf" download>PDF [&darr;]</a>
+    <button type="button" class="ui-btn" id="details-toggle" aria-expanded="false" aria-controls="details">Details [+]</button>
+  </span>
+</footer>
+<aside id="details" hidden aria-label="About this issue">
+  <h2>No. 6 &middot; October to December 2026</h2>
+  <ol><li>Jeremy Stern<span>Oct 4</span></li><li>Ari Emanuel<span>Oct 7</span></li><li>Alexandr Wang<span>Oct 11</span></li><li>Ben Wilson<span>Oct 14</span></li><li>Kurt MacAlpine<span>Oct 18</span></li><li>Nik Storonsky<span>Oct 25</span></li><li>Kenn Ricci<span>Oct 28</span></li><li>Rafael Vivas<span>Nov 1</span></li><li>Scott Kupor<span>Nov 4</span></li><li>Nikesh Arora<span>Nov 8</span></li><li>Vlad Tenev<span>Nov 11</span></li><li>Michael Rubin<span>Nov 15</span></li><li>Jacob Hirshman<span>Nov 25</span></li><li>Carl Pei<span>Nov 29</span></li></ol>
+  <p>A fan edition made for senrajobs.com. Not affiliated with or endorsed by David Senra, Founders, or the guests. Portraits are the show&rsquo;s episode artwork, cropped. Open roles as of 30 November 2026.</p>
+</aside>
+<dialog id="reader" aria-label="David Senra, Guests, Q4 2026" data-dir="/assets/paperback/issues/6" data-pages="21">
+  <div class="reader-top">
+    <span class="reader-title">No. 6 &middot; Q4 2026</span>
+    <span class="reader-count" aria-live="polite"></span>
+    <a class="reader-dl" href="/assets/paperback/issues/6/david-senra-guests-no6-2026-q4.pdf" download>Download PDF</a>
+    <button type="button" class="reader-close" data-close aria-label="Close the book">Close</button>
+  </div>
+  <div class="reader-stage">
+    <button type="button" class="reader-turn" data-turn="prev" aria-label="Previous page">&larr;</button>
+    <div class="reader-book" data-edge="front">
+      <div class="reader-page" data-side="left"><img alt=""></div>
+      <div class="reader-page" data-side="right"><img alt=""></div>
+    </div>
+    <button type="button" class="reader-turn" data-turn="next" aria-label="Next page">&rarr;</button>
+  </div>
+  <p class="reader-hint">Arrow keys or tap the page to turn.</p>
+</dialog>
+<script type="module" src="/assets/paperback/reader.js"></script>
+<script type="module" src="/assets/paperback/paperback.js"></script>
 </body>
 </html>

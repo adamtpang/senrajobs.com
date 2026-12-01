@@ -106,3 +106,14 @@ single.addEventListener('change', () => {
   else { spread = Math.max(0, SPREADS.findIndex(([l, r]) => l === page || r === page)); }
   if (reader.open) render();
 });
+
+// Details panel and the issue row (both work without WebGL).
+const details = document.getElementById('details'), detailsToggle = document.getElementById('details-toggle');
+if (details && detailsToggle) {
+  const set = (open) => { details.hidden = !open; detailsToggle.setAttribute('aria-expanded', String(open)); detailsToggle.textContent = open ? 'Details [–]' : 'Details [+]'; };
+  detailsToggle.addEventListener('click', (e) => { e.stopPropagation(); set(details.hidden); });
+  document.addEventListener('click', (e) => { if (!details.hidden && !details.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !details.hidden) { set(false); detailsToggle.focus(); } });
+}
+const current = document.querySelector('.issues [aria-current="page"]');
+if (current) current.scrollIntoView({ block: 'nearest', inline: 'center' });
