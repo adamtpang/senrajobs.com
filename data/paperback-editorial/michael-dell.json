@@ -1,0 +1,20 @@
+{
+ "transcript": "9WSsLSq40Yw",
+ "headline": "Peel the onion, then beat IBM",
+ "dek": "Michael Dell, founder of Dell Technologies, on taking things apart, component costs and the naive confidence to take on IBM",
+ "exchanges": [
+  {
+   "q": "This is the biggest company in the world and this is their product… it’s just made of components from other companies… Did you have that thought?",
+   "a": "Yeah, absolutely. I mean, so it’s back to when you open the thing up, you look inside, what’s there? Well, there’s chips, right? … And there’s wires and there’s power supplies and disc drives and all these components. It’s like, well, where do those things come from?… And so you sort of peel the onion, you know, and you understand all the different elements. And you know, when I originally got the first IBM PC, you know, yeah, probably took it apart before I turned the thing on."
+  },
+  {
+   "q": "And you said, was I a little full of myself at 19? Sure, I was. I think you have to be to do anything important. Can you explain that mindset?",
+   "a": "I think it’s a combination of… you don’t know enough to know that maybe this won’t work. Okay, and confidence. But you know, you never sort of want to go over into the arrogant zone because that’s really, I think, a dangerous place to be."
+  }
+ ],
+ "pull": "How can you understand something if you don’t take it apart?",
+ "books": [
+  "Hardball",
+  "Becoming Steve Jobs"
+ ]
+}

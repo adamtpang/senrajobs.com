@@ -1,0 +1,28 @@
+{
+ "transcript": "Sr6n-9mzYnk",
+ "headline": "Kind, not nice",
+ "dek": "Evan Spiegel, co-founder of Snap, on refusing to sell, kind versus nice and why software has no moat",
+ "exchanges": [
+  {
+   "q": "…How the hell do you make that decision at 22, 23, 24?",
+   "a": "Well, I think we loved what we were doing. I mean, Bobby and I just loved working together. We loved making stuff. We saw a huge opportunity for the service. And fundamentally, the service was so different than what else was out there. And it was very clear that like we would have had to compromise on our vision and values if we sold the company."
+  },
+  {
+   "q": "How do you balance that? Like be kind but also honest if the quality of the work isn’t there?",
+   "a": "Well, I think there’s a big difference between kind and nice… When you’re being kind, it means you really want the best for somebody, right? And sometimes that means a tough conversation… Nice is about making people feel good, right? Kind is about wanting the best for them."
+  }
+ ],
+ "pull": "We learned very early on that there’s no moat in software.",
+ "books": [
+  "How to Turn Down a Billion Dollars",
+  {
+   "title": "Creativity, Inc.",
+   "said": "called Creativity"
+  },
+  {
+   "title": "The Nvidia Way",
+   "said": "Nvidia way"
+  },
+  "Fearless Genius"
+ ]
+}

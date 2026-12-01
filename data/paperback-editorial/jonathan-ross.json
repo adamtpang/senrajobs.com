@@ -1,0 +1,25 @@
+{
+ "transcript": "hwY4bfZN8E8",
+ "headline": "Make it faster, make it smarter",
+ "dek": "Jonathan Ross, founder of Groq, on inference speed, finding your own way to lead and hiring for negatives",
+ "exchanges": [
+  {
+   "q": "What is your description of leadership?",
+   "a": "The first principle of leadership is you have followers. Duh, right? It’s that simple. You’re not a leader unless you have followers. … And so with leadership, the mistake I often see with new founders is they’re like, “How do I be a leader?” And the problem is they don’t realize that there’s an infinite number of ways to be a leader. And so they go off and they listen to someone and they get all this advice and they try and execute on it. It’s not true to them."
+  },
+  {
+   "q": "Give me a couple more examples of what were the positives on that people spec.",
+   "a": "Poetic design. So poetry is semantic density. It’s when you say so much in so few words. … The opposite of return on luck would be squanders luck. The opposite of poetic design would be, you know, maximalist design, like just throw every feature in. … What you’re really hiring for is to avoid those negatives because if one person comes in with that negative, they’re bringing that into the whole team."
+  }
+ ],
+ "pull": "You can actually make a model smarter by making it faster.",
+ "books": [
+  "Turn the Ship Around",
+  "Shoe Dog",
+  "The NVIDIA Way",
+  {
+   "title": "Thinking, Fast and Slow",
+   "said": "thinking fast thinking slow"
+  }
+ ]
+}

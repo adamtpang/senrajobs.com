@@ -1,0 +1,20 @@
+{
+ "transcript": "76rR68ktQvo",
+ "headline": "Scarcity is the editor",
+ "dek": "David Heinemeier Hansson, co-founder of 37signals, on less software, building Basecamp in 380 hours and turning down VCs",
+ "exchanges": [
+  {
+   "q": "Rick Rubin’s idea was like this ruthless edit. … Like how do you think about that when you’re building products?",
+   "a": "Our initial spiel, our tagline was less software. … One of the reasons why it’s really good is it’s just less. … We built the entire first version on me having 10 hours per week, not per day, per week to build it. … We got it out in 380 hours. … And the first version was awesome because of that. Because it had such constraints."
+  },
+  {
+   "q": "What Bezos did for you and Jason was gave you the confidence to go for it. Can you explain that?",
+   "a": "We got a lot of interest and outreach from VCs. We counted 40-some at the time. … So, we didn’t actually want VCs. But, going back to this point about trusting yourself, I didn’t fully trust myself not to get tempted by a $20 million check, a $50 million check, whatever the number was at a time where my bank account said, “I don’t know, $8,000.”"
+  }
+ ],
+ "pull": "It still has to fit in the mind of a human.",
+ "books": [
+  "Getting Real",
+  "Rework"
+ ]
+}
