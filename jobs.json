@@ -1096399,5 +1096399,17 @@
   },
   "careersUrl": "https://job-boards.greenhouse.io/spacexglobal",
   "boardName": "SpaceX_Global"
+ },
+ "Instinct": {
+  "source": "research",
+  "sourceUrl": null,
+  "fetched": null,
+  "roles": [],
+  "coverage": {
+   "status": "link-only",
+   "listingStatus": "link-only",
+   "reason": "No verified careers URL or official domain in research",
+   "lastAttempt": "2026-12-02T15:27:23.376Z"
+  }
  }
 }
