@@ -1,5 +1,10 @@
 Sources: Apple Podcasts (iTunes lookup API for show id1836497887, feed feeds.megaphone.fm/david-senra), davidsenra.com/podcast, official company sites. Guest census reconciled 2026-10-28: 50 interviews, 49 distinct guests and one trailer; Michael Ovitz appears twice. Kenn Ricci is the latest published interview (2026-10-28). This verifies guest coverage, not exhaustive employer associations or job collection. Links marked (unverified) returned 403/404/406/429/timeout to an automated fetch (often bot protection, not necessarily a dead page).
 
+## Noah Shinn (episode: The $10B AI Assistant Challenging Meta, OpenAI, and xAI | Noah Shinn, Instinct, 2026-12-02, https://podcasts.apple.com/us/podcast/id1836497887?i=1000805221996)
+- Instinct: no public careers page found (checked 2026-12-02; https://instinct.com/careers and /jobs show "Page not found" and the official homepage links only blog, sign in, support email and legal pages. An Ashby board named "instinct" exists but lists no roles and nothing on instinct.com links to it, so it is not used.)
+
+Identity, episode date and title verified in the official feed (track 1000805221996) and https://www.davidsenra.com/episode/noah-shinn. The feed describes him as founder and CEO of Instinct, which he started about a year ago after working at Sierra (past employment, not listed).
+
 ## Carl Pei (episode: Taking On Apple & Building a Cult Following | Carl Pei, Nothing, 2026-11-29, https://podcasts.apple.com/us/podcast/id1836497887?i=1000804650228)
 - Nothing: https://join.nothing.tech/careers/ (co-founder and CEO; verified 2026-11-29, Nothing's own careers site lists 18 open roles on its own pages, not on a public job board this site can read, so it is link-only. The older careers.nothing.tech page embeds a Greenhouse board that no longer exists.)
 - OnePlus (co-founder, left in 2020): no careers page; the official site is support-only after its July 16, 2026 announcement (checked 2026-11-29 at https://www.oneplus.com/us/careers), skipped

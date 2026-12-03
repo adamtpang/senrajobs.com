@@ -43,6 +43,8 @@ for (const [slug, e] of Object.entries(editorial)) {
   if (!base) throw Error(`${slug}.json names a guest that is not in guests.json: ${e.guest}`);
   dated.push({ ...base, date: e.date, title: e.title || '', slug });
 }
+// A guest is printed once their words have been chosen and checked: no editorial file yet, no pages yet.
+for (let i = dated.length - 1; i >= 0; i--) if (!editorial[dated[i].slug]) { console.log(`not in the book yet (no editorial file): ${dated[i].name}`); dated.splice(i, 1); }
 for (const g of dated) g.display = editorial[g.slug]?.displayName || editorial[slugOf(g.name)]?.displayName || g.name;
 const quarterOf = (iso) => `${iso.slice(0, 4)}-Q${Math.floor((Number(iso.slice(5, 7)) - 1) / 3) + 1}`;
 const keys = [...new Set(dated.map((g) => quarterOf(g.date)))].sort();
