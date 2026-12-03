@@ -13,12 +13,30 @@
   }
  ],
  "pull": "I'm just the kind of person that has to write clearly to think clearly.",
- "books": [],
- "heard": {"not a fucking business": "not a business"},
+ "books": [
+  {
+   "title": "Zero to One",
+   "said": "0ero to1"
+  }
+ ],
+ "heard": {
+  "not a fucking business": "not a business"
+ },
  "stories": [
   {
    "title": "Laughed out of the room",
    "text": "I’m back in college before going back to Blackstone and I’m like, “Oh, I know how to use spreadsheets now, whatever.” And so I build a model, a memo, slides for this, like, solar project. And I go to New York and I go get in touch with a bunch of, like, project finance teams at these big banks and I go pitch them on my, you know, $30 million loan that I want to go build the solar array in Hawaii.… I present my model and my memo and they’re like, “Who is going to run this project? Like, where’s your team?” I was like, “I am. Like, I’m going to, what are you talking about? I’m going to just do it and I have everything figured out and here’s the memo.” And they’re like, “You’re going to go be an analyst at Blackstone.”… I got basically laughed out of the room by everybody, but I was dead serious."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "I want to bring up something you told me one time that you called the dad terminal. Can you say what the dad terminal is?",
+   "a": "Yeah. So … the Bloomberg terminal is obviously this like incredible technology that, you know, people in the finance industry use to ask questions and get information and think and analyze opportunities. And the dad terminal is my version of that, where I call up dad and we have conversations about business topics and strategic objectives and challenges that I'm facing. … It's the most fun thing ever because, you know, he has more context than anyone but my mom probably on me and what's going on in my brain."
+  },
+  {
+   "q": "You mentioned vertical integration a couple times. Why is that so important?",
+   "a": "It's only important if you're playing a cost focused game, right? Like it's not vertical integration because it's fun or because it's cool. It's because we're trying to compete on cost. The vertical integration is a great strategy to win on cost, right? Electricity is a commodity. The best form of commodity is the cheapest one. And if you're going to deliver that, you got to vertically integrate. So that's why we vertically integrate."
+  }
+ ],
+ "pull2": "I've tried to move to computer and all the good ideas go away."
 }

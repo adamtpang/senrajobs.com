@@ -115,7 +115,11 @@ for (const f of files) {
   const all = JSON.stringify(e);
   if (/—/.test(all)) problems.push('contains an em dash');
   if (!Array.isArray(e.exchanges) || e.exchanges.length !== 2) problems.push('needs exactly 2 exchanges');
-  (e.exchanges || []).forEach((x, i) => {
+  // more: two further exchanges for the second interview page, held to the same rules.
+  if (e.more && (!Array.isArray(e.more) || e.more.length !== 2)) problems.push('more needs exactly 2 exchanges');
+  const used = (e.exchanges || []).map((x) => words(x.a).slice(0, 8).join(' '));
+  for (const x of e.more || []) if (used.includes(words(x.a).slice(0, 8).join(' '))) problems.push('more repeats an exchange already used');
+  [...(e.exchanges || []), ...(e.more || [])].forEach((x, i) => {
     for (const k of ['q', 'a']) if (count(x[k]) > LIMITS[k]) problems.push(`exchange ${i + 1} ${k} is ${count(x[k])} words (max ${LIMITS[k]})`);
     // An optional lead-in in our own words, for a question that needs context: short, no quote marks.
     if (x.context && (count(x.context) > 12 || /["“”]/.test(x.context))) problems.push(`exchange ${i + 1} context must be our own words, max 12, no quote marks`);
@@ -138,6 +142,12 @@ for (const f of files) {
   else {
     if (count(e.pull) > LIMITS.pull) problems.push(`pull is ${count(e.pull)} words (max ${LIMITS.pull})`);
     if (!loc(e.pull).length) problems.push(`pull not found verbatim: "${e.pull}"`);
+  }
+  // pull2: a second short line of the guest's, set large on its own page.
+  if (e.pull2) {
+    if (count(e.pull2) > LIMITS.pull) problems.push(`pull2 is ${count(e.pull2)} words (max ${LIMITS.pull})`);
+    if (!loc(e.pull2).length) problems.push(`pull2 not found verbatim: "${e.pull2}"`);
+    if (words(e.pull2).join(' ') === words(e.pull || '').join(' ')) problems.push('pull2 repeats pull');
   }
   for (const b of e.books || []) {
     // A book is a title, or { title, said } when it is spoken differently from how it is printed.

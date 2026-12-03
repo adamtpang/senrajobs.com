@@ -21,5 +21,19 @@
    "text": "We surveyed our users through a third party anonymously.… We asked the question like, how do you feel about the time you spent… But then we also asked the opposite question. How much of your time did you regret afterwards?… On many of the big platforms people regretted almost 60% of the time they spent or more. And these were young people, you know. And what shocked me was before I saw that survey, I knew that these were insanely high engagement platforms, but I kind of mistakenly thought that they were there because they wanted to be there. I’m like, they’re probably enjoying it. Turns out when you ask them, they’re like, “No, I’m trapped. I feel horrible about the time I spent.”"
   }
  ],
- "heard": {"the time I spent": "the time I spend", "I was marveled at why": "I always marvel that why"}
+ "heard": {
+  "the time I spent": "the time I spend",
+  "I was marveled at why": "I always marvel that why"
+ },
+ "more": [
+  {
+   "q": "What would that look like? My partner Rob was running through Central Park this morning listening to Spotify. So, he was exercising while using your app.",
+   "a": "I'm a runner. I'm passionate about running and we see a lot of people running with Spotify and they make their own playlists. One of the things I want to be possible, that's going to be possible very soon, is that you go into Spotify, you just tell Spotify, … I want running playlist for like an 8 minute mile and I want it to be in my taste … And I want you to update it weekly. It's a pretty complicated task."
+  },
+  {
+   "q": "And so I think this is really important. So who does that for you?",
+   "a": "So I do a version of the same thing. … I have people who are long tenured but like huge disagreements with them. … When they talk back to me, they get upset with me, there are no consequences, right? But that takes, that comfort takes a long while to build. You can't expect someone to come in, especially if they come from corporate America, and expect them to like stand up to you because usually there are consequences. You just get fired."
+  }
+ ],
+ "pull2": "If you're going to have these principles, you kind of have to live with them."
 }

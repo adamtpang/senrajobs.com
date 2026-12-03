@@ -13,12 +13,37 @@
   }
  ],
  "pull": "I'm a low-level analyst and I have to prove myself.",
- "books": [{"title": "Return to the Little Kingdom", "said": "little kingdom"}, {"title": "The Nvidia Way", "said": "Nvidia Way"}, "The Merchant Bankers", "How to Make a Few Billion Dollars", "Hard Drive"],
- "heard": {"vision or greatness": "vision of greatness"},
+ "books": [
+  {
+   "title": "Return to the Little Kingdom",
+   "said": "little kingdom"
+  },
+  {
+   "title": "The Nvidia Way",
+   "said": "Nvidia Way"
+  },
+  "The Merchant Bankers",
+  "How to Make a Few Billion Dollars",
+  "Hard Drive"
+ ],
+ "heard": {
+  "vision or greatness": "vision of greatness"
+ },
  "stories": [
   {
    "title": "The only homeless Sequoia partner",
    "text": "I remember when I was made a partner at Sequoia, I was down to zero money. I actually, I have never said that to anybody, but there was a time in my first month where I became a partner that I was homeless. I slept in my car for a week. I showered at 3000 Sand Hill Road.… I went through a divorce when I was 30 years of age and I gave my ex-wife everything and I was living on my car allowance of $400 a month. So, I didn't have a home for a month. And so, for a week or so, I slept in my car. And then one of the other associates let me live with him for about 3 weeks.… So, I chuckled for a week that I was a partner at Sequoia and I was homeless."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "How do you build trust with the people that you want to invest in?",
+   "a": "It doesn't start with trust. It always starts with fear. We had the big bad venture guys who in their minds want to own their whole company. In fact, I love to tease founder when they ask me, how much do you want to own? I said, we… usually start being happy at about 100%. But we can go from there. And I do that on purpose to almost take the nervousness out of the room. The way you build trust is first to go in and explain to them we don't want to screw it up. It all starts with that."
+  },
+  {
+   "q": "Don't know how to run one. Don't like the one they have. Like what advice do you have for on this?",
+   "a": "Choose to architect your board the same way you architect your product. You know, a lot of people choose boards like they choose like to find a girl or a guy kind of in a bar. You know, she talked to me, let's go out Friday night. You know, he talked to me, let's go out. It's no more complicated than that. And then don't put any thought into it.… Be extremely careful, and it's not about the first term sheet."
+  }
+ ],
+ "pull2": "I'm a trusting soul by nature and I've never been screwed in business."
 }

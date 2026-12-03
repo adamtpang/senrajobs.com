@@ -14,12 +14,26 @@
  ],
  "pull": "I’ve spent probably more time reading books than I’ve spent doing any other activity in my life.",
  "books": [
-  { "title": "The Aeneid", "said": "Aeneid" }
+  {
+   "title": "The Aeneid",
+   "said": "Aeneid"
+  }
  ],
  "stories": [
   {
    "title": "Failing Spanish, choosing Russian",
    "text": "I did so badly in high school Spanish that I could not place out of the freshman year language requirement that my college had. So I knew they were going to make me take a language for a year, so I just decided to pick the kind of weirdest sounding thing that I could suffer through for two semesters. So I picked Russian. It ended up completely changing my life. I fell in love with it. It was my major. I decided to spend a year and a half of my four-year college experience living and studying in Russia."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "Why did you choose the angle of essentially comparing him to an emperor or a Caesar?",
+   "a": "He has this longstanding interest in the Romans and in Augustus in particular. Augustus was the first emperor of Rome and turned it from a republic into an empire.… When I looked into the Zuckerberg thing, this is actually a very, very longstanding interest of his going back to when he’s 15, 16, 17 years old.… One thing I realized when talking to him is that courses he took in Latin in high school, where they had to read and memorize verses from Virgil’s Aeneid, he still remembers now at the age of 42 and can recite them."
+  },
+  {
+   "q": "I don’t understand your approach, though. What I’m trying to get out of is how you think about your own work.",
+   "a": "I spent my whole previous life doing and thinking about things that had absolutely nothing to do with business or technology.… People in business and technology had somewhat recently become a lot of the most interesting, the most interdisciplinary, the most culturally central and salient figures in American life.… So maybe if you think about in the 1940s, who are those people? They’re physicists or they’re people who work in the national security bureaucracy. In the 1960s and ’70s, I think it’s probably musicians, filmmakers, and writers. You can go on and on. I think in the last 10 to 20 years, I think it’s clearly technologists and business people."
+  }
+ ],
+ "pull2": "I think I’m pretty good at writing, and it makes me pretty happy."
 }

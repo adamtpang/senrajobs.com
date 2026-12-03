@@ -13,11 +13,27 @@
   }
  ],
  "pull": "It’s always the data that you can’t see that kills you.",
- "books": [],
+ "books": [
+  {
+   "title": "The Wright Brothers",
+   "said": "the Wright brothers"
+  }
+ ],
  "stories": [
   {
    "title": "Late on every single delivery",
    "text": "There was a Stanford football game in which we lost a lot of trust, where we were late on every single delivery because we didn’t have enough drivers on the road.… This is the third month of our operations, September of 2013, where it was a Saturday. We had no ability to fulfill the orders that came in. We had no ability to even shut down the website. So, we couldn’t even, like, stop the floodgates.… That volume spiked pretty hard. We had no ability to turn it off and no ability to fulfill. So, we were late by at least an hour on every single delivery.… When you see that you can lose someone’s trust on one order, you realize that you got to earn it again the next day."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "You both share a love of jiu-jitsu. Have you found anything from your jiu-jitsu practice that, like, you brought back to your day job?",
+   "a": "Well, jiu-jitsu is a, is a fascinating activity. I mean, it is, it's like some version of physical chess.… It's almost like an exercise where there's so many opposites that you have to hold at the same time. The best jiu-jitsu athletes can both be extremely firm and strong yet at the same time extremely relaxed.… I think the other thing is just, you know, no different I think from frankly any craft, the willingness to just get 1% better every day."
+  },
+  {
+   "q": "You're doing customer support every day.… Say more about this.",
+   "a": "Well, why do you do this?… I can see the inbound, you know, of customers who write us, whether it's a consumer, a merchant, a dasher, an advertiser, and I can choose to ignore them, but those are freebies. I mean, like, how lucky am I to actually have a product in which people care enough, you know, even, I mean, usually they're not very positive emails, but I mean like, but they care enough to actually let me know, you know. I think the greatest killer of a business is usually silence."
+  }
+ ],
+ "pull2": "The number one job and the only religion at this company is to solve problems for customers."
 }

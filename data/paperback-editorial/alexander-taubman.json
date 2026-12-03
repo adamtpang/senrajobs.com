@@ -17,11 +17,24 @@
  "books": [
   "Cable Cowboy"
  ],
- "heard": {"great book that": "great quote that"},
+ "heard": {
+  "great book that": "great quote that"
+ },
  "stories": [
   {
    "title": "Twenty go-kart tracks",
    "text": "We did a funny thing where we ended up like, we built one of the largest go-kart track companies in America. We partnered with 20 different locally owned go-kart tracks and created a platform.… And we realized there’s some really great businesses out there that people don’t spend a lot of time thinking about. And what if we could bring the world-class technology expertise of some of the companies like Ramp and Cognition and the labs, and you could bring some of that type of world-class AI team to the Main Street American businesses and enterprises? And that was the idea."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "What about John Malone? Anything from him?",
+   "a": "Yeah, I mean, he was amazing. I was studying him at Oaktree, and actually we invested in a number of his stocks over the years. I think just creativity on structuring and creativity on financing and things like that… I read in \"Cable Cowboy\" that he was a very first principles thinker, which he would do, like ask why five times, get to the root cause. Like, he was a big root cause thinker, and that's something we try to also embody in our investment process, now capital allocation process. We want to always understand why is a business good business?"
+  },
+  {
+   "q": "So from that, the conversation you guys start having about this to, \"Shit, we're going to start the company,\" to it's founded is, what's the timeframe there?",
+   "a": "I think it was like nine months from the first conversation until we actually incorporated the company. I was still at Oaktree at the time, so we were spending a lot of time thinking about it, meeting some of the early engineers who ended up joining us. And I think the thing that got me really excited was when I started to talk about this idea with engineers… People were really excited to work on the project. I knew we could build an extraordinary team. Being able to build the right team at the right time to go and do this was a unique opportunity."
+  }
+ ],
+ "pull2": "I think feedback's a gift."
 }

@@ -15,6 +15,9 @@ const book = reader.querySelector('.reader-book');
 const left = reader.querySelector('[data-side="left"] img');
 const right = reader.querySelector('[data-side="right"] img');
 const counter = reader.querySelector('.reader-count');
+// The numbers shown are the ones printed in the book: the cover is not counted, so image 2 is page 1.
+const LAST = PAGES - 2;
+const label = (n) => (n === 1 ? 'Cover' : n === PAGES ? 'Back cover' : `Page ${n - 1}`);
 const prevButton = reader.querySelector('[data-turn="prev"]');
 const nextButton = reader.querySelector('[data-turn="next"]');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,14 +53,14 @@ function setText(holder, n) {
 }
 function setImg(img, n) {
   img.parentElement.hidden = !n;
-  if (n) { img.src = src(n); img.alt = n === 1 ? 'Front cover' : n === PAGES ? 'Back cover' : `Page ${n}`; }
+  if (n) { img.src = src(n); img.alt = n === 1 ? 'Front cover' : label(n); }
   if (TEXT) setText(img.parentElement, n);
 }
 function render() {
   if (single.matches) {
     book.classList.add('single');
     setImg(left, null); setImg(right, page);
-    counter.textContent = `Page ${page} of ${PAGES}`;
+    counter.textContent = page === 1 || page === PAGES ? label(page) : `${label(page)} of ${LAST}`;
     prevButton.disabled = page === 1; nextButton.disabled = page === PAGES;
     warm(page + 1); warm(page - 1);
   } else {
@@ -65,7 +68,7 @@ function render() {
     const [l, r] = SPREADS[spread];
     setImg(left, l); setImg(right, r);
     book.dataset.edge = l && r ? 'spread' : r ? 'front' : 'back';
-    counter.textContent = l && r ? `Pages ${l} and ${r} of ${PAGES}` : `Page ${l || r} of ${PAGES}`;
+    counter.textContent = l && r ? (r === PAGES ? `${label(l)} of ${LAST}` : `Pages ${l - 1} and ${r - 1} of ${LAST}`) : (l || r) === 1 || (l || r) === PAGES ? label(l || r) : `${label(l || r)} of ${LAST}`;
     prevButton.disabled = spread === 0; nextButton.disabled = spread === SPREADS.length - 1;
     for (const n of [...(SPREADS[spread + 1] || []), ...(SPREADS[spread - 1] || [])]) warm(n);
   }
@@ -138,7 +141,7 @@ book.addEventListener('click', (e) => {
 });
 let touchX = null;
 book.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-book.addEventListener('touchend', (e) => { if (touchX === null || reader.classList.contains('zoomed')) { touchX = null; return; } const dx = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(dx) > 40) { e.preventDefault(); turn(dx < 0 ? 1 : -1); } });
+book.addEventListener('touchend', (e) => { if (touchX === null || reader.classList.contains('zoomed')) { touchX = null; return; } const dx = e.changedTouches[0].clientX - touchX; touchX = null; if (!getSelection().isCollapsed) return; /* a drag that selected text is not a swipe */ if (Math.abs(dx) > 40) { e.preventDefault(); turn(dx < 0 ? 1 : -1); } });
 // Keep the same place when the layout switches between spreads and single pages.
 single.addEventListener('change', () => {
   if (single.matches) { const [l, r] = SPREADS[spread]; page = r || l; }

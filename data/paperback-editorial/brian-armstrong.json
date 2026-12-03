@@ -28,11 +28,24 @@
    "said": "PayPal Wars"
   }
  ],
- "heard": {"you’re just chasing": "you were chasing"},
+ "heard": {
+  "you’re just chasing": "you were chasing"
+ },
  "stories": [
   {
    "title": "The missing buy button",
    "text": "I thought we were making a wallet for payments on the internet, and so you could store Bitcoin, you could make Bitcoin payments. And this prototype went out and I remember like a couple hundred people signed up off of Reddit or something like that, but the app was not retaining users, right?… So I remember I emailed like three of these people who had signed up and I was like, “Hey, I built this app. Can I get on the phone with you?” And in the first few conversations, I was like, “I noticed you didn’t come back to the app.” And the guy was like, “Yeah, I mean the app was pretty cool, but like I just don’t have any Bitcoin.” And I remember something kind of clicked in my head and I was like, “Well, if there was, if I, if there was like a buy button in the app, would you have bought it here?”… And he’s like, “Yeah, probably.”"
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "When you're having these like very stressful times in your life based on work, what do you do to like decompress or to like take time away?",
+   "a": "I think it's a very important topic… So dealing with stress as a founder is actually a very important topic because you need to eventually, you can burn the candle at both ends for a period of years but eventually you'll burn out and you need to make it sustainable to have the impact you want to have over a period of many decades hopefully… and then have a routine around like sleep, exercise, and nutrition basically, and some form of like you can call it meditation or prayer, whatever you want."
+  },
+  {
+   "q": "Do you think you'll continue to start more companies?",
+   "a": "I do. Yeah. I mean, both within Coinbase, like there's lots of these product groups, and I think it's fun. Like, that's the most fun thing in the world is like is, is building companies that try to have positive impacts on the world, try to be useful, and I'm getting slowly better at it, you know, over the, over the decades hopefully, and learning a lot of painful lessons along the way. And so, yeah, I don't want to get distracted and have too many things. Each one of these is really difficult, but I do think over the coming decades, I'll hopefully I'll start more companies."
+  }
+ ],
+ "pull2": "I want to accelerate civilizational progress in the world."
 }

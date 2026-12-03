@@ -20,11 +20,27 @@
   },
   "Shoe Dog"
  ],
- "heard": {"just finishing the biography.": "just finishing the bio.", "who was an inventor": "who is an inventor", "there’s just this primary": "it was just this primary", "I realized I wish Tim": "I realized I wished Tim"},
+ "heard": {
+  "just finishing the biography.": "just finishing the bio.",
+  "who was an inventor": "who is an inventor",
+  "there’s just this primary": "it was just this primary",
+  "I realized I wish Tim": "I realized I wished Tim"
+ },
  "stories": [
   {
    "title": "Edison stays up with Faraday",
    "text": "One of my favorite stories of zeal is Thomas Edison. He’s 21 years old. He’s a telegraph operator, young, smart guy. Those are kind of like the programmers, tech guys of their age. And he’s reading this biography of Michael Faraday, who was an inventor from the generation before.… His roommate goes to bed. His roommate wakes up in the morning, and Edison is just finishing the biography. He stayed up all night reading this biography of Michael Faraday. Slams shut the biography, throws it on the table, and says, \"Faraday accomplished so much. I am already 21 years old. I might live to be 50. Can I accomplish as much as he did? I am going to hustle.\" That’s what he says, \"I’m going to hustle.\" I love that line. And so, he really felt this pain because he recognized someone who was like him, Faraday, who had accomplished so much more than he had. And so, he wanted to compete with him across the generations."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "Out of the conquerors, the dictators, the religious figures, the artists, the entrepreneurs, if you could only study one category of these people personally, what do you find most fascinating?",
+   "a": "Probably the conquerors. I just think that life is made of hierarchies. We're all competing in these different hierarchies, whether that is social, whether that is career, economic, athletic, artistic. People compete. That's what people do, and it forms these hierarchies. But the highest hierarchy, the one that kind of is at the top of everything else, is the hierarchy of violence, the people who can most effectively channel violence, and that's conquerors… I think those are the most interesting stories because that is the pinnacle of human achievement, is conquest."
+  },
+  {
+   "q": "Why do you think Edison and Musk, or Edison and Elon are similar?",
+   "a": "Well, their lives are just linked in really remarkable ways. Musk himself has pointed this out. He said, \"The car company is called Tesla, but in many ways, I'm more similar to Thomas Edison than I am to Nikola Tesla.\" Because he is a great inventor, but more than that, he's also a great industrialist. He's great at bringing products to market and making them successful. Their personalities are extremely similar. Their backgrounds are extremely similar."
+  }
+ ],
+ "pull2": "I would choose this life over again."
 }

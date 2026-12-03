@@ -97,14 +97,15 @@
   .reader-leaf > div { position:absolute; inset:0; backface-visibility:hidden; background:#fff; box-shadow:0 6px 24px rgba(0,0,0,.18); overflow:hidden; }
   .reader-leaf .leaf-back { transform:rotateY(180deg); }
   .reader-leaf img { display:block; width:100%; height:100%; object-fit:cover; }
+  .open-hint { min-height:0; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--faint); }
   .reader-hint .narrow { display:none; }
   .reader-hint { margin:0 0 14px; text-align:center; font-size:13px; color:var(--muted); padding:0 16px; }
   @media(max-width:760px) {
     .reader-top { gap:10px; padding:8px 12px; flex-wrap:wrap; }
     .reader-title { display:none; }
     .reader-count { margin-left:0; flex:1; }
-    .reader-stage { position:relative; gap:0; padding:12px 12px 64px; }
-    .reader-book.single { --h:min(calc(100dvh - 190px), calc((100vw - 24px) * 1.5)); }
+    .reader-stage { position:relative; gap:0; padding:8px 0 64px; }
+    .reader-book.single { --h:min(calc(100dvh - 176px), calc(100vw * 1.5)); }
     .reader-turn { position:absolute; bottom:10px; width:44px; height:44px; }
     .reader-turn[data-turn="prev"] { left:calc(50% - 56px); }
     .reader-turn[data-turn="next"] { left:calc(50% + 12px); }
@@ -134,14 +135,14 @@
   <nav class="issues" aria-label="Issues"><a href="/paperback/1"><b>Q3 2025</b><small>(No. 1)</small></a><a href="/paperback/2"><b>Q4 2025</b><small>(No. 2)</small></a><a href="/paperback/3" aria-current="page"><b>Q1 2026</b><small>(No. 3)</small></a><a href="/paperback/4"><b>Q2 2026</b><small>(No. 4)</small></a><a href="/paperback/5"><b>Q3 2026</b><small>(No. 5)</small></a><a href="/paperback/6"><b>Q4 2026</b><small>(No. 6)</small></a></nav>
   <a class="step next" href="/paperback/4" aria-label="Next issue" rel="next">&rarr;</a>
 </div>
-<main id="stage" aria-label="A 3D model of David Senra, Guests, Q1 2026. Click to open it, drag to turn it." role="img" data-dir="/assets/paperback/issues/3" data-pages="38" data-thickness="0.712">
+<main id="stage" aria-label="A 3D model of David Senra, Guests, Q1 2026. Click to open it, drag to turn it." role="img" data-dir="/assets/paperback/issues/3" data-pages="54" data-thickness="0.936">
   <div id="fallback" hidden><button type="button" class="fallback-open" data-open-reader aria-label="Open No. 3"><img src="/assets/paperback/issues/3/pages/page-01.jpg" alt="Cover of David Senra, Guests, Q1 2026" width="900" height="1350"></button></div>
 </main>
 <footer class="bottom">
-  <span class="ui left">No. 3 &middot; 8 guests</span>
+  <span class="ui left">No. 3 &middot; 8 guests &middot; <button type="button" class="ui-btn open-hint" data-open-reader>Open the book</button></span>
   <span class="ui fan">A fan edition. Not affiliated with David Senra.</span>
 </footer>
-<dialog id="reader" aria-label="David Senra, Guests, Q1 2026" data-dir="/assets/paperback/issues/3" data-pages="38">
+<dialog id="reader" aria-label="David Senra, Guests, Q1 2026" data-dir="/assets/paperback/issues/3" data-pages="54">
   <div class="reader-top">
     <span class="reader-title">No. 3 &middot; Q1 2026</span>
     <span class="reader-count" aria-live="polite"></span>
@@ -158,7 +159,7 @@
   </div>
   <p class="reader-hint"><span class="wide">Arrow keys or click the page to turn.</span><span class="narrow">Tap the page to zoom. Swipe or use the arrows to turn.</span></p>
 </dialog>
-<script type="module" src="/assets/paperback/reader.js?v=231e5ce72e21"></script>
-<script type="module" src="/assets/paperback/paperback.js?v=231e5ce72e21"></script>
+<script type="module" src="/assets/paperback/reader.js?v=17b44b389703"></script>
+<script type="module" src="/assets/paperback/paperback.js?v=17b44b389703"></script>
 </body>
 </html>

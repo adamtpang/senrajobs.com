@@ -16,11 +16,26 @@
  "books": [
   "The Hitchhiker's Guide to the Galaxy"
  ],
- "heard": {"initial creators,": "initially creators,", "punt down and ignore for now": "pin down and ignore for a second", "we learned how": "we learn how"},
+ "heard": {
+  "initial creators,": "initially creators,",
+  "punt down and ignore for now": "pin down and ignore for a second",
+  "we learned how": "we learn how"
+ },
  "stories": [
   {
    "title": "The creators had different problems",
    "text": "When we started testing the dubbing idea with a lot of initial creators, the message we are getting back from the creators is like, \"Great, I would love to get dubbing one day, but today I have different problems. My problems are: I want to post-produce and change the line that was recorded in the wrong way.\" Or, \"Before I record my video, I want to be able to narrate the script and see how it sounds.\" Or, \"Instead of me speaking over a video, could I just have AI speak over that? So before I even think about dubbing, can you give me that?\" And that for us, it was like, okay, before we can solve dubbing, let's solve the research component to generate speech and make it sound great. And on the product side, let's actually deliver for people to be able to just narrate content. So let's punt down and ignore for now the language shift."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "Did you know, when you were younger, that you wanted to be an entrepreneur?",
+   "a": "I would say I didn't know this was a path for a while… Taking the risk of starting something, it wasn't like a common conversation ever happening. I mean, I had the luck of having an incredible family that kind of gave me the opportunity to study abroad, and then that kind of opened your eyes, like, okay, now you can work with some of the great companies, and then when you work with those great companies, then you realize you can actually do things… So kind of step-by-step that opened the eyes of like, okay, maybe this is a path."
+  },
+  {
+   "q": "So, how different do you think, in the future, the way you run your organization can be than what it is today?",
+   "a": "I think the small-team approach will definitely be there across many of the companies that I believe will be created in the future… In a lot of the small teams that we have, even non-technical teams, we bring engineering talent to those teams. So, our talent team, our ops team, our legal team, all of that will have engineers who help both automate some of the work but also elevate everybody else in how they are using AI. I think that will be a bigger pattern in the future across the companies, too."
+  }
+ ],
+ "pull2": "AI is changing the world. We can build at the frontier of that change."
 }
