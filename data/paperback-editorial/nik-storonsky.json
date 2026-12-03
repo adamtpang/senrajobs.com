@@ -13,12 +13,27 @@
   }
  ],
  "pull": "Their ultimate goal is to protect their job.",
- "books": [],
- "heard": {"don’t really do bold": "don’t really need to do bold"},
+ "books": [
+  "Zero to One"
+ ],
+ "heard": {
+  "don’t really do bold": "don’t really need to do bold"
+ },
  "stories": [
   {
    "title": "Five years for one bank license",
    "text": "When we got several million customers and then we applied for banking license, the entity with zero customers is less risky compared to an entity with millions of customers.… For them, it’s much easier to give a license to a company with zero customers because maybe they will have zero customers in three, four, five years time, right? If you give a bank license to a company with five to ten million customers and something goes wrong, right, then regulator will be to be blamed.… Then we got a lot of customers and then we moved to bank license and then it became almost impossible because we were very, very large. I think in history of UK, it never happened before that a company with seven or eight million customers in UK applied for banking license.… It took us almost five years to get the bank license in UK."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "Explain how these teams are structured and, like, how your previous career as a trader influenced the way you're building and managing your company.",
+   "a": "I think what was useful as a trader was risk management and then like quantifying everything… because unfortunately in banks or in other organizations, a lot of things are evaluated based on their people's intuition, which in a lot of cases is simply wrong, right?… Metrics and KPIs that actually kills politics within an organization because everything is transparent, right? You as an individual contributor, you as a manager, do you achieve your metrics? Do you achieve your goal, right? Why you haven't achieved it? So it doesn't matter what you say. I mean, there are objective numbers."
+  },
+  {
+   "q": "I heard you spent nothing on marketing for the first like five or seven years?",
+   "a": "Yes, first seven years, it was completely organic. Plus COVID also hit. And 2021, I remember a company was six, seven years old, COVID hit and like our revenues went down, I think 70%. And back then, we were not in banking business… So it was very heavily related to or related with travel business. And then as COVID hit, travel business completely gone. So we had to survive."
+  }
+ ],
+ "pull2": "I need to be number one and then I'm extremely pissed off if I'm number two."
 }

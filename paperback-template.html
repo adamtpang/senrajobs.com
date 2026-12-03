@@ -97,14 +97,15 @@
   .reader-leaf > div { position:absolute; inset:0; backface-visibility:hidden; background:#fff; box-shadow:0 6px 24px rgba(0,0,0,.18); overflow:hidden; }
   .reader-leaf .leaf-back { transform:rotateY(180deg); }
   .reader-leaf img { display:block; width:100%; height:100%; object-fit:cover; }
+  .open-hint { min-height:0; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--faint); }
   .reader-hint .narrow { display:none; }
   .reader-hint { margin:0 0 14px; text-align:center; font-size:13px; color:var(--muted); padding:0 16px; }
   @media(max-width:760px) {
     .reader-top { gap:10px; padding:8px 12px; flex-wrap:wrap; }
     .reader-title { display:none; }
     .reader-count { margin-left:0; flex:1; }
-    .reader-stage { position:relative; gap:0; padding:12px 12px 64px; }
-    .reader-book.single { --h:min(calc(100dvh - 190px), calc((100vw - 24px) * 1.5)); }
+    .reader-stage { position:relative; gap:0; padding:8px 0 64px; }
+    .reader-book.single { --h:min(calc(100dvh - 176px), calc(100vw * 1.5)); }
     .reader-turn { position:absolute; bottom:10px; width:44px; height:44px; }
     .reader-turn[data-turn="prev"] { left:calc(50% - 56px); }
     .reader-turn[data-turn="next"] { left:calc(50% + 12px); }
@@ -138,7 +139,7 @@ __ANALYTICS__
   <div id="fallback" hidden><button type="button" class="fallback-open" data-open-reader aria-label="Open No. __N__"><img src="__COVER__" alt="Cover of David Senra, Guests, __QUARTER__" width="900" height="1350"></button></div>
 </main>
 <footer class="bottom">
-  <span class="ui left">No. __N__ &middot; __STATUS__</span>
+  <span class="ui left">No. __N__ &middot; __STATUS__ &middot; <button type="button" class="ui-btn open-hint" data-open-reader>Open the book</button></span>
   <span class="ui fan">A fan edition. Not affiliated with David Senra.</span>
 </footer>
 <dialog id="reader" aria-label="David Senra, Guests, __QUARTER__" data-dir="__DIR__" data-pages="__PAGES__">

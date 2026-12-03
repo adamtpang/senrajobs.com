@@ -14,12 +14,26 @@
  ],
  "pull": "You let the fight play out and the fans determine whether the fight is good or bad.",
  "books": [
-  { "title": "Arnold: The Education of a Bodybuilder", "said": "Arnold the education of a bodybuilder" }
+  {
+   "title": "Arnold: The Education of a Bodybuilder",
+   "said": "Arnold the education of a bodybuilder"
+  }
  ],
  "stories": [
   {
    "title": "Three letters and a wooden octagon",
    "text": "We bought the company for 2 million. We're doing five events a year. You know, in the beginning, the events are way more expensive. We don't have all the proper equipment. We don't know what the hell we're doing. So, events are costing us upward of 2 million bucks a pop times five, you know, times 5 years. It gets expensive. And we started building the roster of fighters, signing more guys, paying them more money. It got to the point where one night I was driving home and Lorenzo says, “I can't keep doing this. I can't keep putting this kind of money in, me and my brother.… Get out there and see what you can sell it for.”… All we bought when we bought the company was those three letters, UFC, an old wooden octagon, and some contracts that we have, that we had obligations to."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "How many different networks did you have to pitch till you got one to say yes to this show? And how did you get them to say yes?",
+   "a": "Well, we were pitching everybody. And at the time, I mean, everything in life is about timing. I think it was the Nashville Network had switched over to Spike TV, which was labeling itself as the network for men. And we're like, man, if we don't fit here, where do we fit? Right? So, we go in, we pitch these guys, they're not really interested, you know, what it's going to cost. So, we said, well, we'll pay for the whole thing. We'll pay for it. You just put it on your air. They like that idea better."
+  },
+  {
+   "q": "I could buy a DVD of a fight or I could see the best knockouts from this year or the best submissions. When did you have that idea?",
+   "a": "Right. So when the DVD business blew up, we started doing Ultimate Knockouts, ultimate submissions, and you know, those things sold like crazy back then. The DVD business, at the time that DVDs exploded, that's really when we started making some real money.… We did really well, but I would have murdered the DVD era. I would have killed it. I would have created more compilations."
+  }
+ ],
+ "pull2": "If that guy can do it, I can do it. That's how you should think."
 }

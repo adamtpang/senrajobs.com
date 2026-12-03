@@ -16,7 +16,10 @@
  "books": [
   "Man's Search for Meaning",
   "Shoe Dog",
-  { "title": "The Creative Act", "said": "the creative act" },
+  {
+   "title": "The Creative Act",
+   "said": "the creative act"
+  },
   "Meditations"
  ],
  "stories": [
@@ -24,5 +27,16 @@
    "title": "Asked to go to Washington",
    "text": "My father won the presidency and he said, \"I need you.\" He had never spent a night in Washington until his first night in the White House. And he didn't know anyone.… So, he really knew no one. He was going to a new city and he trusted my ability and Jared's ability. He trusted our judgment. He trusted our instincts. He trusted our intentions, the fact that we would be honest and truthful with him. And he asked us to go.… And I think both Jared and I in that moment, we looked at each other and we said, you know, we can stick our head in the sand and, like, continue on as we had planned in developing our own lives and businesses.… And I think we both knew, like, he's asking us for help, he's giving us an enormous opportunity to give back to a country we love so much. And even if it's a decades ahead of schedule, we should be so honored to do it."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "How long was that time period till you figured out what your next move was going to be?",
+   "a": "I knew I actually wanted to really like sit with it. So I took around six months where I really was, I was extremely proactive in saying no to all partners. People had ideas and I really wanted to just like be in the moment. I wanted to create and build a new life for my family here in Miami, which meant developing new routines and new habits, … And that was one of the greatest things I did because it allowed me to set up my life here really intentionally and build something, build a reality that I love living every single day."
+  },
+  {
+   "q": "So how do you take something that was a waste product and turn it into an asset or something that's actually usable?",
+   "a": "It had been done that way because it had always been done that way and there was no secondary market for any fruit or vegetable that didn't meet an exact specification in terms of size and color sometimes, even though the taste and the quality were in no way compromised. So there was just no market for it. So we said, well, that makes no sense at all and let's stimulate the demand side and create demand so that we could support these small and medium-sized farmers."
+  }
+ ],
+ "pull2": "There's nothing uglier than a beautiful nonfunctional space."
 }

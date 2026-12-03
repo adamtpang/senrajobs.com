@@ -176,7 +176,7 @@ function faceGrid(issue, width, height, gapX, nameH) {
     if (h <= height) { best = { cols, w }; break; }
   }
   const { w } = best;
-  return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.12in ${gapX}in;width:${width}in;">${issue.map((g) => `<div style="width:${w.toFixed(3)}in;">${portrait(g, '100%')}<div style="${SANS}font-size:${w > 1.4 ? 8 : 5.8}pt;line-height:1.25;margin-top:4pt;color:#111;text-align:center;">${esc(g.display)}</div></div>`).join('')}</div>`;
+  return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.12in ${gapX}in;width:${width}in;">${issue.map((g) => `<div style="width:${w.toFixed(3)}in;">${portrait(g, '100%')}<div style="${SANS}font-size:${w > 1.4 ? 8 : 6.2}pt;font-weight:500;line-height:1.2;margin-top:4pt;color:#000;text-align:center;">${tx(g.display)}</div></div>`).join('')}</div>`;
 }
 
 // Editorial type, after the Colossus Review: a serif display face in sentence case, a light grotesque for
@@ -184,7 +184,10 @@ function faceGrid(issue, width, height, gapX, nameH) {
 const SERIF = `font-family:'Source Serif 4',Georgia,serif;`;
 const KICK = `${SANS}font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;font-weight:500;`;
 const SMALL = `${SANS}font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#888;`;
-const quote = (s) => esc(s).replace(/'/g, '’').replace(/\.\.\./g, '…');
+// Printer's marks: curly quotes and apostrophes, a real ellipsis. Applied to every line of text we print.
+const typo = (s) => String(s ?? '').replace(/\.\.\./g, '…').replace(/(^|[\s(\[…“‘])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[…“])'/g, '$1‘').replace(/'/g, '’');
+const tx = (s) => esc(typo(s));
+const quote = tx;
 function guestSpread(g, number, folio) {
   const e = editorial[g.slug];
   const photo = `<section class="page verso" style="background:#fff;">
@@ -192,26 +195,54 @@ function guestSpread(g, number, folio) {
   <div style="position:absolute;top:0.92in;left:0;right:0;bottom:0;overflow:hidden;background:#fff;">${g.big ? `<img src="${g.big}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;">` : ''}</div>
   <div style="position:absolute;inset:0 0 0 auto;width:0.35in;background:linear-gradient(to left,rgba(0,0,0,.10),transparent);"></div>
 </section>`;
-  const exchanges = e ? e.exchanges.map((x) => `${x.context ? `<p style="${SERIF}font-style:italic;font-size:calc(8.6pt * var(--s, 1));line-height:1.4;color:#666;margin-bottom:4pt;text-align:left;text-indent:0;">${esc(x.context)}</p>` : ''}<p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
-      <p style="${SERIF}font-size:calc(10.2pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${esc(g.display.split(' ').at(-1))}</span>${quote(x.a)}</p>`) : [];
-  const books = e?.books?.length ? `<div style="${SMALL}margin-bottom:5pt;">Books that came up</div><div style="${SANS}font-size:8pt;line-height:1.5;font-weight:300;color:#222;">${e.books.map((b) => `<i style="${SERIF}font-weight:400;">${esc(typeof b === 'string' ? b : b.title)}</i>`).join(', ')}</div>` : '';
+  const second = !!(e?.more?.length && e.pull2);
+  const exchanges = e ? e.exchanges.map((x) => `${x.context ? `<p style="${SERIF}font-style:italic;font-size:calc(8.6pt * var(--s, 1));line-height:1.4;color:#666;margin-bottom:4pt;text-align:left;text-indent:0;">${tx(x.context)}</p>` : ''}<p style="${SERIF}font-size:calc(10.6pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
+      <p style="${SERIF}font-size:calc(10.6pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${tx(g.display.split(' ').at(-1))}</span>${quote(x.a)}</p>`) : [];
+  const books = e?.books?.length ? `<div style="${SMALL}margin-bottom:5pt;">Books that came up</div><div style="${SANS}font-size:8pt;line-height:1.5;font-weight:300;color:#222;">${e.books.map((b) => `<i style="${SERIF}font-weight:400;">${tx(typeof b === 'string' ? b : b.title)}</i>`).join(', ')}</div>` : '';
   const text = `<section class="page recto" style="background:#fff;">
   <div class="col" style="position:absolute;left:0.78in;right:0.62in;top:0.62in;bottom:0.5in;display:flex;flex-direction:column;">
     <div style="text-align:center;${KICK}">Interview &middot; No. ${number}</div>
-    <div style="text-align:center;${SERIF}font-size:${e && e.headline.length > 26 ? 28 : 33}pt;line-height:1.02;font-weight:500;font-variation-settings:'opsz' 60;letter-spacing:-.012em;margin-top:12pt;">${esc(e ? e.headline : g.name)}</div>
-    <div style="text-align:center;${SANS}font-size:10pt;line-height:1.42;font-weight:300;color:#333;margin:9pt .2in 0;">${esc(e ? e.dek : g.title)}</div>
-    <div style="text-align:center;${SERIF}font-style:italic;font-size:7.8pt;color:#555;margin-top:8pt;">From David Senra&rsquo;s conversation with ${esc(g.display)}</div>
+    <div style="text-align:center;${SERIF}font-size:${e && e.headline.length > 26 ? 28 : 33}pt;line-height:1.02;font-weight:500;font-variation-settings:'opsz' 60;letter-spacing:-.012em;margin-top:12pt;">${tx(e ? e.headline : g.name)}</div>
+    <div style="text-align:center;${SANS}font-size:10pt;line-height:1.42;font-weight:300;color:#333;margin:9pt .2in 0;">${tx(e ? e.dek : g.title)}</div>
+    <div style="text-align:center;${SERIF}font-style:italic;font-size:7.8pt;color:#555;margin-top:8pt;">From David Senra&rsquo;s conversation with ${tx(g.display)}</div>
     <div style="text-align:center;${SMALL}margin-top:5pt;">${esc(longDate(g.date))}</div>
     <div style="width:0.5in;border-top:1px solid #111;margin:auto auto 15pt;"></div>
     ${e ? `${exchanges[0]}
     <div style="margin:8pt 0 14pt;padding:12pt .2in;border-top:1px solid #111;border-bottom:1px solid #111;text-align:center;${SERIF}font-style:italic;font-size:calc(${e.pull.length > 70 ? 14.5 : 17}pt * var(--s, 1));line-height:1.22;font-variation-settings:'opsz' 40;">&ldquo;${quote(e.pull)}&rdquo;</div>
     ${exchanges[1]}
     <div style="${SANS}font-size:6.4pt;line-height:1.4;font-weight:300;color:#888;margin-top:2pt;margin-bottom:auto;">Excerpts lightly edited: filler words removed; cuts marked &hellip;</div>` : `<div style="margin-bottom:auto;"></div>`}
-    ${books ? `<div style="border-top:1px solid #dcdcdc;padding-top:8pt;flex:none;">${books}</div>` : ''}
+    ${books && !second ? `<div style="border-top:1px solid #dcdcdc;padding-top:8pt;flex:none;">${books}</div>` : ''}
   </div>
   <div class="folio" style="right:0.62in;bottom:0.28in;">${folio + 1}</div>
 </section>`;
-  return [photo, text];
+  if (!second) return [photo, text];
+  // Second spread: two more exchanges on the left, and one line of the guest's set large on black on the right.
+  const qa = (x) => `<p style="${SERIF}font-size:calc(11pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
+      <p style="${SERIF}font-size:calc(11pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${tx(g.display.split(' ').at(-1))}</span>${quote(x.a)}</p>`;
+  const more = `<section class="page verso" style="background:#fff;">
+  <div class="col" style="position:absolute;left:0.62in;right:0.78in;top:0.62in;bottom:0.5in;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;${KICK}"><span>${tx(g.display)}</span><span style="color:#888;">Interview, continued</span></div>
+    <div style="border-top:1px solid #111;margin:9pt 0 18pt;"></div>
+    ${qa(e.more[0])}
+    <div style="width:0.5in;border-top:1px solid #111;margin:10pt auto 16pt;"></div>
+    ${qa(e.more[1])}
+    <div style="${SANS}font-size:6.4pt;line-height:1.4;font-weight:300;color:#888;margin-top:2pt;margin-bottom:auto;">Excerpts lightly edited: filler words removed; cuts marked &hellip;</div>
+    ${books ? `<div style="border-top:1px solid #dcdcdc;padding-top:8pt;flex:none;">${books}</div>` : ''}
+  </div>
+  <div class="folio" style="left:0.62in;bottom:0.28in;">${folio + 2}</div>
+</section>`;
+  const len = e.pull2.length;
+  const line = `<section class="page recto" style="background:#0e0e0e;color:#fff;">
+  <div style="position:absolute;left:0.7in;right:0.7in;top:0.62in;${SMALL}color:rgba(255,255,255,.55);">${tx(g.display)}</div>
+  <div class="col" style="position:absolute;left:0.7in;right:0.7in;top:1.2in;bottom:1.2in;display:flex;flex-direction:column;justify-content:center;">
+    <div style="${SERIF}font-size:60pt;line-height:.6;height:26pt;color:rgba(255,255,255,.5);">&ldquo;</div>
+    <div style="${SERIF}font-size:calc(${len > 90 ? 27 : len > 60 ? 32 : len > 35 ? 38 : 46}pt * var(--s, 1));line-height:1.1;font-weight:500;letter-spacing:-.016em;font-variation-settings:'opsz' 60;hyphens:manual;-webkit-hyphens:manual;">${quote(e.pull2)}</div>
+    <div style="width:0.5in;border-top:1px solid rgba(255,255,255,.6);margin:22pt 0 0;"></div>
+  </div>
+  <div style="position:absolute;left:0.7in;right:0.7in;bottom:0.5in;${SERIF}font-style:italic;font-size:8.6pt;line-height:1.4;color:rgba(255,255,255,.7);">${tx(g.display)}, to David Senra, ${esc(longDate(g.date))}</div>
+  <div class="folio" style="right:0.62in;bottom:0.28in;color:rgba(255,255,255,.5);">${folio + 3}</div>
+</section>`;
+  return [photo, text, more, line];
 }
 
 // A story spread, after Humans of New York: one moment in the guest's own words. Left, the portrait filling the
@@ -221,17 +252,17 @@ function storySpread(g, story, folio) {
   const left = `<section class="page verso" style="background:#0e0e0e;color:#fff;">
   ${g.big ? `<img src="${g.big}" alt="" style="position:absolute;left:0;top:0;display:block;width:100%;height:auto;">` : ''}
   <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,14,14,0) 57%,rgba(14,14,14,.85) 70%,#0e0e0e 77%);"></div>
-  <div style="position:absolute;left:0.6in;right:0.6in;top:6.95in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${esc(g.display)}</div>
-  <div style="position:absolute;left:0.58in;right:0.6in;top:7.2in;${SERIF}font-size:${story.title.length > 30 ? 26 : 30}pt;line-height:1.04;font-weight:500;letter-spacing:-.014em;font-variation-settings:'opsz' 60;">${esc(story.title)}</div>
+  <div style="position:absolute;left:0.6in;right:0.6in;top:6.95in;${SMALL}color:rgba(255,255,255,.6);">A story &middot; ${tx(g.display)}</div>
+  <div style="position:absolute;left:0.58in;right:0.6in;top:7.2in;${SERIF}font-size:${story.title.length > 30 ? 26 : 30}pt;line-height:1.04;font-weight:500;letter-spacing:-.014em;font-variation-settings:'opsz' 60;">${tx(story.title)}</div>
   <div style="position:absolute;left:0.6in;right:0.6in;bottom:0.5in;${SERIF}font-style:italic;font-size:8.6pt;line-height:1.4;color:rgba(255,255,255,.7);">Told to David Senra, ${esc(longDate(g.date))}</div>
   <div class="folio" style="left:0.6in;bottom:0.28in;color:rgba(255,255,255,.5);">${folio}</div>
 </section>`;
   const right = `<section class="page recto" style="background:#fff;">
   <div class="col" style="position:absolute;left:0.78in;right:0.7in;top:0.7in;bottom:0.6in;display:flex;flex-direction:column;">
     <div style="margin-top:auto;${SERIF}font-size:54pt;line-height:.6;height:22pt;color:#111;">&ldquo;</div>
-    <p style="${SERIF}font-size:calc(13.4pt * var(--s, 1));line-height:1.5;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;letter-spacing:-.003em;">${quote(story.text)}</p>
+    <p style="${SERIF}font-size:calc(${((n) => n > 150 ? 15 : n > 125 ? 16 : n > 100 ? 17 : 18)(story.text.split(/\s+/).length)}pt * var(--s, 1));line-height:1.45;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;letter-spacing:-.003em;">${quote(story.text)}</p>
     <div style="width:0.5in;border-top:1px solid #111;margin:16pt 0 9pt;"></div>
-    <div style="${SMALL}color:#111;">${esc(g.display)}</div>
+    <div style="${SMALL}color:#111;">${tx(g.display)}</div>
     <div style="${SANS}font-size:6.4pt;line-height:1.4;font-weight:300;color:#888;margin-top:4pt;margin-bottom:auto;">In the guest&rsquo;s own words, lightly edited: filler words removed; cuts marked &hellip;</div>
   </div>
   <div class="folio" style="right:0.62in;bottom:0.28in;">${folio + 1}</div>
@@ -277,24 +308,25 @@ function issueHtml(key, number, portraits, big) {
   const first = 4;
   // Each guest takes a spread, plus one more per story; starts[i] is the guest's first page.
   const storiesOf = (g) => editorial[g.slug]?.stories || [];
-  const starts = []; { let p = first; for (const g of issue) { starts.push(p); p += 2 * (1 + storiesOf(g).length); } starts.push(p); }
+  const spreadsOf = (g) => { const e = editorial[g.slug]; return e?.more?.length && e.pull2 ? 2 : 1; };
+  const starts = []; { let p = first; for (const g of issue) { starts.push(p); p += spreadsOf(g) * 2 + 2 * storiesOf(g).length; } starts.push(p); }
   const small = issue.length > 12, rowPad = issue.length > 15 ? 2.4 : issue.length > 10 ? 3.2 : 4.6;
   pages.push(`<section class="page recto"><div class="block" style="top:0.95in;display:flex;flex-direction:column;">
   <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Contents</div>
   <div style="font-size:${small ? 8.8 : 9.6}pt;line-height:12pt;">
-    ${issue.map((g, i) => { const e = editorial[g.slug]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${esc(g.display)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${esc(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts[i]}</span></div>`; }).join('')}
+    ${issue.map((g, i) => { const e = editorial[g.slug]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${tx(g.display)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${tx(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts[i]}</span></div>`; }).join('')}
     <div style="display:grid;grid-template-columns:1fr auto;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>Books from this issue</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts.at(-1)}</span></div>
   </div>
   <p style="margin-top:auto;font-size:9pt;line-height:13.5pt;text-align:left;text-indent:0;color:#333;">${issue.length === 1 ? 'The guest' : `The ${issue.length} guests`} David Senra spoke with from ${span}, in their own words.</p>
 </div><div class="folio">3</div></section>`);
   // A spread per guest: portrait on the left (even page), the interview on the right.
-  issue.forEach((g, i) => { pages.push(...guestSpread(g, number, starts[i])); storiesOf(g).forEach((st, k) => pages.push(...storySpread(g, st, starts[i] + 2 * (k + 1)))); });
+  issue.forEach((g, i) => { pages.push(...guestSpread(g, number, starts[i])); storiesOf(g).forEach((st, k) => pages.push(...storySpread(g, st, starts[i] + 2 * (spreadsOf(g) + k)))); });
   // Books from this issue (verso, after the last spread): every title named in the quarter's episodes.
   const nf = starts.at(-1);
   const shelf = issue.map((g) => [g, editorial[g.slug]?.books || []]).filter(([, b]) => b.length);
-  pages.push(`<section class="page verso"><div class="rh">${head}</div><div class="col" style="position:absolute;left:1.4in;right:0.7in;top:1.1in;bottom:0.9in;display:flex;flex-direction:column;">
+  pages.push(`<section class="page verso"><div class="rh">${head}</div><div class="col" style="position:absolute;left:1.2in;right:0.7in;top:0.9in;bottom:0.8in;display:flex;flex-direction:column;">
   <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Books from this issue</div>
-  ${shelf.map(([g, b]) => `<div style="padding:calc(5pt * var(--s, 1)) 0;border-top:.5px solid var(--rule);"><div style="${SMALL}color:#111;margin-bottom:2pt;">${esc(g.display)}</div><div style="${SERIF}font-style:italic;font-size:calc(9.4pt * var(--s, 1));line-height:1.4;">${b.map((x) => esc(typeof x === 'string' ? x : x.title)).join(', ')}</div></div>`).join('')}
+  ${shelf.map(([g, b]) => `<div style="padding:calc(${shelf.length > 12 ? 3.4 : 5}pt * var(--s, 1)) 0;border-top:.5px solid var(--rule);"><div style="${SMALL}color:#111;margin-bottom:1.5pt;">${tx(g.display)}</div><div style="${SERIF}font-style:italic;font-size:calc(${shelf.length > 12 ? 8.6 : 9.4}pt * var(--s, 1));line-height:1.36;">${b.map((x) => tx(typeof x === 'string' ? x : x.title)).join(', ')}</div></div>`).join('')}
   <p style="text-indent:0;margin-top:10pt;font-size:7.4pt;line-height:11pt;color:var(--soft);text-align:left;">Titles named in the episodes, by either speaker.</p>
 </div><div class="folio">${nf}</div></section>`);
   // Back cover
@@ -303,7 +335,7 @@ function issueHtml(key, number, portraits, big) {
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;${EYEBROW}color:rgba(255,255,255,.55);">David Senra &middot; Guests &middot; ${quarter}</div>
     <div style="position:absolute;left:0.47in;bottom:0.4in;${SERIF}font-size:26pt;line-height:1;font-weight:500;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">In their own words</div>
   </div>
-  <div style="position:absolute;top:3.5in;left:0.5in;right:0.5in;${SERIF}font-size:${issue.length > 12 ? 11 : 13}pt;line-height:1.55;color:#111;">${issue.map((g) => esc(g.display)).join(' &middot; ')}</div>
+  <div style="position:absolute;top:3.5in;left:0.5in;right:0.5in;${SERIF}font-size:${issue.length > 12 ? 11 : 13}pt;line-height:1.55;color:#111;">${issue.map((g) => tx(g.display)).join(' &middot; ')}</div>
   <div style="position:absolute;bottom:0.5in;left:0.5in;right:0.5in;${SANS}font-size:7pt;line-height:10.5pt;color:rgba(0,0,0,.5);">Fan edition. Not affiliated with or endorsed by David Senra, Founders, or the guests.</div>
 </section>`);
   const spine = `<section id="spine" style="width:0.5in;height:9in;background:#fff;color:#111;position:relative;">
@@ -373,8 +405,8 @@ for (const [i, key] of keys.entries()) {
       let firstInNode = true;
       for (const m of node.data.matchAll(/\S+/g)) {
         range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
-        const r = range.getBoundingClientRect();
-        if (!r.width || !r.height) continue;
+        const r = range.getClientRects()[0];
+        if (!r || !r.width || !r.height) continue;
         const word = cs.textTransform === 'uppercase' ? m[0].toUpperCase() : m[0];
         const gap = cur ? r.left - cur.right : 0;
         if (cur && cur.size === size && Math.abs(r.top - cur.top) < 2 && gap > -1 && gap < size * 1.5) {

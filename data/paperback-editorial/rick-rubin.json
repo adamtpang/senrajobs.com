@@ -15,7 +15,10 @@
  "pull": "I'm a lazy workaholic.",
  "books": [
   "In the Studio",
-  { "title": "The Creative Act", "said": "Creative Act" },
+  {
+   "title": "The Creative Act",
+   "said": "Creative Act"
+  },
   "Decoded"
  ],
  "stories": [
@@ -23,5 +26,16 @@
    "title": "Johnny Cash in the living room",
    "text": "In Johnny Cash’s case,… I didn’t know that it was going to be an acoustic album, which it turned out to be. But that was something that through the process of recording, I learned the most interesting version of this to me is when he’s singing alone, which is really the demos in my living room, him singing me songs. That sounded better than when we went into the recording studio with musicians and played them with a band. It wasn’t as interesting. I didn’t know that in advance. That wasn’t a premeditated idea.… The man Johnny Cash could sing a funny song. The man in black probably wouldn’t sing a funny song. So the material that we picked was always through the eyes of what’s something that the man in black, the legendary mythological character, what would he sing? And those are the songs that we chose."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "…Like, you like that it’s done?",
+   "a": "I think so. I, I’ll say I like the moment of revelation. So, we’re working on something. It’s just okay. It’s boring. I’d probably rather not be there. That’s how it feels. But then something happens and it’s like magic. Like something appears.… It’s like something comes up in the process, is conjured in the process. That’s like a miracle. And that’s the thing that’s addictive.… That moment of discovery where it goes from nothing to something really good. And then the whole rest of the process after that is protecting that because it’s super delicate."
+  },
+  {
+   "q": "What would have to happen for you to basically disappear and to not, and to stop working with musicians, stop making podcasts?",
+   "a": "I think I would just keep making things for myself. You know, I give the example in the book of if you were to move into a house on the top of a mountain that no one could ever come and visit and you made that the place that you most wanted to spend your time and you really create, you curated it to your taste. That’s the job. It’s not about I’m making this to show off to someone else. I’m making this because I want to inhabit this. I make the music that I want to, I’m excited to listen to."
+  }
+ ],
+ "pull2": "It’s only a job because I’m committed to show up."
 }

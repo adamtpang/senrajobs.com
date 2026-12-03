@@ -13,11 +13,24 @@
   }
  ],
  "pull": "I want to give them more than what they pay for.",
- "books": ["The Luxury Strategy"],
+ "books": [
+  "The Luxury Strategy"
+ ],
  "stories": [
   {
    "title": "Keep the envelope, I want a job",
    "text": "So at 13, at my bar mitzvah, my mom’s first cousin, my second cousin, who was David Z, he owned shoe stores in the city, he offered me an envelope of cash because he knew that my parents were paying off for my bar mitzvah party with the money I was getting as gifts.… I was going to the bathroom during the party, and he offered me an envelope of cash, and I told him, “Keep the envelope. I want a job.” I was 13. And he was like, “Are you sure?” There was some money in that thing. So, I was like, “Yeah, no, I’m sure. I want a job.” And I started the next day. And I started working in the stockroom in a warehouse on Broadway, where David Z had a bunch of stores. And I worked there throughout the summer."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "Why put in Kith Treats? Where did that idea come from? You did it early. But where did that idea come from? Why even do that?",
+   "a": "When I expanded the Brooklyn space, I wanted to add an element of happiness where it would 100% undoubtedly be a happy bite of something. So you’d smile, right? And I wanted there to be another way for people to consume the brand for less than 10 bucks. That was the idea. And I knew that it would be a loss leader, or I thought it would be a loss leader.… I traveled to Club Med for vacation a bunch, and there in the cafeteria, there’s this very famous white chocolate bread.… I was like, “People need to smell this.”"
+  },
+  {
+   "q": "Why would it be important for you to be the fit model?",
+   "a": "No, it’s a great question because it actually creates efficiencies when we get a sample in and then I fit the product, and during the fitting, I make all the decisions that I need to make for that one product.… So I’m giving direction live during a fitting. And the team is all there, so I have 20 people at a fitting, and you have your materials team, you have your merchandisers, you have your designers, and then you have the VP of product there and some assistants, and there we’re making real decisions.… I think a lot of these brands cut corners."
+  }
+ ],
+ "pull2": "I was so fucking obsessed with footwear."
 }

@@ -13,11 +13,27 @@
   }
  ],
  "pull": "We are about to see the greatest boom in people starting smaller businesses that we have ever seen.",
- "books": ["The Beginning of Infinity", "The Intel Trinity", "The Little Kingdom", "Anna Karenina"],
+ "books": [
+  "The Beginning of Infinity",
+  "The Intel Trinity",
+  "The Little Kingdom",
+  "Anna Karenina"
+ ],
  "stories": [
   {
    "title": "First day, nothing to do",
    "text": "The first day was right after New Year's in 2016. And 12 of us or 11 of us showed up at Greg Brockman's apartment, you know, like 9:00, 9:30 on a Monday or Tuesday morning, something like that. Let's say it's January 4th. And everybody's there and it'd been this like big effort and everybody walks in with a lot of excitement. It feels like the first day of school, whatever. And then very quickly people like look around the room… Someone says, \"Okay, we should get a whiteboard.\" Greg, you know, gets someone to go off and find a whiteboard. Whiteboard comes. Look around again, you know, what are we supposed to do now? And you just feel the energy in the room collapse. And none of us know what to do.… It's like, \"Okay, we said we want to make AGI.\" Maybe we should write some papers. Okay, let's write some papers."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "So, wait, that was a personality trait of yours as a kid, that people told you that you couldn’t do something, like your initial response was resistance?",
+   "a": "Not resistance, but like, are you sure? Like, why not? Let’s try. Let’s see what happens. Maybe I can. Maybe we can. I was like a very optimistic kid. And also like the more something seemed impossible, like the more intrigued I was. The idea that we could invent a technology that would let us do everything else,… that always seemed like innately incredibly appealing to me. It’s like, I want that thing. I want to be able to do everything else."
+  },
+  {
+   "q": "What about some advice that Paul Graham… or some guidance or a direction he kind of pushed you in?",
+   "a": "This is like a meme for many YC founders where you would go see him for office hours and he would say, “You know what you should do.”… And sometimes the thing that came after that was great. Sometimes the thing that came after that was terrible.… I don’t even think I asked him before we launched ChatGPT like, “Hey, do you think we should launch this thing?” But I knew what he would say. I knew it was still early. I knew it was still embarrassing, and I knew the right thing was to like get it out and get it in front of people."
+  }
+ ],
+ "pull2": "I think startups are the coolest thing in the economy."
 }

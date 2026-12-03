@@ -16,11 +16,25 @@
  "books": [
   "The Hour of Fate"
  ],
- "heard": {"they're sending it away": "they're standing away", "lender to you if": "lender. So you, if"},
+ "heard": {
+  "they're sending it away": "they're standing away",
+  "lender to you if": "lender. So you, if"
+ },
  "stories": [
   {
    "title": "Passport held against my chest",
    "text": "I go over the border. People at the border were super, super nice.… They're really surprised because they see a dude in a suit and tie. They are not normally their customer base. They're like, you know, who are you? It's like, oh, I'm an American banker. I'm going to meetings.… And then next thing I know, a couple like plain clothes guys come up to me and they're like, kind of like, who are you? Like, and they start talking to me in Spanish.… They kind of like make me stand up against the wall and they're like, hold your passport against your chest. I hold my passport against my chest and, you know, they take pictures of me and then I see they're sending it away and I stand there for about 30 minutes and then the guy comes up to me, hands me his passport, shakes my hand, he says, welcome to Venezuela, sir. Get on the plane, make it to the meeting."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "How did you identify the opportunity much earlier than others?",
+   "a": "I've been working in financial services regulation for my entire career. It's something I love. I love understanding how and why financial systems work. And so ultimately, look, it was very clear going into the change in the administration that there was going to be a shift in this policy, because if you looked at the people who were appointed to these roles, they had made public comments stating that they believe that new banks were important to create innovation and drive down costs for consumers and drive down costs for businesses. … So we made the bet that we could move quickly and get a charter."
+  },
+  {
+   "q": "What else have you learned from working with Palmer?",
+   "a": "Well, when I first met Palmer, you know, one of the first things he said to me was, … his idea was to call the bank the real bank, right? And he says to me, he's like, \"I'm kind of a marketing genius.\" And he really is a marketing genius. Like the guy is just like, his messages resonate with people. And so I think that what one thing I've seen from him is that the ability to talk about what he is thinking and package it in a way that's really simple and really understandable, even though he's talking about really complicated stuff."
+  }
+ ],
+ "pull2": "The dollar is an amazing product."
 }

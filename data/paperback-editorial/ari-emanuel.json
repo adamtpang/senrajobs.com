@@ -16,7 +16,10 @@
  "books": [
   "Roll the Calls",
   "Life After Television",
-  { "title": "The Art of War", "said": "Art of War" },
+  {
+   "title": "The Art of War",
+   "said": "Art of War"
+  },
   "How to Make a Few Billion Dollars"
  ],
  "stories": [
@@ -24,5 +27,16 @@
    "title": "Dana wanted ten episodes",
    "text": "We’re going back and forth. And over WhatsApp, we’re negotiating deals. There was 8 episodes on ESPN, the rest behind the wall on ESPN Plus.… We get back to the office. We call Dana. You know, we’re all sweating bullets, you know, not healthy. And we say, “It’s 8 episodes.” Dana goes, “No, I’m not doing that.”… I love him so much, and he has pushed me so hard and made me better, Dana. I go, “What are you talking about?” He goes, “I’m not doing it unless we have 10.”… I had no move. No move. I get Kevin on the phone. I go crazy on him."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "What are you hearing in these phone calls?",
+   "a": "Well, one, I never heard what he said to clients. Like, his salesmanship and Ron Meyer's salesmanship and Bill Haber's salesmanship was far superior and backed up by everything they did: packaging movies, forcing studios to take them… Mike had this pitch, again, I don't have all the facts, that his ability to package was unprecedented for movies and television. And it was true. That's his genius and Ron Meyer's genius, this whole packaging thing that they created and the production business for stars and creating projects for them that they don't not only have to be an actor, they can be a producer."
+  },
+  {
+   "q": "Were you shocked when he said it starts with a 4?",
+   "a": "No, because I had a, because I had been involved with the company for 20 years. I knew where the network business is. I knew how much Fox needed it. I didn't know what was going to happen… So we're in that negotiation, and our biggest competitor was the Chinese, actually… I think Dana at one point turns to them and says, \"Please,\" he had an unbelievable relationship with me for 20 years. \"I want to be with a guy that knows the business and loves the business.\""
+  }
+ ],
+ "pull2": "The only way you learn is through failure and success."
 }

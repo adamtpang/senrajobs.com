@@ -14,7 +14,10 @@
  ],
  "pull": "Failure is so much more interesting than success because failure, you question it.",
  "books": [
-  { "title": "Poor Charlie’s Almanack", "said": "poor charlie's almanac" }
+  {
+   "title": "Poor Charlie’s Almanack",
+   "said": "poor charlie's almanac"
+  }
  ],
  "stories": [
   {
@@ -22,5 +25,18 @@
    "text": "The Lloyds Bank ran a system instead of going to a man sitting in a branch of the bank and borrowing from them. They had a sort of flying doctor who went around businesses. So he was a real business expert.… And when we were making a profit and everything was okay, I said to him, why did you lend it to us? Why did you go through the hoops to lend me that money, which was sort of a risky thing to do at a time of deep recession when they had to repossess so many houses? He said, oh well, I went home to my mother, my wife, and said, what do you think of a vacuum cleaner without a bag? And she said, brilliant, exactly what I want. And he said, I also saw that you had fought a five-year lawsuit in America, and I saw that you had determination. So, I was very lucky. It’s a real piece of luck."
   }
  ],
- "heard": {"Why did you go through the hoops to lend me that money, which was sort of a risky thing to do at a time of deep recession when they had to repossess": "Why did you get go through the hoops to lend me that money, which was so sort of risky thing to do at a time of deep recession when they repossess, had to repossess"}
+ "heard": {
+  "Why did you go through the hoops to lend me that money, which was sort of a risky thing to do at a time of deep recession when they had to repossess": "Why did you get go through the hoops to lend me that money, which was so sort of risky thing to do at a time of deep recession when they repossess, had to repossess"
+ },
+ "more": [
+  {
+   "q": "What were some of the most important lessons from the seven years when you were doing the Sea Truck?",
+   "a": "Oh, I think I learned everything from that. I learned how to manufacture, how to approach manufacturers and get them to make components, how to set up a factory, building the product, how to sell it overseas, how to find agents and distributors, all that sort of thing. And learn failures and successes with that, to learn that it's all about people, not appearances or how big their company was. It's finding the right sort of person with the right sort of enthusiasm."
+  },
+  {
+   "q": "…they go to graduate school and then they're almost 30 by the time they start working and you're like, no, hire the 18-year-old. You got to say more about this.",
+   "a": "Well, because, you know, they're enthusiastic. They've come to us because they want to do real work and they do real work. And just because they're not as experienced as graduates or someone in year four as opposed to year one doesn't mean to say they don't have just the same to offer or even something better to offer because they're even more naive. So it's, it worked really, really well."
+  }
+ ],
+ "pull2": "In fact, I don't really like pride."
 }

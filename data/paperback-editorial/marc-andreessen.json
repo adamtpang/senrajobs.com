@@ -14,14 +14,32 @@
  ],
  "pull": "I’ve just found people who dwell in the past get stuck in the past.",
  "books": [
-  { "title": "The Machiavellians", "said": "the Machavelians" },
+  {
+   "title": "The Machiavellians",
+   "said": "the Machavelians"
+  },
   "Liftoff"
  ],
- "heard": {"I pull it out and I ripped": "I pull it and I rip", "I’ve just found": "I’ve just I found"},
+ "heard": {
+  "I pull it out and I ripped": "I pull it and I rip",
+  "I’ve just found": "I’ve just I found",
+  "CD-ROM": "CDROM"
+ },
  "stories": [
   {
-   "title": "Saying yes to Jim Clark",
-   "text": "The crystallized memory is dinner of 12 of us at this famous Italian restaurant in Palo Alto. … I remember that dinner very precisely for two reasons. Number one is I was the only one of the dozen … to say yes. And then the other was it’s the first time in my life I drank red wine. And I didn’t know what to make of it. And so I kept sipping it, trying to figure out if I liked it or not. And I didn’t realize that I was getting completely hammered because I had no idea how to calibrate red wine. And so the true version of the story is, you know, I leave the dinner and I’m like, \"Wow, this is amazing.\" Like, you know, I’m going to say yes to this. We’re going to do this. And I go to my car in the parking garage … I pull it out and I ripped the entire front end of the car off. It’s like this screaming metal sound."
+   "title": "Tech support for the whole internet",
+   "text": "If you use Mosaic there was a, you know, submit a bug report or whatever, you have a question, submit it here, and that went to an email box, and that email box was me. And so I became tech support for the internet for like, you know, three years and got all the emails… We said if you want to use the browser commercially you need to email us to arrange terms… Tech support for the internet means you're tech support for everything… You press the button, the CD-ROM tray comes out, you put the disc in the thing. The problem is a lot of people thought that those were cup holders, right? So you press the button, the cup holder comes out, you put your cup of coffee down, and then, you know, 10 seconds later, the cup holder retracts back into the PC, spills your coffee all over the place."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "So when you started the firm 17 years ago, was your thesis exactly the same as it is today?",
+   "a": "So I'd say the core thesis is the same. The specifics have, you know, varied, have changed enormously… The core thesis was kind of the startup, the entrepreneur, you know, the founder is going to be the core, the core engine of progress in the world. And I think that, you know, I think that's more true than ever. In fact, when we started it was still controversial, the idea that a founder would run their own company."
+  },
+  {
+   "q": "But did you know the scale was changing at the time you founded the firm?",
+   "a": "We had pretty good idea… It was also around the time Apple was directly entering the cell phone market, which was another great example of this. Silicon Valley didn't used to make cell phones. The original cell phones weren't made by Silicon Valley. They were made by these like giant industrial companies like Sony and Nokia and whatever, and Motorola in Illinois or whatever, and then Silicon Valley would make the chips that go into them or the software. And of course Steve was like, yeah, no, screw that, we're just going to make the phone."
+  }
+ ],
+ "pull2": "It's shocking to me how few people actually give it a shot."
 }

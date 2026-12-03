@@ -21,5 +21,16 @@
    "title": "The creature that walked overnight",
    "text": "Back then I based my network architectures on biological, what’s called central pattern generators. So CPGs, they are the neural structures that create rhythmic movement for, you know, for walking, for your heartbeat.… And so I tried to recreate one of these for walking.… I hooked it up to physically simulated creatures, you know, very simple four-legged and then two-legged creatures.… And to my surprise it ended up working quite well. So overnight, I remember it’s quite rare that you have these Eureka moments, but I had this thing set up overnight and those computers were very slow back then. And then the next morning when I looked at the experiment, I literally had this two-legged creature walk over the screen fully physically simulated. You know, did a bit more research, you know, in that area and then realized this was going to work very well and thought I’d spin out a company to use these things as virtual stuntmen in movie scenes."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "Superhuman fighter pilot, but there's no pilot in there.",
+   "a": "No, it's an AI.… It's for beyond visual range. So the most advanced type of air combat. It's essentially chess in the sky. You have, you know, the planes, usually it's two versus two, quite far away from each other. These are fighter jets and they use radar.… You have to try to bleed off energy of missiles that are following you. You have to have a feeling for when you can re-engage. It's extremely complex. It's almost looks like ballet. It's quite beautiful to watch actually when you look at it at the tactical views."
+  },
+  {
+   "q": "But if somebody's in front of you, how do you actually know if they're good or not?",
+   "a": "So everyone I think has different methods. For me is I try to talk to them and I try to get a feeling for the person without a standard set of questions. I just try to find whether, out whether a person is effortless.… If they don't try to impress, if they, if you get a feeling they have deep knowledge of what they're talking about and at the same time they're still curious and have high agency. That's kind of the combination I look for."
+  }
+ ],
+ "pull2": "You either do something about it or you don't talk about it."
 }

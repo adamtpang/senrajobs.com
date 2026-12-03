@@ -27,5 +27,16 @@
    "title": "The GitHub call I let go",
    "text": "I remember getting a phone call from the CEO of GitHub basically saying, \"I need a bunch of GPUs. We’ve now gotten LLMs to be able to do code completion even though, you know, we’re part of Microsoft and everything. You know, we just can’t get GPUs. Could we use your chips, your LPUs?\" And I went to the team and I’m like, \"We got an opportunity. We can do this.\" … They’re like, \"No, it doesn’t work. There’s all these things that are in GPUs that we don’t have.\" And I’m like, \"Yeah, but none of those are important for LLMs.\" And they were looking at the wrong things. I let them convince me that we shouldn’t pursue it, even though in my bones I kind of knew that we should. … I had multiple lucky opportunities that I didn’t seize."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "Why don’t you have a driver’s license?",
+   "a": "Cuz I don’t feel the need to drive.… I don’t need to control driving. I want to control thinking. I want to focus. I want to be on my phone. I want to be doing something useful. And that’s been the case since I was, you know, 19 years old. And so, I’m happy to delegate things in a way that others are not. So, one of the things that’s different about my leadership is when I hire people, I hire very autonomous people who often go off and execute on their own. And they would be terrible in most corporate environments."
+  },
+  {
+   "q": "Why is telling people what to do unnatural to you?",
+   "a": "I work through questions.… Come up with a goal that was so simple that I could put it on a challenge coin and give it to everyone.… The fewer constraints that you give someone the more freedom they have to solve the problem and the more freedom they have to surprise you with the solution. So if you want to run a highly, highly creative and innovative organization, then what you really want to do is minimize the number of constraints, but you also have to give them the things that matter."
+  }
+ ],
+ "pull2": "I didn’t change my decisions, but it changed my leadership."
 }

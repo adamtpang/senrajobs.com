@@ -14,11 +14,25 @@
  ],
  "pull": "In fact, we declared last day of paper in the mine on June 30th.",
  "books": [],
- "heard": {"the final piece is,": "the final pieces,", "declared last day": "declared the last day"},
+ "heard": {
+  "the final piece is,": "the final pieces,",
+  "declared last day": "declared the last day"
+ },
  "stories": [
   {
    "title": "Retirement by mail to a mine",
    "text": "You want to retire. What you did prior to last year was you literally filled out paperwork, you put a fucking stamp on it, you mailed it by mail to your HR department. Okay, they did their stuff. They put a stamp on it. They mailed it to a payroll department, which is different by the way, in the federal government from the HR department. Payroll is a totally separate thing. And then the final piece is, they mail it literally to an underground mine in Boyers, Pennsylvania.… People go to work every day in an underground mine that used to be an actual working limestone mine. It was since turned into basically a storage facility, but you can't get in there without going through massive security. You can go down in the mine and there are literally people driving golf carts around… Literally we have individuals, 800 people in my retirement service organization who take that paper, they read the paper, they make a bunch of manual calculations."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "What was the job description?",
+   "a": "I had no idea.… And then we close the first fund.… So my very first like day on the job, they’re like, “Great, we made an investment in this company. Can you please call capital from our LPs to get the money?” So I didn’t even have an email yet. So I used my personal Gmail. So I send out this notice to like 50 different LPs. I’m like, “Great news. Like, wire me a million dollars basically because we need money for this thing.” And I immediately get an email back from one of our LPs who I won’t name who’s like, “Who the fuck are you?”"
+  },
+  {
+   "q": "So it sounds like at the beginning you were much more operational.",
+   "a": "I was like, you know, “What do you want me to do?” And they’re like, “Well, we’re going to invest and you’re going to do everything else.” And I have to admit, like, you know, my ego for a little while was kind of hurt. I was like, “OK, well, why can’t I, why can’t I also invest?”… I’m not a deep technologist like these guys are.… If you don’t understand databases, for example, you can hear 10 pitches about database companies. And unless you have that depth of knowledge, the answer is you have no fucking clue which one is the right one to invest in."
+  }
+ ],
+ "pull2": "If it turns out like I did something stupid, that’s fine. Like, fire me. I’m okay with that."
 }

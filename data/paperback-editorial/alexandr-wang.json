@@ -26,5 +26,18 @@
    "text": "My 19th birthday party, I was a freshman at MIT. It was in January.… There were like 10 of us, 12 of us, something like that. Almost all of whom were students at either Harvard or MIT. Most of us already knew each other from various math and science or computer science competitions. Some of the other people were Jeffrey Yan, who went on to start Hyperliquid.… Very successful. Scott Wu went on to start Cognition. Very successful. Another person there was Jesse Zhang, went on to start Decagon. Also quite successful.… Everyone was like incredibly talented."
   }
  ],
- "heard": {"all of whom were": "all of them were"}
+ "heard": {
+  "all of whom were": "all of them were"
+ },
+ "more": [
+  {
+   "q": "Did you have a relationship with Mark previously? Did you spend any time with him? Like, what's the background there?",
+   "a": "I had a friend who, this guy, Alex Schultz, who I've known actually for many, many years, from when Scale was maybe a year old, I met him in San Francisco… And he introduced me to Mark, I want to say in about, like, I think it was 2021 or 2022, to talk about AI because I think at that time Mark was getting a lot more interested in AI… My memory is that I think it took, like, one year to schedule that first meeting. Like, from the intro to the meeting being scheduled, I think it was, like, a full year."
+  },
+  {
+   "q": "He can explain this to you and you come around to that perspective in one phone call? Is this just like, \"Wait, wait, Mark, I got to think, this is so fucking crazy… I got to think about this for a few days\"?",
+   "a": "Many weeks of being like, \"This is insane. Is this even real? Does this make any sense? If it does make sense, like, how do I feel about it?\" The predominant emotion was more like, \"This is kind of insane.\"… And then as I thought more about like, \"Oh, I actually have to make a decision of whether or not I do this,\" that was in and of itself, there were like a lot of like conversations there with the people at Scale, with our investors… I mean, it's obviously like really hard to, like, let go of or give up your baby."
+  }
+ ],
+ "pull2": "I think Muse can give everyone the adulthood they dreamed of in childhood."
 }

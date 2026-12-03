@@ -15,14 +15,31 @@
  "pull": "He burns clean fuel and dirty fuel at the same time.",
  "books": [
   "The Book of Elon",
-  { "title": "The Fish That Ate the Whale", "said": "fish that ate the whale" },
+  {
+   "title": "The Fish That Ate the Whale",
+   "said": "fish that ate the whale"
+  },
   "Atlas Shrugged",
-  { "title": "A Mind at Play", "said": "a mind at play" }
+  {
+   "title": "A Mind at Play",
+   "said": "a mind at play"
+  }
  ],
  "stories": [
   {
    "title": "Elon's study before starting SpaceX",
    "text": "There's actually a great story that I think is a really replicatable tactic that's underrated, that I think people can really use actually, which is when he was considering starting SpaceX. So this is after he sort of had his, like, bad experience in Russia and he's thinking about entering the launch market. He doesn't just say, like, \"I'm starting a company.\" What he does is do, he calls it a feasibility study. So he pulls in a bunch of engineers that have worked on the great launch vehicles. He starts reading all the books, as you say, like devouring the entire shelf, talking to all the people that he can, and he sets up a series of meetings with these engineers who are experienced to basically vet the idea of how good could launch be. Let's start with first principles. Let's start with a clean sheet of paper and what's possible in this market."
   }
- ]
+ ],
+ "more": [
+  {
+   "q": "Does he go into detail how he finds truly excellent engineers?",
+   "a": "He looks for evidence of exceptional ability. He says he looks for people who've really solved a specific problem and he asks detailed questions about a hard technical problem that you've solved in the past. … He really biases towards hiring young unproven engineers and then giving them like a shocking amount of accountability and responsibility. And that's part of the benefit of the iteration rate at these companies is you can figure out who knows what works. You know, it's like at wartime how you get these like skip level promotions. You just find competent people and like give them more responsibility as fast as you can."
+  },
+  {
+   "q": "You just mentioned something I think is a huge like theme that runs throughout like his entire career, that he wants to control everything always. … Can you talk about like why that is so important?",
+   "a": "Well, he had a tough experience in the early days of Tesla. … He was the main investor and chairman, but he wasn't actually CEO. But he spent so much time like getting deeply involved in the product and like trying to drive a good outcome there that reached the bar that he had for his vision for electric cars that it just didn't really work in the long term … And so he talks about his like reluctance to step in as CEO of Tesla. He's like, \"If I didn't do that, the company would have died.\""
+  }
+ ],
+ "pull2": "That's what maximum effort really looks like."
 }
