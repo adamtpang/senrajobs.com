@@ -1048700,5 +1048700,280 @@
   },
   "careersUrl": "https://job-boards.greenhouse.io/spacexglobal",
   "boardName": "SpaceX_Global"
+ },
+ "Aescape": {
+  "source": "ashby:aescape",
+  "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+  "fetched": "2026-12-16T04:25:22.208Z",
+  "roles": [
+   {
+    "id": "536a0d6f-f32a-432f-a86b-a642f7d8f2eb",
+    "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+    "observedAt": "2026-12-16T04:25:22.208Z",
+    "sourceStatus": "current",
+    "locationSource": "ats",
+    "title": "Client Success Manager",
+    "url": "https://jobs.ashbyhq.com/aescape/536a0d6f-f32a-432f-a86b-a642f7d8f2eb",
+    "department": "Sales",
+    "workplace": "Hybrid",
+    "pay": null,
+    "payType": "Salary",
+    "publishedAt": "2026-12-15T20:44:01.569+00:00",
+    "employmentType": "FullTime",
+    "rawSecondaryLocations": [
+     {
+      "location": "Los Angeles",
+      "address": {
+       "postalAddress": {
+        "addressRegion": "California",
+        "addressCountry": "United States",
+        "addressLocality": "Los Angeles"
+       }
+      }
+     }
+    ],
+    "applicantLocationRequirements": [],
+    "location": "NYC/Metro Area",
+    "rawLocation": "NYC/Metro Area",
+    "secondaryLocations": [
+     "Los Angeles"
+    ],
+    "locations": [
+     {
+      "raw": "NYC/Metro Area",
+      "city": "New York",
+      "state": "New York",
+      "country": "United States",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+      "observedAt": "2026-12-16T04:25:22.208Z",
+      "source": "ats",
+      "confidence": "published"
+     },
+     {
+      "raw": "Los Angeles",
+      "city": "Los Angeles",
+      "state": "California",
+      "country": "United States",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+      "observedAt": "2026-12-16T04:25:22.208Z",
+      "source": "ats",
+      "confidence": "published"
+     }
+    ],
+    "locationStatus": "published",
+    "firstSeen": "2026-12-16T04:25:22.208Z"
+   },
+   {
+    "id": "efd7b0dc-40da-4d3c-8fa5-9bdb2426cf3b",
+    "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+    "observedAt": "2026-12-16T04:25:22.208Z",
+    "sourceStatus": "current",
+    "locationSource": "ats",
+    "title": "Commercial Marketing Manager (B2B)",
+    "url": "https://jobs.ashbyhq.com/aescape/efd7b0dc-40da-4d3c-8fa5-9bdb2426cf3b",
+    "department": "Sales",
+    "workplace": "Hybrid",
+    "pay": null,
+    "payType": "Salary",
+    "publishedAt": "2026-09-11T22:04:59.910+00:00",
+    "employmentType": "FullTime",
+    "rawSecondaryLocations": [],
+    "applicantLocationRequirements": [],
+    "location": "NYC/Metro Area",
+    "rawLocation": "NYC/Metro Area",
+    "secondaryLocations": [],
+    "locations": [
+     {
+      "raw": "NYC/Metro Area",
+      "city": "New York",
+      "state": "New York",
+      "country": "United States",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+      "observedAt": "2026-12-16T04:25:22.208Z",
+      "source": "ats",
+      "confidence": "published"
+     }
+    ],
+    "locationStatus": "published",
+    "firstSeen": "2026-12-16T04:25:22.208Z"
+   },
+   {
+    "id": "28f86607-2017-4a05-bc86-b196a0f34086",
+    "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+    "observedAt": "2026-12-16T04:25:22.208Z",
+    "sourceStatus": "current",
+    "locationSource": "ats",
+    "title": "Senior Backend Engineer (Booking Integrations, Contract)",
+    "url": "https://jobs.ashbyhq.com/aescape/28f86607-2017-4a05-bc86-b196a0f34086",
+    "department": "Software Engineering",
+    "workplace": "Remote",
+    "pay": null,
+    "payType": "Salary",
+    "publishedAt": "2026-10-16T20:00:49.823+00:00",
+    "employmentType": "Contract",
+    "rawSecondaryLocations": [],
+    "applicantLocationRequirements": [],
+    "location": "Fully Remote",
+    "rawLocation": "Fully Remote",
+    "secondaryLocations": [],
+    "locations": [
+     {
+      "raw": "Fully Remote",
+      "city": "",
+      "state": "",
+      "country": "United States",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+      "observedAt": "2026-12-16T04:25:22.208Z",
+      "source": "ats",
+      "confidence": "published"
+     }
+    ],
+    "locationStatus": "published",
+    "firstSeen": "2026-12-16T04:25:22.208Z"
+   },
+   {
+    "id": "38c99f3b-f908-4193-a58c-ed0ea637c179",
+    "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+    "observedAt": "2026-12-16T04:25:22.208Z",
+    "sourceStatus": "current",
+    "locationSource": "ats",
+    "title": "Senior Mechanical Engineer",
+    "url": "https://jobs.ashbyhq.com/aescape/38c99f3b-f908-4193-a58c-ed0ea637c179",
+    "department": "Hardware Engineering",
+    "workplace": "OnSite",
+    "pay": null,
+    "payType": "Salary",
+    "publishedAt": "2026-09-25T23:22:34.495+00:00",
+    "employmentType": "FullTime",
+    "rawSecondaryLocations": [
+     {
+      "location": "Boston",
+      "address": {
+       "postalAddress": {
+        "addressRegion": "Massachusetts",
+        "addressCountry": "United States",
+        "addressLocality": "Boston"
+       }
+      }
+     }
+    ],
+    "applicantLocationRequirements": [],
+    "location": "NYC/Metro Area",
+    "rawLocation": "NYC/Metro Area",
+    "secondaryLocations": [
+     "Boston"
+    ],
+    "locations": [
+     {
+      "raw": "NYC/Metro Area",
+      "city": "New York",
+      "state": "New York",
+      "country": "United States",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+      "observedAt": "2026-12-16T04:25:22.208Z",
+      "source": "ats",
+      "confidence": "published"
+     },
+     {
+      "raw": "Boston",
+      "city": "Boston",
+      "state": "Massachusetts",
+      "country": "United States",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+      "observedAt": "2026-12-16T04:25:22.208Z",
+      "source": "ats",
+      "confidence": "published"
+     }
+    ],
+    "locationStatus": "published",
+    "firstSeen": "2026-12-16T04:25:22.208Z"
+   },
+   {
+    "id": "11c3d27d-f00c-48ff-a0c6-75194029c411",
+    "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+    "observedAt": "2026-12-16T04:25:22.208Z",
+    "sourceStatus": "current",
+    "locationSource": "ats",
+    "title": "Principal Mechanical Engineer",
+    "url": "https://jobs.ashbyhq.com/aescape/11c3d27d-f00c-48ff-a0c6-75194029c411",
+    "department": "Hardware Engineering",
+    "workplace": "OnSite",
+    "pay": null,
+    "payType": "Salary",
+    "publishedAt": "2026-09-25T23:22:43.750+00:00",
+    "employmentType": "FullTime",
+    "rawSecondaryLocations": [
+     {
+      "location": "Boston",
+      "address": {
+       "postalAddress": {
+        "addressRegion": "Massachusetts",
+        "addressCountry": "United States",
+        "addressLocality": "Boston"
+       }
+      }
+     }
+    ],
+    "applicantLocationRequirements": [],
+    "location": "NYC/Metro Area",
+    "rawLocation": "NYC/Metro Area",
+    "secondaryLocations": [
+     "Boston"
+    ],
+    "locations": [
+     {
+      "raw": "NYC/Metro Area",
+      "city": "New York",
+      "state": "New York",
+      "country": "United States",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+      "observedAt": "2026-12-16T04:25:22.208Z",
+      "source": "ats",
+      "confidence": "published"
+     },
+     {
+      "raw": "Boston",
+      "city": "Boston",
+      "state": "Massachusetts",
+      "country": "United States",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/aescape?includeCompensation=true",
+      "observedAt": "2026-12-16T04:25:22.208Z",
+      "source": "ats",
+      "confidence": "published"
+     }
+    ],
+    "locationStatus": "published",
+    "firstSeen": "2026-12-16T04:25:22.208Z"
+   }
+  ],
+  "coverage": {
+   "status": "complete",
+   "listingStatus": "complete",
+   "reason": "",
+   "total": null,
+   "pages": 1,
+   "observedAt": "2026-12-16T04:25:22.208Z",
+   "retained": false,
+   "identityUrl": "https://jobs.ashbyhq.com/aescape",
+   "unknownLocations": 0,
+   "enrichment": {
+    "eligible": 0,
+    "attempted": 0,
+    "unattempted": 0,
+    "limitPerBoard": 75
+   }
+  },
+  "careersUrl": "https://jobs.ashbyhq.com/aescape"
+ },
+ "Quinn Emanuel": {
+  "fetched": null,
+  "roles": [],
+  "sourceUrl": "https://www.quinnemanuel.com/careers/recruiting/recruiting-contacts/",
+  "coverage": {
+   "status": "link-only",
+   "listingStatus": "link-only",
+   "reason": "No supported public ATS found on the official careers page",
+   "lastAttempt": "2026-12-16T04:25:22.114Z"
+  }
  }
 }

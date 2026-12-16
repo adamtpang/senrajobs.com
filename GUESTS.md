@@ -1,5 +1,11 @@
 Sources: Apple Podcasts (iTunes lookup API for show id1836497887, feed feeds.megaphone.fm/david-senra), davidsenra.com/podcast, official company sites. Guest census reconciled 2026-10-28: 50 interviews, 49 distinct guests and one trailer; Michael Ovitz appears twice. Kenn Ricci is the latest published interview (2026-10-28). This verifies guest coverage, not exhaustive employer associations or job collection. Links marked (unverified) returned 403/404/406/429/timeout to an automated fetch (often bot protection, not necessarily a dead page).
 
+## Alex Spiro (episode: The Problem Solver for Elon Musk, Jay-Z & Tom Brady | Alex Spiro, 2026-12-09, https://podcasts.apple.com/us/podcast/id1836497887?i=1000806527808)
+- Quinn Emanuel: https://www.quinnemanuel.com/careers/recruiting/recruiting-contacts/ (law firm, partner and not founder; verified 2026-12-15, the firm's own recruiting page links applications for students, judicial clerks and lateral associates; no public list of open roles was found, so it is link-only)
+- Aescape: https://jobs.ashbyhq.com/aescape (strategic advisor, not founder; verified 2026-12-15, the official https://www.aescape.com/careers page links this exact Ashby board, which returned 5 postings)
+
+Identity, episode date and title verified in the official feed (track 1000806527808) and https://www.davidsenra.com/episode/alex-spiro. The show notes describe him as a trial lawyer and partner at Quinn Emanuel who is working with Tom Brady on Aescape, a robotic massage company founded by Eric Litman; https://athletechnews.com/aescape-acquires-tom-brady-protocols/ reports his strategic advisor role. Outside board seats at other companies are not listed, because he does not run or build those companies.
+
 ## Noah Shinn (episode: The $10B AI Assistant Challenging Meta, OpenAI, and xAI | Noah Shinn, Instinct, 2026-12-02, https://podcasts.apple.com/us/podcast/id1836497887?i=1000805221996)
 - Instinct: no public careers page found (checked 2026-12-02; https://instinct.com/careers and /jobs show "Page not found" and the official homepage links only blog, sign in, support email and legal pages. An Ashby board named "instinct" exists but lists no roles and nothing on instinct.com links to it, so it is not used.)
 
