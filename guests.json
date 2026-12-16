@@ -1,5 +1,22 @@
 [
   {
+    "name": "Alex Spiro",
+    "episode": {
+      "title": "The Problem Solver for Elon Musk, Jay-Z & Tom Brady | Alex Spiro (2026-12-09)",
+      "url": "https://podcasts.apple.com/us/podcast/id1836497887?i=1000806527808"
+    },
+    "companies": [
+      {
+        "name": "Quinn Emanuel",
+        "careers": "https://www.quinnemanuel.com/careers/recruiting/recruiting-contacts/"
+      },
+      {
+        "name": "Aescape",
+        "careers": "https://jobs.ashbyhq.com/aescape"
+      }
+    ]
+  },
+  {
     "name": "Noah Shinn",
     "episode": {
       "title": "The $10B AI Assistant Challenging Meta, OpenAI, and xAI | Noah Shinn, Instinct (2026-12-02)",

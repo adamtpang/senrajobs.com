@@ -588,5 +588,15 @@
   "sector": "ai-software",
   "basis": "AI lab that makes Grok, combined with the X social platform.",
   "source": "GUESTS.md"
+ },
+ "Aescape": {
+  "sector": "hardware-energy-space",
+  "basis": "Maker of robotic massage tables that use AI.",
+  "source": "https://www.aescape.com"
+ },
+ "Quinn Emanuel": {
+  "sector": "unknown",
+  "basis": "Business litigation law firm, which fits none of the listed sectors.",
+  "source": "https://www.quinnemanuel.com"
  }
 }
