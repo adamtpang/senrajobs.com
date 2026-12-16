@@ -179,6 +179,9 @@ const html = fs.readFileSync("template.html", "utf8")
   .replace('__SECTOR_LINKS__', () => sectorPages.homeLinks)
   .replace('__SECTOR_OPTIONS__', () => SECTORS.map(([slug, label]) => `<option value="${esc(slug)}">${esc(label)}</option>`).join(''))
   .replaceAll("__GUESTS__", out.length).replaceAll("__COMPANIES__", companies).replaceAll("__UPDATED_ISO__", updatedIso).replaceAll("__UPDATED__", updated).replaceAll("__ROLES__", boardRoles.length.toLocaleString("en-US"))
+  // The first-screen line says "connected to guests", so it leaves out target companies that have no
+  // guest, and rounds down to a whole thousand so "N+" stays true.
+  .replaceAll("__GUEST_ROLES__", (Math.floor(boardRoles.filter(role => role.founders.length).length / 1000) * 1000).toLocaleString("en-US"))
   .replace("__JSONLD__", JSON.stringify(jsonld).replace(/</g, "\u003c"))
   .replace('__NO_SCRIPT__', companyRows.filter(c => c.careers).map(c => `<li><a href="${esc(c.careers)}" ${ext}>${esc(c.name)} careers ↗</a>${c.connections.map(connection=>` · <a href="${esc(connection.source)}" ${ext}>${esc(connection.label)}</a>`).join('')}</li>`).join(''))
   .replace("__LIST__", list);

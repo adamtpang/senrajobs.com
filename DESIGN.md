@@ -52,8 +52,9 @@ Weights: 400 for text, 500 for titles and names, 600 for emphasis inside a line.
 ## Layout
 
 - One column with 16px gutters on phones.
-- Home is the top bar, then the large site name, then the guest grid right away (Adam,
-  2026-11-29: "make sure the guests table is first right under the title"). The listing rule
+- Home is the top bar, then the large site name, one line saying what the site is, then the guest
+  grid right away (Adam, 2026-11-29: "make sure the guests table is first right under the title";
+  the line was added 2026-12-15). On phones a role search box sits between the two. The listing rule
   (companies that guests of the show founded, lead or helped build) lives in the page description,
   share card and About page.
 - Each guest tile shows the open-role count across that guest's current companies, computed at
