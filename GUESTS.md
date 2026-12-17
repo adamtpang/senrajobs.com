@@ -1,5 +1,11 @@
 Sources: Apple Podcasts (iTunes lookup API for show id1836497887, feed feeds.megaphone.fm/david-senra), davidsenra.com/podcast, official company sites. Guest census reconciled 2026-10-28: 50 interviews, 49 distinct guests and one trailer; Michael Ovitz appears twice. Kenn Ricci is the latest published interview (2026-10-28). This verifies guest coverage, not exhaustive employer associations or job collection. Links marked (unverified) returned 403/404/406/429/timeout to an automated fetch (often bot protection, not necessarily a dead page).
 
+## Karim Atiyeh (episode: Why Ambition & High Pain Tolerance Are Critical | Karim Atiyeh, Ramp, 2026-12-16, https://podcasts.apple.com/us/podcast/id1836497887?i=1000807853256)
+- Ramp: https://ramp.com/careers (co-founder; shared association with Eric Glyman, same board)
+- Paribus: acquired by Capital One (2016), skipped
+
+Identity, episode date and title verified in the official feed (track 1000807853256) and https://www.davidsenra.com/episode/karim-atiyeh. The feed says he co-founded Ramp with Eric Glyman after the two sold their first company, Paribus, to Capital One.
+
 ## Alex Spiro (episode: The Problem Solver for Elon Musk, Jay-Z & Tom Brady | Alex Spiro, 2026-12-09, https://podcasts.apple.com/us/podcast/id1836497887?i=1000806527808)
 - Quinn Emanuel: https://www.quinnemanuel.com/careers/recruiting/recruiting-contacts/ (law firm, partner and not founder; verified 2026-12-15, the firm's own recruiting page links applications for students, judicial clerks and lateral associates; no public list of open roles was found, so it is link-only)
 - Aescape: https://jobs.ashbyhq.com/aescape (strategic advisor, not founder; verified 2026-12-15, the official https://www.aescape.com/careers page links this exact Ashby board, which returned 5 postings)
