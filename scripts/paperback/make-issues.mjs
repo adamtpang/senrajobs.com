@@ -175,6 +175,7 @@ function faceGrid(issue, width, height, gapX, nameH) {
   for (let cols = 1; cols <= 8; cols++) {
     const w = Math.min((width - (cols - 1) * gapX) / cols, issue.length === 1 ? 2.7 : 1.7);
     const rows = Math.ceil(issue.length / cols), h = rows * (w / FRAME + nameH) + (rows - 1) * 0.12;
+    if (cols > 1 && cols < 8 && issue.length > cols && issue.length % cols === 1) continue; // no face alone on the last row
     if (h <= height) { best = { cols, w }; break; }
   }
   const w = Math.floor(best.w * 1000) / 1000; // rounded down: rounding up pushes a full row past the width and wraps it
@@ -209,7 +210,7 @@ function guestSpread(g, number, folio) {
     <div style="text-align:center;${SERIF}font-size:${e && e.headline.length > 26 ? 28 : 33}pt;line-height:1.02;font-weight:500;font-variation-settings:'opsz' 60;letter-spacing:-.012em;margin-top:12pt;">${tx(e ? e.headline : g.name)}</div>
     <div style="text-align:center;${SANS}font-size:10pt;line-height:1.42;font-weight:300;color:#333;margin:9pt .2in 0;">${tx(e ? e.dek : g.title)}</div>
     <div style="text-align:center;${SERIF}font-style:italic;font-size:7.8pt;color:#555;margin-top:8pt;">From David Senra&rsquo;s conversation with ${tx(g.display)}</div>
-    <div style="text-align:center;${SMALL}margin-top:5pt;">${esc(longDate(g.date))}</div>
+    <div style="text-align:center;${SMALL}margin:5pt 0 9pt;flex:none;">${esc(longDate(g.date))}</div>
     <div style="width:0.5in;border-top:1px solid #111;margin:auto auto 15pt;"></div>
     ${e ? `${exchanges[0]}
     <div style="margin:8pt 0 14pt;padding:12pt .2in;border-top:1px solid #111;border-bottom:1px solid #111;text-align:center;${SERIF}font-style:italic;font-size:calc(${e.pull.length > 70 ? 14.5 : 17}pt * var(--s, 1));line-height:1.22;font-variation-settings:'opsz' 40;">&ldquo;${quote(e.pull)}&rdquo;</div>
@@ -283,6 +284,8 @@ function issueHtml(key, number, portraits, big) {
   // The current quarter is an edition that runs through its latest episode.
   const last = issue.at(-1).date, through = inProgress ? `through ${Number(last.slice(8))} ${MONTHS[Number(last.slice(5, 7)) - 1]}` : '';
   const head = `David Senra &middot; ${quarter}`;
+  // A guest with two interviews in the quarter has two sections, but is one face and one name on the covers.
+  const people = issue.filter((g, i) => issue.findIndex((x) => x.name === g.name) === i), twice = (g) => issue.filter((x) => x.name === g.name).length > 1;
   const pages = [];
 
   // Cover: the top third black with the show's name set in the serif and the quarter; the lower two thirds
@@ -293,7 +296,7 @@ function issueHtml(key, number, portraits, big) {
     <div style="position:absolute;left:0.47in;bottom:0.66in;${SERIF}font-size:50pt;line-height:.98;font-weight:500;letter-spacing:-.018em;font-variation-settings:'opsz' 60;color:#fff;">David Senra</div>
     <div style="position:absolute;left:0.5in;bottom:0.34in;${SERIF}font-style:italic;font-size:11pt;color:rgba(255,255,255,.75);">Guests, ${span}. A fan edition.</div>
   </div>
-  <div style="position:absolute;top:3.3in;bottom:0.8in;left:0.5in;right:0.5in;display:flex;align-items:center;justify-content:center;">${faceGrid(issue, 5.0, 4.9, 0.1, 0.17)}</div>
+  <div style="position:absolute;top:3.3in;bottom:0.8in;left:0.5in;right:0.5in;display:flex;align-items:center;justify-content:center;">${faceGrid(people, 5.0, 4.9, 0.1, 0.17)}</div>
   <div style="position:absolute;bottom:0.42in;left:0.5in;right:0.5in;display:flex;justify-content:space-between;${EYEBROW}font-size:7pt;font-weight:600;color:#111;"><span>A fan edition</span><span>Not affiliated with or endorsed by David Senra</span></div>
 </section>`);
   // Page 1, title (recto)
@@ -318,10 +321,10 @@ function issueHtml(key, number, portraits, big) {
   pages.push(`<section class="page recto"><div class="block" style="top:0.95in;display:flex;flex-direction:column;">
   <div style="${EYEBROW}color:var(--soft);margin-bottom:12pt;">Contents</div>
   <div style="font-size:${small ? 8.8 : 9.6}pt;line-height:12pt;">
-    ${issue.map((g, i) => { const e = editorial[g.slug]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${tx(g.display)}${e && !small ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${tx(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts[i]}</span></div>`; }).join('')}
+    ${issue.map((g, i) => { const e = editorial[g.slug]; return `<div style="display:grid;grid-template-columns:1fr auto;gap:6pt;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);align-items:baseline;"><span>${tx(g.display)}${e && (!small || twice(g)) ? `<span style="color:var(--soft);font-style:italic;"> &middot; ${tx(e.headline)}</span>` : ''}</span><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts[i]}</span></div>`; }).join('')}
     <div style="display:grid;grid-template-columns:1fr auto;padding:${rowPad}pt 0;border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule);"><i>Books from this issue</i><span style="color:var(--soft);font-variant-numeric:oldstyle-nums;">${starts.at(-1)}</span></div>
   </div>
-  <p style="margin-top:auto;font-size:9pt;line-height:13.5pt;text-align:left;text-indent:0;color:#333;">${issue.length === 1 ? 'The guest' : `The ${issue.length} guests`} David Senra spoke with from ${span}, in their own words.</p>
+  <p style="margin-top:auto;font-size:9pt;line-height:13.5pt;text-align:left;text-indent:0;color:#333;">${people.length === 1 ? 'The guest' : `The ${people.length} guests`} David Senra spoke with from ${span}, in their own words.</p>
 </div><div class="folio">3</div></section>`);
   // A spread per guest: portrait on the left (even page), the interview on the right.
   issue.forEach((g, i) => { pages.push(...guestSpread(g, number, starts[i])); storiesOf(g).forEach((st, k) => pages.push(...storySpread(g, st, starts[i] + 2 * (spreadsOf(g) + k)))); });
@@ -339,7 +342,7 @@ function issueHtml(key, number, portraits, big) {
     <div style="position:absolute;top:0.42in;left:0.5in;right:0.5in;${EYEBROW}color:rgba(255,255,255,.55);">David Senra &middot; Guests &middot; ${quarter}</div>
     <div style="position:absolute;left:0.47in;bottom:0.4in;${SERIF}font-size:26pt;line-height:1;font-weight:500;letter-spacing:-.015em;font-variation-settings:'opsz' 60;">In their own words</div>
   </div>
-  <div style="position:absolute;top:3.5in;left:0.5in;right:0.5in;${SERIF}font-size:${issue.length > 12 ? 11 : 13}pt;line-height:1.55;color:#111;">${issue.map((g) => tx(g.display)).join(' &middot; ')}</div>
+  <div style="position:absolute;top:3.5in;left:0.5in;right:0.5in;${SERIF}font-size:${people.length > 12 ? 11 : 13}pt;line-height:1.55;color:#111;">${people.map((g) => tx(g.display)).join(' &middot; ')}</div>
   <div style="position:absolute;bottom:0.5in;left:0.5in;right:0.5in;${SANS}font-size:7pt;line-height:10.5pt;color:rgba(0,0,0,.5);">Fan edition. Not affiliated with or endorsed by David Senra, Founders, or the guests.</div>
 </section>`);
   const spine = `<section id="spine" style="width:0.5in;height:9in;background:#fff;color:#111;position:relative;">
@@ -352,7 +355,7 @@ function issueHtml(key, number, portraits, big) {
   // Interior: white paper, black text, grey for secondary lines.
   const paperColours = ':root { --paper:#fff; --ink:#111; --soft:#6b6b6b; --faint:#9a9a9a; --gold:#111; --note:#444; --rule:#dedede; }';
   const html = `${styleHead.replace(/<title>[^<]*<\/title>/, `<title>David Senra, Guests, ${quarter}</title>`).replace('</style>', `${paperColours}\n@media print { #spine { display: none !important; } }\n</style>`)}<body>\n${pages.join('\n')}\n${spine}\n</body>\n</html>\n`;
-  return { html, meta: { number, quarter, key, span, inProgress, through: inProgress ? last : '', guests: issue.map((g) => ({ name: g.name, date: g.date })), pages: pages.length } };
+  return { html, meta: { number, quarter, key, span, inProgress, through: inProgress ? last : '', guests: people.map((g) => ({ name: g.name, date: g.date })), pages: pages.length } };
 }
 
 // Render each issue: check the layout, print the PDF, save page images and the spine.

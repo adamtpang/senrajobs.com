@@ -1,0 +1,45 @@
+{
+ "guest": "David Heinemeier Hansson",
+ "date": "2026-12-13",
+ "title": "The Future of Software & The Power Of One Person",
+ "transcript": "dhh-tobi",
+ "heard": {
+  "Basecamp": "base camp",
+  "Tobi": "Toby"
+ },
+ "headline": "Zeroed out and happy",
+ "dek": "David Heinemeier Hansson, creator of Ruby on Rails, in conversation with Tobi Lütke, on 20-hour days, starting from scratch and why software is bad",
+ "exchanges": [
+  {
+   "context": "On what he would have done without AI",
+   "q": "You would have just stepped back from Basecamp and everything else? What do you think would have happened?",
+   "a": "I felt like I was on the, I'm getting to be done with this.… I mean, I always liked computers. I was going to play with them even if we didn't get AI.… I am working harder now than I have ever worked in my entire career, yet also had more fun than at any point that I've played with computers in the last 40 years."
+  },
+  {
+   "context": "On China, after a trip there",
+   "q": "Why do you think the software is shitty?",
+   "a": "Because I think to Tobi's point that like in the old world, pre-AI. There was a small number of people who had the skills, the eye, the patience to sweat a checkout field.… It just requires a density of talent that America and maybe a little bit of Canada monopolized."
+  }
+ ],
+ "pull": "Why is not everything amazing? Why is not everything instant? Why is not everything beautiful?",
+ "books": [],
+ "stories": [
+  {
+   "title": "The three-year numbers",
+   "text": "I was asked to sit down and make a business case for some investment stuff on this gaming thing I was working on. And I was like, how can we extrapolate the three years out for the numbers they want to see? And the guy literally sat me down. You don't understand. It's all bullshit. They know it's bullshit. We know it's bullshit. Write the bullshit. And I was like, what? What do you mean? I don't know. I don't want to do that."
+  }
+ ],
+ "more": [
+  {
+   "context": "He used to work 40 hours a week",
+   "q": "What are you now?",
+   "a": "Whatever 16 hour day guy in a lot of ways.… I've done 20 hour days where I think like, what is that? Who is that? That doesn't apply to my own self-image, but that's the magic of this moment.… When you reset the playing field, you get to choose a new character. And that character can be very different from the last character."
+  },
+  {
+   "context": "On staying small, and the limit it puts on your impact",
+   "q": "Do you still feel that's true today?",
+   "a": "I think it's an open question, but it's certainly less true. We've just gotten way more productive tools.… I always think about, okay, I'm zeroed out. I'm starting from scratch tomorrow. What are the tools I want in my belt? What are the influences that I want in my head? Because I got to do it again."
+  }
+ ],
+ "pull2": "I feel like this moment has been handpicked for me."
+}
