@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-17T20:36:41.851Z",
+  "generatedAt": "2026-12-17T20:46:00.222Z",
   "counts": {
     "employers": 120,
-    "roles": 31328,
+    "roles": 31323,
     "texasRoles": 4371,
-    "usRemotePossibilities": 381,
-    "unknownLocations": 283,
-    "staleRoles": 15868,
-    "complete": 48,
+    "usRemotePossibilities": 373,
+    "unknownLocations": 294,
+    "staleRoles": 14235,
+    "complete": 51,
     "partial": 19,
-    "failed": 19,
+    "failed": 16,
     "link-only": 34
   },
   "scope": "Employers associated with guests and explicitly labeled episode subjects. The legacy founders field names connected interview guests, not necessarily company founders; connections identifies indirect episode-subject links. Complete means the supported public listing was retrieved at observation time, not that every company hiring channel is covered. Unpublished or inaccessible jobs are excluded.",
@@ -2865,21 +2865,31 @@
           "association": "Meta (chief AI officer, not founder)",
           "careersUrl": "https://www.metacareers.com/",
           "source": "local:meta-rendered",
-          "sourceUrl": "https://www.metacareers.com/",
-          "observedAt": "2026-12-07T17:08:01.342Z",
-          "lastAttempt": "2026-12-17T17:44:54.634Z",
-          "status": "failed",
-          "reason": "No supported public ATS found on the official careers page",
-          "listingStatus": "failed",
-          "retained": true
+          "sourceUrl": "https://www.metacareers.com/jobsearch/",
+          "observedAt": "2026-12-17T20:45:40.322Z",
+          "lastAttempt": "2026-12-17T20:45:40.322Z",
+          "status": "complete",
+          "listingStatus": "complete",
+          "reason": "All 1433 jobs in the careers search data collected in one page load by the local browser run. Pay is carried over from earlier detail reads of the same role, not re-read.",
+          "total": 1433,
+          "pages": 1,
+          "pageReceipts": [
+            {
+              "url": "https://www.metacareers.com/jobsearch/",
+              "page": 1,
+              "total": 1433,
+              "rows": 1433
+            }
+          ],
+          "retained": false
         }
       ],
-      "status": "failed",
-      "roles": 1422,
+      "status": "complete",
+      "roles": 1433,
       "texasRoles": 159,
-      "usRemotePossibilities": 48,
-      "unknownLocations": 9,
-      "staleRoles": 1422
+      "usRemotePossibilities": 39,
+      "unknownLocations": 19,
+      "staleRoles": 0
     },
     {
       "company": "Michael & Susan Dell Foundation",
@@ -4172,20 +4182,30 @@
           "careersUrl": "https://revolutpeople.com/quantum-light/public/careers",
           "source": "local:quantumlight-rendered",
           "sourceUrl": "https://revolutpeople.com/quantum-light/public/careers",
-          "observedAt": "2026-12-07T17:07:55.551Z",
-          "lastAttempt": "2026-12-17T17:44:52.639Z",
-          "status": "failed",
-          "reason": "HTTP 403",
-          "listingStatus": "failed",
-          "retained": true
+          "observedAt": "2026-12-17T20:45:31.614Z",
+          "lastAttempt": "2026-12-17T20:45:31.614Z",
+          "status": "complete",
+          "listingStatus": "complete",
+          "reason": "All 5 postings on the public careers page collected in one page load by the local browser run. Pay is carried over from earlier detail reads of the same role, not re-read.",
+          "total": 5,
+          "pages": 1,
+          "pageReceipts": [
+            {
+              "url": "https://revolutpeople.com/quantum-light/public/careers",
+              "page": 1,
+              "total": 5,
+              "rows": 5
+            }
+          ],
+          "retained": false
         }
       ],
-      "status": "failed",
-      "roles": 3,
+      "status": "complete",
+      "roles": 5,
       "texasRoles": 0,
       "usRemotePossibilities": 0,
       "unknownLocations": 0,
-      "staleRoles": 3
+      "staleRoles": 0
     },
     {
       "company": "Quinn Emanuel",
@@ -4896,20 +4916,30 @@
           "careersUrl": "https://www.revolut.com/careers/",
           "source": "local:revolut-rendered",
           "sourceUrl": "https://www.revolut.com/careers/",
-          "observedAt": "2026-12-07T17:07:53.773Z",
-          "lastAttempt": "2026-12-17T17:44:52.413Z",
-          "status": "failed",
-          "reason": "HTTP 403",
-          "listingStatus": "failed",
-          "retained": true
+          "observedAt": "2026-12-17T20:45:29.243Z",
+          "lastAttempt": "2026-12-17T20:45:29.243Z",
+          "status": "complete",
+          "listingStatus": "complete",
+          "reason": "All 190 positions in the careers page data collected in one page load by the local browser run. Pay is carried over from earlier detail reads of the same role, not re-read.",
+          "total": 190,
+          "pages": 1,
+          "pageReceipts": [
+            {
+              "url": "https://www.revolut.com/careers/",
+              "page": 1,
+              "total": 190,
+              "rows": 190
+            }
+          ],
+          "retained": false
         }
       ],
-      "status": "failed",
-      "roles": 208,
+      "status": "complete",
+      "roles": 190,
       "texasRoles": 0,
-      "usRemotePossibilities": 0,
-      "unknownLocations": 0,
-      "staleRoles": 208
+      "usRemotePossibilities": 1,
+      "unknownLocations": 1,
+      "staleRoles": 0
     },
     {
       "company": "Ribbit Capital",

@@ -1,8 +1,8 @@
 # Public location coverage
 
-Observed 2026-12-17T20:36:41.851Z.
+Observed 2026-12-17T20:46:00.222Z.
 
-120 employers; 48 complete, 19 partial, 19 failed, 34 link-only. 31328 unique role URLs; 4371 Texas-location roles, 381 US-remote possibilities (Texas eligibility unconfirmed), 283 unknown locations, 15868 stale/retained roles.
+120 employers; 51 complete, 19 partial, 16 failed, 34 link-only. 31323 unique role URLs; 4371 Texas-location roles, 373 US-remote possibilities (Texas eligibility unconfirmed), 294 unknown locations, 14235 stale/retained roles.
 
 This is not an exhaustive inventory of all Texas jobs. No headquarters-based location inference is used. Read data/coverage.json for source URLs, timestamps, pagination and detail limits.
 
@@ -65,7 +65,7 @@ This is not an exhaustive inventory of all Texas jobs. No headquarters-based loc
 | Major Food Group | partial | 196 | 11 | 0 | 72 | Collected 63 public widget cards; 63 detail failures. Widget exposes no independent total or verifiable pagination contract; additional channels remain unverified. |
 | MARI | partial | 45 | 0 | 0 | 0 | MARI: 0 (complete); TodayTix Group: 0 (complete). Public payloads exhausted; other portfolio hiring channels and city-level site detail remain unreconciled. |
 | Medici Brands | partial | 55 | 0 | 0 | 1 | Public group widget collected; all published brands. No independent total or pagination contract; 0 invalid and 0 duplicate records excluded. Other group hiring channels remain unverified. |
-| Meta | failed | 1422 | 159 | 48 | 9 | No supported public ATS found on the official careers page |
+| Meta | complete | 1433 | 159 | 39 | 19 | All 1433 jobs in the careers search data collected in one page load by the local browser run. Pay is carried over from earlier detail reads of the same role, not re-read. |
 | Michael & Susan Dell Foundation | complete | 11 | 5 | 0 | 0 | Single official listing table exhausted: 11 openings, every linked row valid. The page advertises no total and shows no pagination. Scope is the foundation careers page only. |
 | NaturalMotion | complete | 6 | 0 | 0 | 0 | Official NaturalMotion board exhausted; parent Zynga jobs are not all attributed to this founder. |
 | Neko Health | complete | 87 | 0 | 0 | 0 | Public listing retrieved |
@@ -88,13 +88,13 @@ This is not an exhaustive inventory of all Texas jobs. No headquarters-based loc
 | Prima Materia | link-only | 0 | 0 | 0 | 0 | No supported ATS found during bounded official-site discovery |
 | ProFood Properties | link-only | 0 | 0 | 0 | 0 | No supported ATS found during bounded official-site discovery |
 | Pronto AI | partial | 38 | 1 | 0 | 0 | 38 indexed postings for Pronto AI, selected by explicit Brand metadata. Published employer labels are preserved. This does not establish every brand hiring channel or zero openings when no postings match. cssmerge: 301 (complete); atoms: 137 (complete); lab37: 20 (complete); otter: 22 (complete). 168 mirrors merged only when internal requisition, title, published locations and full normalized description agree. Other hiring channels and unassigned brands remain unverified. Failed or partial channels cannot invalidate older postings. |
-| QuantumLight | failed | 3 | 0 | 0 | 0 | HTTP 403 |
+| QuantumLight | complete | 5 | 0 | 0 | 0 | All 5 postings on the public careers page collected in one page load by the local browser run. Pay is carried over from earlier detail reads of the same role, not re-read. |
 | Quinn Emanuel | link-only | 0 | 0 | 0 | 0 | No supported public ATS found on the official careers page |
 | QXO | partial | 1452 | 183 | 0 | 0 | QXO external feed: 0/unknown (failed). TopBuild: 386 (complete). Other acquired-employer channels remain unreconciled. |
 | Raising Cane's | partial | 3071 | 685 | 0 | 0 | Unexpected page number; Public pagination not exhausted; Unique public count does not match advertised total |
 | Ramp | complete | 182 | 0 | 9 | 0 | Public listing retrieved |
 | ResearchHub | link-only | 0 | 0 | 0 | 0 | No supported ATS found during bounded official-site discovery |
-| Revolut | failed | 208 | 0 | 0 | 0 | HTTP 403 |
+| Revolut | complete | 190 | 0 | 1 | 1 | All 190 positions in the careers page data collected in one page load by the local browser run. Pay is carried over from earlier detail reads of the same role, not re-read. |
 | Ribbit Capital | link-only | 0 | 0 | 0 | 0 | No supported ATS found during bounded official-site discovery |
 | Robinhood | complete | 213 | 26 | 0 | 0 | Public listing retrieved |
 | Roblox | complete | 254 | 0 | 0 | 0 | Public listing retrieved |
