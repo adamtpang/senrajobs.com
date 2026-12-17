@@ -1,0 +1,37 @@
+{
+ "transcript": "noah-shinn",
+ "headline": "An assistant with its own phone",
+ "dek": "Noah Shinn, founder and CEO of Instinct, on skipping the app, earning trust and why he wants to build it himself",
+ "exchanges": [
+  {
+   "q": "But you're the only one that's just in iMessage. Why did you choose to do that?",
+   "a": "Yeah, very clearly, Instinct should be less of like a super app that you need to learn. Consumers are very tired of learning the next AI product to learn and they feel like they're out of the loop. And if they don't understand this product, they're getting left behind. And what would it be like to deliver Instinct as almost like a trusted contact? Like it has a phone and on that phone, it can text you because it's an iPhone."
+  },
+  {
+   "context": "On being paid more to steer what users buy",
+   "q": "How are you going to avoid this?",
+   "a": "The top level answer is that I don't think that it's possible.… Take that flight example. If Instinct purchases a flight from an airline in a biased way that is not aligned with your preferences, what is best for you as a user, at some point you're going to figure that out and you are not going to trust it and you're going to stop using it."
+  }
+ ],
+ "pull": "And if we don't have your trust, we have no business.",
+ "books": [
+  "Zero to One"
+ ],
+ "stories": [
+  {
+   "title": "Why everyone gets ten invites",
+   "text": "We actually started with five and what we found was a little bit of a sort of almost negative behavior, which were, they were being a little bit too protective of their invites. You think about if you were to ask for someone for one of five, that's a very, very, very small circle. So I think 10, honestly, a little bit of this is arbitrary, but 10 feels like the right amount where you can still give some to a couple of close friends. Maybe they're not in your family. Most households are four or five people. So that already includes your invite list, but it gives you the opportunity to send it to more than just family members."
+  }
+ ],
+ "more": [
+  {
+   "q": "Where is the frustration coming from now?",
+   "a": "There are many areas of frustration. You're looking online and it's solving unsolved math problems over 30 years of existence. And yet, when you're trying to get it to send an email or you're trying to get it to renew your driver's license, you need 30 different connectors and you need to connect these different workflows and send this specific prompt to it. It's the lack of, honestly, social intelligence and connectivity on the AI side or on the assistant side."
+  },
+  {
+   "q": "How many acquisition offers have you turned down so far?",
+   "a": "I think every major tech company wants a personal assistant product that really works.… So it kind of makes sense that there's interest.… The opportunity that we have in front of us is so great. I'm not talking financially, I'm talking about the impact and the opportunity to create a product that could potentially be used by every person on the planet who has an internet connection.… Also as a programmer, as a product builder myself, I'm just having a lot of fun with what this new experience is."
+  }
+ ],
+ "pull2": "I think with any other product category in the world, the best product and the best brand wins."
+}

@@ -72,6 +72,8 @@ function render() {
     prevButton.disabled = spread === 0; nextButton.disabled = spread === SPREADS.length - 1;
     for (const n of [...(SPREADS[spread + 1] || []), ...(SPREADS[spread - 1] || [])]) warm(n);
   }
+  // A disabled button swallows key presses: at either end, hand the focus to the other one so the arrow keys still work.
+  if (reader.open) { if (nextButton.disabled && document.activeElement !== prevButton) prevButton.focus(); else if (prevButton.disabled && document.activeElement !== nextButton) nextButton.focus(); }
 }
 
 // A leaf that turns over the right page (forward) or the left page (back), then the spread updates.
