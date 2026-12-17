@@ -247,7 +247,7 @@
   "key": "2026-Q4",
   "span": "October to December 2026",
   "inProgress": true,
-  "through": "2026-11-29",
+  "through": "2026-12-16",
   "guests": [
    {
     "name": "Jeremy Stern",
@@ -312,11 +312,23 @@
    {
     "name": "Carl Pei",
     "date": "2026-11-29"
+   },
+   {
+    "name": "Noah Shinn",
+    "date": "2026-12-02"
+   },
+   {
+    "name": "Alex Spiro",
+    "date": "2026-12-09"
+   },
+   {
+    "name": "Karim Atiyeh",
+    "date": "2026-12-16"
    }
   ],
-  "pages": 102,
+  "pages": 120,
   "pdf": "/assets/paperback/issues/6/david-senra-guests-no6-2026-q4.pdf",
-  "pdfBytes": 5121908,
+  "pdfBytes": 6020910,
   "dir": "/assets/paperback/issues/6"
  }
 ]

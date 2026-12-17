@@ -177,7 +177,7 @@ function faceGrid(issue, width, height, gapX, nameH) {
     const rows = Math.ceil(issue.length / cols), h = rows * (w / FRAME + nameH) + (rows - 1) * 0.12;
     if (h <= height) { best = { cols, w }; break; }
   }
-  const { w } = best;
+  const w = Math.floor(best.w * 1000) / 1000; // rounded down: rounding up pushes a full row past the width and wraps it
   return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.12in ${gapX}in;width:${width}in;">${issue.map((g) => `<div style="width:${w.toFixed(3)}in;">${portrait(g, '100%')}<div style="${SANS}font-size:${w > 1.4 ? 8 : 6.2}pt;font-weight:500;line-height:1.2;margin-top:4pt;color:#000;text-align:center;">${tx(g.display)}</div></div>`).join('')}</div>`;
 }
 
@@ -198,7 +198,9 @@ function guestSpread(g, number, folio) {
   <div style="position:absolute;inset:0 0 0 auto;width:0.35in;background:linear-gradient(to left,rgba(0,0,0,.10),transparent);"></div>
 </section>`;
   const second = !!(e?.more?.length && e.pull2);
-  const exchanges = e ? e.exchanges.map((x) => `${x.context ? `<p style="${SERIF}font-style:italic;font-size:calc(8.6pt * var(--s, 1));line-height:1.4;color:#666;margin-bottom:4pt;text-align:left;text-indent:0;">${tx(x.context)}</p>` : ''}<p style="${SERIF}font-size:calc(10.6pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
+  // An optional lead-in in our own words, above a question that needs context.
+  const lead = (x) => `${x.context ? `<p style="${SERIF}font-style:italic;font-size:calc(8.6pt * var(--s, 1));line-height:1.4;color:#666;margin-bottom:4pt;text-align:left;text-indent:0;">${tx(x.context)}</p>` : ''}`;
+  const exchanges = e ? e.exchanges.map((x) => `${lead(x)}<p style="${SERIF}font-size:calc(10.6pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
       <p style="${SERIF}font-size:calc(10.6pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${tx(g.display.split(' ').at(-1))}</span>${quote(x.a)}</p>`) : [];
   const books = e?.books?.length ? `<div style="${SMALL}margin-bottom:5pt;">Books that came up</div><div style="${SANS}font-size:8pt;line-height:1.5;font-weight:300;color:#222;">${e.books.map((b) => `<i style="${SERIF}font-weight:400;">${tx(typeof b === 'string' ? b : b.title)}</i>`).join(', ')}</div>` : '';
   const text = `<section class="page recto" style="background:#fff;">
@@ -219,7 +221,7 @@ function guestSpread(g, number, folio) {
 </section>`;
   if (!second) return [photo, text];
   // Second spread: two more exchanges on the left, and one line of the guest's set large on black on the right.
-  const qa = (x) => `<p style="${SERIF}font-size:calc(11pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
+  const qa = (x) => `${lead(x)}<p style="${SERIF}font-size:calc(11pt * var(--s, 1));line-height:1.55;font-weight:600;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">Senra</span>${quote(x.q)}</p>
       <p style="${SERIF}font-size:calc(11pt * var(--s, 1));line-height:1.55;margin-bottom:8pt;text-align:left;text-indent:0;hyphens:manual;-webkit-hyphens:manual;"><span style="${SANS}font-size:6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-right:5pt;">${tx(g.display.split(' ').at(-1))}</span>${quote(x.a)}</p>`;
   const more = `<section class="page verso" style="background:#fff;">
   <div class="col" style="position:absolute;left:0.62in;right:0.78in;top:0.62in;bottom:0.5in;display:flex;flex-direction:column;">
