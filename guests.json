@@ -1,5 +1,22 @@
 [
   {
+    "name": "Karim Atiyeh",
+    "episode": {
+      "title": "Why Ambition & High Pain Tolerance Are Critical | Karim Atiyeh, Ramp (2026-12-16)",
+      "url": "https://podcasts.apple.com/us/podcast/id1836497887?i=1000807853256"
+    },
+    "companies": [
+      {
+        "name": "Ramp",
+        "careers": "https://ramp.com/careers"
+      },
+      {
+        "name": "Paribus",
+        "note": "acquired or closed"
+      }
+    ]
+  },
+  {
     "name": "Alex Spiro",
     "episode": {
       "title": "The Problem Solver for Elon Musk, Jay-Z & Tom Brady | Alex Spiro (2026-12-09)",
