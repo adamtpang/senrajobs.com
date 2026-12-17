@@ -1,0 +1,45 @@
+{
+ "guest": "Tobi Lutke",
+ "date": "2026-12-13",
+ "title": "The Future of Software & The Power Of One Person",
+ "displayName": "Tobi Lütke",
+ "transcript": "dhh-tobi",
+ "heard": {
+  "Tobi,": "Toby,"
+ },
+ "headline": "Make gifts for each other",
+ "dek": "Tobi Lütke, co-founder and CEO of Shopify, in conversation with David Heinemeier Hansson, on Shopify's quiet years, letting AI bring ideas and open source",
+ "exchanges": [
+  {
+   "context": "On the early years of Shopify",
+   "q": "What do you mean by it was very similar to 37signals at the time?",
+   "a": "It made money, right? Like it had low burn. We charged for a product. It was profitable.… Shopify was very small. It wasn't the most ambitious company for a long time. It was just trying to be quietly competent at the thing it was doing."
+  },
+  {
+   "context": "On letting AI come up with the ideas at Shopify",
+   "q": "Have you done this as you run Shopify, where it's just like… You tell me what to do.",
+   "a": "I'm the auteur then afterwards, right? Like I'll make the choice, but I am better informed by it. This is the way it works. If David and I would like try to solve this very same problem with the same models, we would end up with… different solutions in the end. Like it just, we would steer it in completely different directions."
+  }
+ ],
+ "pull": "If I would be kicked out tomorrow, that would be thrilling.",
+ "books": [],
+ "stories": [
+  {
+   "title": "The original prompt engineer",
+   "text": "Then we had conversations, especially more sort of technical conversations about like how do we, you know, like deep database stuff and so on. David was probably the original prompt engineer because what happened when you started suggesting something that sounded too plausibly useful, he would give sort of his spin to it and then just write, please do investigate.… Like everyone in the core team was like comparing notes on what PDIs they got."
+  }
+ ],
+ "more": [
+  {
+   "context": "On limits for open-weight AI models",
+   "q": "Tobi, what's your response to that?",
+   "a": "I think people should make gifts for each other and products and services and inspire each other and tinker and figure out what's new and what's not new and make things that have never been done or take things that were worthwhile back in the day, but we couldn't make them as good as we wanted them and should make them now as good as we always hoped they would be."
+  },
+  {
+   "context": "On who pushes the fear of AI",
+   "q": "What do you mean by true Baptists?",
+   "a": "This comes from a prohibition.… The reason why you have a prohibition in the United States was not because of a Baptist preaching, go dry. It's because at some point the bootleggers realized, hey, you don't have to compete with anyone else selling alcohol if no one is allowed to legally sell it."
+  }
+ ],
+ "pull2": "All this shit is built on vibes and no one knows what the fuck they're doing."
+}
